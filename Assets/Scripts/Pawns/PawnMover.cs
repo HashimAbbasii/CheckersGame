@@ -18,6 +18,10 @@ public class PawnMover : MonoBehaviour
     public bool isPawnMoving;
     private bool isMoveMulticapturing;
 
+    public bool captureBackwards;
+    public bool doKingPromotion;
+    public bool freeKingMovement;
+
     private void Awake()
     {
         pawnMoveValidator = GetComponent<PawnMoveValidator>();
@@ -37,9 +41,17 @@ public class PawnMover : MonoBehaviour
 
         }
         if (pawn != lastClickedPawn)
+        {
+            Debug.Log("Select pawn");
             SelectPawn(pawn);
+
+        }
         else
+        {
+            Debug.Log("UnSelect pawn");
             UnselectPawn();
+
+        }
     }
 
     private bool CanPawnBeSelected(GameObject pawn)
@@ -47,10 +59,12 @@ public class PawnMover : MonoBehaviour
         PawnColor turn = turnHandler.GetTurn();
         if (isPawnMoving ||turn != GetPawnColor(pawn) ||isMoveMulticapturing ||!moveChecker.PawnHasAnyMove(pawn))
         {
+            Debug.Log("Can be Select");
             return false;
         }
         if (moveChecker.PawnsHaveCapturingMove(turn) &&!moveChecker.PawnHasCapturingMove(pawn))
         {
+            Debug.Log("Can be Selected 1");
             return false;
         }
         return true;
@@ -59,7 +73,11 @@ public class PawnMover : MonoBehaviour
     private void SelectPawn(GameObject pawn)
     {
         if (lastClickedPawn != null)
+        {
+            Debug.Log("UnSelect pawn");
             UnselectPawn();
+
+        }
         lastClickedPawn = pawn;
         AddPawnSelection();
         GameAudio.PlayButtonClickSound();
@@ -90,7 +108,13 @@ public class PawnMover : MonoBehaviour
     public void TileClicked(GameObject tile)
     {
         //TODO: Add available moves highlight.
-        if (!CanTileBeClicked()) return;
+        if (!CanTileBeClicked())
+        {
+            ///////...........ITS Work only when u click on wrong Block.................//
+            Debug.Log("Can Tiled be click");
+            return;
+
+        }
         lastClickedTile = tile;
 
         //switch (ManagerHandler.Instance.dataManager.gameRules)
@@ -129,7 +153,10 @@ public class PawnMover : MonoBehaviour
     private bool IsMoveNoncapturingAndValid()
     {
         if (moveChecker.PawnHasCapturingMove(lastClickedPawn))
+        {
+
             return false;
+        }
         return pawnMoveValidator.IsValidMove(lastClickedPawn, lastClickedTile);
     }
 
@@ -143,7 +170,11 @@ public class PawnMover : MonoBehaviour
 
     private void SendMoveToCPU()
     {
-        if (!ShouldMoveBeSentToCPU()) return;
+        if (!ShouldMoveBeSentToCPU())
+        {
+            return;
+        }
+        //....................KHA PAR JANA HAIN AUR KHA SY JANA HAIN.........................//
         TileIndex fromIndex = lastClickedPawn.GetComponent<IPawnProperties>().GetTileIndex();
         TileIndex toIndex = lastClickedTile.GetComponent<TileProperties>().GetTileIndex();
         cpuPlayer.DoPlayerMove(new Move(fromIndex, toIndex));

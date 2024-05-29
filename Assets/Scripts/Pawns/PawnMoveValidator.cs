@@ -2,13 +2,13 @@
 
 public class PawnMoveValidator : MonoBehaviour
 {
-    private TileGetter tileGetter;
-    private GameObject pawn;
-    private GameObject targetTile;
-    private GameObject pawnToCapture;
-    private TileIndex targetTileIndex;
-    private TileIndex currentTileIndex;
-    private TileIndex positionDifferenceInIndex;
+    public TileGetter tileGetter;
+    public GameObject pawn;
+    public GameObject targetTile;
+    public GameObject pawnToCapture;
+    public TileIndex targetTileIndex;
+    public TileIndex currentTileIndex;
+    public TileIndex positionDifferenceInIndex;
 
     private void Awake()
     {
@@ -79,7 +79,11 @@ public class PawnMoveValidator : MonoBehaviour
     {
         SetValues(pawnToCheck, targetTileToCheck);
         if (!IsMoveDiagonal() || IsTileOccupied(targetTileIndex))
+        {
+          //  Debug.Log("")
             return false;
+
+        }
         return IsCapturePositionChangeValid() && IsOpponentsPawnOnOneBeforeTargetTile();
     }
 

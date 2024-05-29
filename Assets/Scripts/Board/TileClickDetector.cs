@@ -22,6 +22,8 @@ public class TileClickDetector : MonoBehaviour
 
     private void OnMouseDown()
     {
+
+        //.............When u click its check u click on pawn and select and unselect the pawns............................// 
         if (tileProperties.IsOccupied())
         {
             //.......................When u clicked on pawns...............................//

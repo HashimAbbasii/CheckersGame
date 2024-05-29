@@ -48,10 +48,17 @@ public class MoveChecker : MonoBehaviour
         pawnToCheck = pawn;
         TileIndex checkingDirectionInIndex = new TileIndex(1, 1);
         if (HasCapturingMoveOnDiagonal(checkingDirectionInIndex))
+        {
             return true;
+
+        }
         checkingDirectionInIndex = new TileIndex(-1, 1);
         if (HasCapturingMoveOnDiagonal(checkingDirectionInIndex))
+        {
+            Debug.Log("BACK Captured i think so");
             return true;
+
+        }
         return false;
     }
 
