@@ -4,5 +4,5 @@ using UnityEngine;
 
 public class NetworkManager : MonoBehaviour
 {
-    
+    public bool isOnlineGame;
 }

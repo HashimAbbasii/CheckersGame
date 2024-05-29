@@ -6014,10 +6014,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71d3638de9fb39a4e8fbe525a180ad09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gameRules: 2
+  menuScene:
+    m_SceneAsset: {fileID: 102900000, guid: f9410eb253452294ba2376414eb5f175, type: 3}
+    m_SceneName: Menu
+  mainScene:
+    m_SceneAsset: {fileID: 102900000, guid: 18bb39378e6c3e04b8d69a1b985bba26, type: 3}
+    m_SceneName: Main
+  englishScene:
+    m_SceneAsset: {fileID: 102900000, guid: 04cbaba045a594849a999417d1805e2b, type: 3}
+    m_SceneName: English
+  russianScene:
+    m_SceneAsset: {fileID: 0}
+    m_SceneName: 
+  brazilianScene:
+    m_SceneAsset: {fileID: 0}
+    m_SceneName: 
   <Difficulty>k__BackingField: 1
   <BoardSize>k__BackingField: 8
   <PawnRows>k__BackingField: 3
-  gameRules: 2
 --- !u!1 &1561328212
 GameObject:
   m_ObjectHideFlags: 0

@@ -4,6 +4,17 @@ using UnityEngine;
 
 public class DataManager : MonoBehaviour
 {
+    [Header("Game Rules and Mode Related")]
+    public GameRules gameRules;
+
+    public SceneField menuScene;
+    public SceneField mainScene;
+    public SceneField englishScene;
+    public SceneField russianScene;
+    public SceneField brazilianScene;
+    
+    [field: Header("Do Not Touch without Discussion")]
+    
     [field: SerializeField]
     public int Difficulty { get; private set; }
     [field: SerializeField]
@@ -11,7 +22,7 @@ public class DataManager : MonoBehaviour
     [field: SerializeField]
     public int PawnRows { get; private set; }
 
-    public GameRules gameRules;
+    
     
     private void Awake()
     {

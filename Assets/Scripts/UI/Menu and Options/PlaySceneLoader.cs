@@ -1,14 +1,33 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// ReSharper disable all SwitchStatementHandlesSomeKnownEnumValuesWithDefault
 public class PlaySceneLoader : MonoBehaviour
 {
     public MenuAudio MenuAudio;
 
     public void LoadPlayScene()
     {
-        //Omer and Hashim Scene Load Here
-        SceneManager.LoadScene("English", LoadSceneMode.Single);
+        if (ManagerHandler.Instance.networkManager.isOnlineGame)
+        {
+            
+        }
+        else
+        {
+            switch (ManagerHandler.Instance.dataManager.gameRules)
+            {
+                case GameRules.Brazilian:
+                    SceneManager.LoadScene(ManagerHandler.Instance.dataManager.brazilianScene, LoadSceneMode.Single);
+                    break;
+                case GameRules.Russian:
+                    SceneManager.LoadScene(ManagerHandler.Instance.dataManager.russianScene, LoadSceneMode.Single);
+                    break;
+                case GameRules.English:
+                    SceneManager.LoadScene(ManagerHandler.Instance.dataManager.englishScene, LoadSceneMode.Single);
+                    break;
+            }
+        }
     }
 
     public void FadeMenuMusic()
