@@ -19,8 +19,11 @@ public class MoveTreeBuilder : MonoBehaviour
         moveChecker = GetComponent<MoveChecker>();
         aiPawnMover = GetComponent<AIPawnMover>();
         tileGetter = GetComponent<TileGetter>();
-        if (PlayerPrefs.HasKey("Difficulty"))
-            moveTreeDepth = PlayerPrefs.GetInt("Difficulty");
+        // if (PlayerPrefs.HasKey("Difficulty"))
+        //     moveTreeDepth = PlayerPrefs.GetInt("Difficulty");
+        
+        if (ManagerHandler.Instance.dataManager.Difficulty != 0)
+            moveTreeDepth = ManagerHandler.Instance.dataManager.Difficulty;
     }
 
     private void Start()

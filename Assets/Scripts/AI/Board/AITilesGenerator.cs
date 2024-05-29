@@ -13,8 +13,11 @@ public class AITilesGenerator : MonoBehaviour, ITilesGenerator
 
     private void Awake()
     {
-        if (PlayerPrefs.HasKey("BoardSize"))
-            BoardSize = PlayerPrefs.GetInt("BoardSize");
+        // if (PlayerPrefs.HasKey("BoardSize"))
+        //     BoardSize = PlayerPrefs.GetInt("BoardSize");
+        
+        if (ManagerHandler.Instance.dataManager.BoardSize != 0)
+            BoardSize = ManagerHandler.Instance.dataManager.BoardSize;
     }
 
     private void CreateTileColumns()

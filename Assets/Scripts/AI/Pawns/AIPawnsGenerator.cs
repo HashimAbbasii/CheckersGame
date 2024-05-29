@@ -12,8 +12,11 @@ public class AIPawnsGenerator : MonoBehaviour
     {
         tileGetter = GetComponent<TileGetter>();
         boardSize = GetComponent<ITilesGenerator>().BoardSize;
-        if (PlayerPrefs.HasKey("PawnRows"))
-            PawnRows = PlayerPrefs.GetInt("PawnRows");
+        // if (PlayerPrefs.HasKey("PawnRows"))
+        //     PawnRows = PlayerPrefs.GetInt("PawnRows");
+        
+        if (ManagerHandler.Instance.dataManager.PawnRows != 0)
+            PawnRows = ManagerHandler.Instance.dataManager.PawnRows;
     }
 
     private void Start()
