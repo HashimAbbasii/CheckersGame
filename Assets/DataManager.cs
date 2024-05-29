@@ -16,6 +16,9 @@ public class DataManager : MonoBehaviour
     [field: Header("Do Not Touch without Discussion")]
     
     [field: SerializeField]
+    public bool vsAI { get; private set; }
+    
+    [field: SerializeField]
     public int Difficulty { get; private set; }
     [field: SerializeField]
     public int BoardSize { get; private set; }
@@ -34,6 +37,10 @@ public class DataManager : MonoBehaviour
     public void SetDifficulty(int value)
     {
         Difficulty = value;
+    }
+    public void SetAI(bool value)
+    {
+        vsAI = value;
     }
     
     public void SetBoardSize(int value)

@@ -6,7 +6,8 @@ public class AIManager : MonoBehaviour
 
     private void Awake()
     {
-        if (PlayerPrefs.GetInt("VsCPU") == 1) return;
+        // if (PlayerPrefs.GetInt("VsCPU") == 1) return;
+        if (ManagerHandler.Instance.dataManager.vsAI) return;
         CPUPlayer.enabled = false;
         gameObject.SetActive(false);
     }

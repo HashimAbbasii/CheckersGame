@@ -15,7 +15,7 @@ public class TurnHandler : MonoBehaviour
     private void Awake()
     {
         turn = StartingPawnColor;
-        isGameVsCPU = PlayerPrefs.GetInt("VsCPU") == 1;
+        isGameVsCPU = ManagerHandler.Instance.dataManager.vsAI;
     }
 
     private void Start()

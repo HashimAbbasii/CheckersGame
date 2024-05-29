@@ -1,0 +1,65 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+
+public class GameModeSelector : MonoBehaviour
+{
+    public TMP_Text gameModeText;
+    
+    public GameObject brazilianRules;
+    public GameObject russianRules;
+    public GameObject englishRules;
+
+    private int index;
+
+    public void SelectGameRulesNext()
+    {
+        index++;
+        if (index > 2)
+        {
+            index = 0;
+        }
+        
+        SelectGameRules(index);
+    }
+
+    public void SelectGameRulesPrevious()
+    {
+        index--;
+        if (index < 0)
+        {
+            index = 2;
+        }
+        
+        SelectGameRules(index);
+    }
+
+    private void SelectGameRules(int rules)
+    {
+        ManagerHandler.Instance.dataManager.gameRules = (GameRules)rules;
+        
+        switch (ManagerHandler.Instance.dataManager.gameRules)
+        {
+            case GameRules.Brazilian:
+                gameModeText.text = "Brazilian Rules";
+                brazilianRules.SetActive(true);
+                russianRules.SetActive(false);
+                englishRules.SetActive(false);
+                break;
+            case GameRules.Russian:
+                gameModeText.text = "Russian Rules";
+                brazilianRules.SetActive(false);
+                russianRules.SetActive(true);
+                englishRules.SetActive(false);
+                break;
+            case GameRules.English:
+                gameModeText.text = "English Rules";
+                brazilianRules.SetActive(false);
+                russianRules.SetActive(false);
+                englishRules.SetActive(true);
+                break;
+        }
+    }
+}
