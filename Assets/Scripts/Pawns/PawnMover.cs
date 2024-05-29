@@ -8,14 +8,14 @@ public class PawnMover : MonoBehaviour
     public float VerticalMovementSmoothing;
     public float PositionDifferenceTolerance;
 
-    private GameObject lastClickedTile;
-    private GameObject lastClickedPawn;
-    private PawnMoveValidator pawnMoveValidator;
-    private MoveChecker moveChecker;
-    private PromotionChecker promotionChecker;
-    private TurnHandler turnHandler;
-    private CPUPlayer cpuPlayer;
-    private bool isPawnMoving;
+    public GameObject lastClickedTile;
+    public GameObject lastClickedPawn;
+    public PawnMoveValidator pawnMoveValidator;
+    public MoveChecker moveChecker;
+    public PromotionChecker promotionChecker;
+    public TurnHandler turnHandler;
+    public CPUPlayer cpuPlayer;
+    public bool isPawnMoving;
     private bool isMoveMulticapturing;
 
     private void Awake()
@@ -30,7 +30,12 @@ public class PawnMover : MonoBehaviour
     public void PawnClicked(GameObject pawn)
     {
         if (!CanPawnBeSelected(pawn))
+        {
+            //..............When u select  a pawn which have not turn............................//
+            Debug.Log("When u select  a pawn which have not turn");
             return;
+
+        }
         if (pawn != lastClickedPawn)
             SelectPawn(pawn);
         else
@@ -40,9 +45,14 @@ public class PawnMover : MonoBehaviour
     private bool CanPawnBeSelected(GameObject pawn)
     {
         PawnColor turn = turnHandler.GetTurn();
-        if (isPawnMoving || turn != GetPawnColor(pawn) || isMoveMulticapturing ||
-            !moveChecker.PawnHasAnyMove(pawn)) return false;
-        if (moveChecker.PawnsHaveCapturingMove(turn) && !moveChecker.PawnHasCapturingMove(pawn)) return false;
+        if (isPawnMoving ||turn != GetPawnColor(pawn) ||isMoveMulticapturing ||!moveChecker.PawnHasAnyMove(pawn))
+        {
+            return false;
+        }
+        if (moveChecker.PawnsHaveCapturingMove(turn) &&!moveChecker.PawnHasCapturingMove(pawn))
+        {
+            return false;
+        }
         return true;
     }
 
@@ -82,10 +92,33 @@ public class PawnMover : MonoBehaviour
         //TODO: Add available moves highlight.
         if (!CanTileBeClicked()) return;
         lastClickedTile = tile;
+
+        //switch (ManagerHandler.Instance.dataManager.gameRules)
+        //{
+        //    case GameRules.Brazilian:
+
+        //        break;
+        //    case GameRules.Russian:
+
+        //        break;
+        //    case GameRules.English:
+
+        //        break;
+        //}
+
+
         if (IsMoveNoncapturingAndValid())
+        {
+            Debug.Log("IsMoveNoncapturingAndValid");
             MovePawn();
+
+        }
         else if (IsMoveCapturingAndValid())
+        {
+            Debug.Log("IsMoveCapturingAndValid");
             CapturePawn();
+
+        }
     }
 
     private bool CanTileBeClicked()

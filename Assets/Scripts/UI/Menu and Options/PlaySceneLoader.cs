@@ -8,7 +8,7 @@ public class PlaySceneLoader : MonoBehaviour
     public void LoadPlayScene()
     {
         //Omer and Hashim Scene Load Here
-        SceneManager.LoadScene("Main", LoadSceneMode.Single);
+        SceneManager.LoadScene("English", LoadSceneMode.Single);
     }
 
     public void FadeMenuMusic()
