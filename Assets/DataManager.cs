@@ -10,6 +10,8 @@ public class DataManager : MonoBehaviour
     public int BoardSize { get; private set; }
     [field: SerializeField]
     public int PawnRows { get; private set; }
+
+    public GameRules gameRules;
     
     private void Awake()
     {
@@ -33,4 +35,12 @@ public class DataManager : MonoBehaviour
         PawnRows = value;
     }
     
+    
+}
+
+public enum GameRules
+{
+    Brazilian,
+    Russian,
+    English
 }
