@@ -1,7 +1,13 @@
-﻿public class TileIndex
+﻿using UnityEngine;
+using System;
+
+[Serializable]
+public class TileIndex
 {
-    public int Column { get; }
-    public int Row { get; }
+    [field: SerializeField]
+    public int Column { get; private set; }
+    [field: SerializeField]
+    public int Row { get; private set; }
 
     public TileIndex(int column, int row)
     {
