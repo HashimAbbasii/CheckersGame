@@ -9,15 +9,19 @@ public class PromotionChecker : MonoBehaviour
         boardSize = GetComponent<ITilesGenerator>().BoardSize;
     }
 
-    public void CheckPromotion(GameObject pawnToCheck)
+    public bool CheckPromotion(GameObject pawnToCheck)
     {
         var pawnProperties = pawnToCheck.GetComponent<IPawnProperties>();
-        if (pawnProperties.IsKing)
-            return;
+        if (pawnProperties.IsKing) return true;
+        
         var tileIndex = pawnProperties.GetTileIndex();
         int promotionRow = GetPromotionRow(pawnProperties);
-        if (tileIndex.Row == promotionRow)
-            pawnProperties.PromoteToKing();
+
+        if (tileIndex.Row != promotionRow) return false;
+        
+        pawnProperties.PromoteToKing();
+        return true;
+
     }
 
     private int GetPromotionRow(IPawnProperties pawnProperties)

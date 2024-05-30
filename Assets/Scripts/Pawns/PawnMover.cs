@@ -193,9 +193,10 @@ public class PawnMover : MonoBehaviour
         isPawnMoving = true;
         var targetPosition = lastClickedPawn.transform.parent.position;
         yield return MoveHorizontal(targetPosition);
-        promotionChecker.CheckPromotion(lastClickedPawn);
+        // promotionChecker.CheckPromotion(lastClickedPawn);
         isPawnMoving = false;
-        EndTurn();
+        PawnMoved(false);
+        // EndTurn();
         GameAudio.PlayPawnSound();
     }
 
@@ -236,9 +237,10 @@ public class PawnMover : MonoBehaviour
         yield return DoCaptureMovement();
         RemoveCapturedPawn();
         yield return null; //Waiting additional frame for captured pawn destruction.
-        promotionChecker.CheckPromotion(lastClickedPawn);
+        // promotionChecker.CheckPromotion(lastClickedPawn);
         isPawnMoving = false;
-        MulticaptureOrEndTurn();
+        PawnMoved(true);
+        // MulticaptureOrEndTurn();
         GameAudio.PlayPawnSound();
     }
 
@@ -270,18 +272,80 @@ public class PawnMover : MonoBehaviour
         Destroy(pawnToCapture);
     }
 
+    private void PawnMoved(bool isCapturing)
+    {
+        var hasPromoted = false;
+        
+        if (isCapturing)
+        {
+            // if (GameRuleManager.Instance.doKingPromotionBetweenFlow)
+            // {
+            //     isPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
+            // }
+            //
+            // if (GameRuleManager.Instance.breakFlowWhenPromoted)
+            // {
+            //     if (isPromoted) return;
+            //     isPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
+            //     if (isPromoted) return;
+            //     EndTurn();
+            // }
+            // else
+            // {
+            //     MulticaptureOrEndTurn();
+            // }
+            
+            if (GameRuleManager.Instance.doKingPromotionBetweenFlow)
+            {
+                hasPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
+            }
+
+            if (GameRuleManager.Instance.breakFlowWhenPromoted)
+            {
+                if (hasPromoted)
+                {
+                    EndTurn();
+                }
+                else
+                {
+                    var isPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
+                    if (isPromoted)
+                    {
+                        EndTurn();
+                    }
+                    else
+                    {
+                        MulticaptureOrEndTurn();
+                    }
+                }
+                
+            }
+            else
+            {
+                // if (!hasCheckPromotion)
+                // {
+                //     promotionChecker.CheckPromotion(lastClickedPawn);
+                // }
+                MulticaptureOrEndTurn();
+            }
+            
+        }
+        else
+        {
+            promotionChecker.CheckPromotion(lastClickedPawn);
+            EndTurn();
+        }
+    }
+    
     private void MulticaptureOrEndTurn()
     {
         if (moveChecker.PawnHasCapturingMove(lastClickedPawn))
         {
-
             Multicapture();
-
         }
         else
         {
             EndTurn();
-
         }
     }
 
