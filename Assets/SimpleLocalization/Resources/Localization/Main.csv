@@ -1,3 +1,7 @@
 Key,English,Spanish,Russian,Ukrainian,French,Italian,Arabic,Portuguese,German
 MainMenu.OnlinePlay,Online Play,Juego en línea,Онлайн-игра,Онлайн гра,Jouer en ligne,Gioco in linea,اللعب على الانترنت,Jogo on-line,Online-Spiel
 MainMenu.OfflinePlay,Offline Play,Jugar sin conexión,Оффлайн игра,Відтворення в автономному режимі,Jouer hors ligne,Gioca offline,اللعب دون اتصال,Jogo off-line,Offline-Spiel
+OfflineMode.VsHuman,Vs Human,contra humano,против человека,Проти людини,Contre l'humain,Contro Umano,مقابل الإنسان,Contra Humano,Gegen Mensch
+OfflineMode.VsComputer,Vs Computer,Contra la computadora,против компьютера,Проти комп'ютера,Contre ordinateur,Contro il computer,مقابل الكمبيوتر,Contra o computador,Gegen Computer
+OnlineMode.EnterName,Enter your Name,Introduzca su nombre,Введите ваше имя,Введіть ім'я,Entrez votre nom,Inserisci il tuo nome,أدخل أسمك,Digite seu nome,Gib deinen Namen ein
+OnlineMode.Login,Login,Acceso,Авторизоваться,Логін,Se connecter,Login,تسجيل الدخول,Conecte-se,Anmeldung
