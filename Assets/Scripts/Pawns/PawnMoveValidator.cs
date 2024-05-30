@@ -80,7 +80,8 @@ public class PawnMoveValidator : MonoBehaviour
         SetValues(pawnToCheck, targetTileToCheck);
         if (!IsMoveDiagonal() || IsTileOccupied(targetTileIndex))
         {
-          //  Debug.Log("")
+            // YEAH TAAB CHALY GHA JAAB DIAGONAL MOVE NAHI KAR SAKTA AND TILE OCCUPIED HOON.........//
+          //  Debug.Log("YEAH TAAB CHALY GHA JAAB DIAGONAL MOVE NAHI KAR SAKTA AND TILE OCCUPIED HOON");
             return false;
 
         }

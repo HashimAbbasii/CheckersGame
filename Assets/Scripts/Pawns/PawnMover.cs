@@ -275,9 +275,16 @@ public class PawnMover : MonoBehaviour
     private void MulticaptureOrEndTurn()
     {
         if (moveChecker.PawnHasCapturingMove(lastClickedPawn))
+        {
+
             Multicapture();
+
+        }
         else
+        {
             EndTurn();
+
+        }
     }
 
     private void Multicapture()
@@ -285,7 +292,10 @@ public class PawnMover : MonoBehaviour
         isMoveMulticapturing = true;
         AddPawnSelection();
         if (IsMoveByCPUAndMulticapturing())
+        {
             cpuPlayer.DoCPUMove();
+
+        }
     }
 
     private bool IsMoveByCPUAndMulticapturing()
