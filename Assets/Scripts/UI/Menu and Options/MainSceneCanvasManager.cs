@@ -33,6 +33,7 @@ public class MainSceneCanvasManager : MonoBehaviour
     public Button soundBtn;
     public Button musicBtn;
     public Button fullScreenBtn;
+    
 
     public FullscreenWebGLManager fullScreenWebGLManager;
 
