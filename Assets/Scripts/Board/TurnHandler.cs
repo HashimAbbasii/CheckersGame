@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 
 public class TurnHandler : MonoBehaviour
 {
@@ -13,6 +14,9 @@ public class TurnHandler : MonoBehaviour
     public CPUPlayer cpuPlayer;
     public GameObject boardPlayer;
     public GameObject starterTile;
+    private PawnsGenerator pawnsGenerator;
+    private TilesGenerator tilesGenerate;
+    public PawnMover moves;
     private void Awake()
     {
         //turn = StartingPawnColor;
@@ -33,14 +37,54 @@ public class TurnHandler : MonoBehaviour
         boardPlayer = GameObject.Find("Board");
         moveAi=boardPlayer.GetComponent<PawnMover>();
         TurnTextChanger.ChangeTurnText(turn); // Update turn text to reflect the initial turn
+        StartCoroutine(RandomSelectPawns());
+         StartCoroutine(IsGameVsCpu());
+        //// If the game is vs CPU and black starts, trigger the CPU's first move
+        //if (isGameVsCPU && turn == PawnColor.Black)
+        //{
+        //    moveAi.MovePawn();   
+        //    cpuPlayer.DoCPUMove();
+        //}
 
-        // If the game is vs CPU and black starts, trigger the CPU's first move
+    }
+
+    IEnumerator IsGameVsCpu()
+    {
+        yield return new WaitForSecondsRealtime(1.5f);
         if (isGameVsCPU && turn == PawnColor.Black)
         {
-            moveAi.MovePawn();   
+            moveAi.MovePawn();
             cpuPlayer.DoCPUMove();
         }
+    }
+    IEnumerator RandomSelectPawns()
+    {
+        yield return new WaitForSeconds(1);
+        pawnsGenerator = boardPlayer.GetComponent<PawnsGenerator>();
+        tilesGenerate=boardPlayer.GetComponent<TilesGenerator>();
+        int randomIndex = Random.Range(0, pawnsGenerator.pawnSelected.Count);
+        moveAi.lastClickedPawn= pawnsGenerator.pawnSelected[randomIndex];
 
+        if (randomIndex == 0)
+        {
+            moveAi.lastClickedTile = tilesGenerate.newList[3];
+        }
+        else if (randomIndex == 1)
+        {
+
+            moveAi.lastClickedTile = tilesGenerate.newList[2];
+
+        }
+        else if (randomIndex == 2)
+        {
+            moveAi.lastClickedTile = tilesGenerate.newList[1];
+        }
+        else
+        {
+            moveAi.lastClickedTile = tilesGenerate.newList[0];
+        }
+
+       // int getPawn=
     }
 
     public void NextTurn()

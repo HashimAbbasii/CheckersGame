@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PawnsGenerator : MonoBehaviour
@@ -12,6 +13,7 @@ public class PawnsGenerator : MonoBehaviour
     private TileGetter tileGetter;
     public int boardSize;
     private List<GameObject> blackPawnsList = new List<GameObject>();
+    public List<GameObject> pawnSelected = new List<GameObject>();
 
     private void Awake()
     {
@@ -24,11 +26,24 @@ public class PawnsGenerator : MonoBehaviour
             PawnRows = ManagerHandler.Instance.dataManager.PawnRows;
     }
 
+    IEnumerator BlackFetch()
+    {
+        yield return  null;
+        for(int i = 0; i < blackPawnsList.Count; i++)
+        {
+            if(i==8 || i == 9 || i == 10 || i == 11)
+            {
+                pawnSelected.Add(blackPawnsList[i]);
+            }
+        }
+    }
+
     private void Start()
     {
         GenerateWhitePawns();
         GenerateBlackPawns();
         blackPawnsArray = blackPawnsList.ToArray(); // Convert the list to an array
+        StartCoroutine(BlackFetch());
     }
 
     private void GenerateWhitePawns()

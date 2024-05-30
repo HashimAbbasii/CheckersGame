@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
+using System.Xml;
 using UnityEngine;
 
 public class TilesGenerator : MonoBehaviour, ITilesGenerator
@@ -9,12 +11,33 @@ public class TilesGenerator : MonoBehaviour, ITilesGenerator
     public Material BlackMaterial;
     public GameObject[] blackTilesArray;
     private List<GameObject> blackTilesList = new List<GameObject>();
+    public List<GameObject> newList = new List<GameObject>();
+    int[] indicesToFetch = { 8, 9, 10, 11 };
 
     private void Start()
     {
         CreateTileColumns();
         CreateTiles();
         blackTilesArray = blackTilesList.ToArray();
+        StartCoroutine(fetchtiles());
+    }
+
+    IEnumerator fetchtiles()
+    {
+        yield return null;
+        for (int i = 0; i < blackTilesList.Count; i++)
+        {
+           // Debug.Log("In List");
+            if (i == 2 || i == 10 || i == 18 || i == 26)
+            {
+                //newList[i] = blackTilesList[i];
+                newList.Add(blackTilesList[i]);
+            }
+            else
+            {
+                Debug.Log("Not Usable");
+            }
+        }
     }
 
     private void Awake()
