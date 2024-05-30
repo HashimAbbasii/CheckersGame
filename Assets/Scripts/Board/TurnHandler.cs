@@ -22,36 +22,18 @@ public class TurnHandler : MonoBehaviour
     private PawnMoveValidator pawnChecker;
     private void Awake()
     {
-        //turn = StartingPawnColor;
-        turn = PawnColor.Black;
-        //turn = StartingPawnColor;
+        turn = StartingPawnColor;
+        
         isGameVsCPU = ManagerHandler.Instance.dataManager.vsAI;
     }
 
     private void Start()
     {
-       
-        //moveAi = moveAi.GetComponent<PawnMover>();
+
         int boardSize = GetComponent<ITilesGenerator>().BoardSize;
-        
-        
         int pawnRows = GetComponent<PawnsGenerator>().PawnRows;
         whitePawnCount = blackPawnCount = Mathf.CeilToInt(boardSize * pawnRows / 2f);
         cpuPlayer = GetComponent<CPUPlayer>();
-        boardPlayer = GameObject.Find("AIBoard");
-        tileGetter=boardPlayer.GetComponent<TileGetter>();
-        tileGetter.GetComponent<TileGetter>();
-        moveValidator = boardPlayer.GetComponent<PawnMoveValidator>();
-       moveAi =boardPlayer.GetComponent<AIPawnMover>();
-        TurnTextChanger.ChangeTurnText(turn); // Update turn text to reflect the initial turn
-        StartCoroutine(RandomSelectPawns());
-         StartCoroutine(IsGameVsCpu());
-        //// If the game is vs CPU and black starts, trigger the CPU's first move
-        //if (isGameVsCPU && turn == PawnColor.Black)
-        //{
-        //    moveAi.MovePawn();   
-        //    cpuPlayer.DoCPUMove();
-        //}
 
     }
 
