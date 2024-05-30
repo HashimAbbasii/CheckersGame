@@ -2117,7 +2117,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.03137255, g: 0.10980393, b: 0.1764706, a: 0.28235295}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.28235295}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10526,7 +10526,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71d3638de9fb39a4e8fbe525a180ad09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameRules: 2
+  gameRules: 0
   menuScene:
     m_SceneAsset: {fileID: 102900000, guid: f9410eb253452294ba2376414eb5f175, type: 3}
     m_SceneName: Menu
@@ -13768,7 +13768,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4281216558
-  m_fontColor: {r: 0.1792453, g: 0.1792453, b: 0.1792453, a: 1}
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
