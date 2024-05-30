@@ -1,0 +1,56 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class GameRuleManager : MonoBehaviour
+{
+    #region Singleton
+
+    public static GameRuleManager Instance;
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+        
+        DontDestroyOnLoad(gameObject);
+    }
+    
+    #endregion
+
+    public bool captureBackwards;
+    public bool doKingPromotion;
+    public bool flyingKingMovement;
+    public bool breakFlowWhenPromoted;
+
+    private void Start()
+    {
+        switch (ManagerHandler.Instance.dataManager.gameRules)
+        {
+            case GameRules.Brazilian:
+                flyingKingMovement = true;
+                captureBackwards = true;
+                doKingPromotion = false;
+                breakFlowWhenPromoted = false;
+                break;
+            case GameRules.Russian:
+                flyingKingMovement = true;
+                captureBackwards = true;
+                doKingPromotion = true;
+                breakFlowWhenPromoted = false;
+                break;
+            case GameRules.English:
+                flyingKingMovement = false;
+                captureBackwards = false;
+                doKingPromotion = true;
+                breakFlowWhenPromoted = true;
+                break;
+        }
+    }
+}

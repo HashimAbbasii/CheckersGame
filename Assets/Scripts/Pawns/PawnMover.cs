@@ -18,10 +18,6 @@ public class PawnMover : MonoBehaviour
     public bool isPawnMoving;
     private bool isMoveMulticapturing;
 
-    public bool captureBackwards;
-    public bool doKingPromotion;
-    public bool freeKingMovement;
-
     private void Awake()
     {
         pawnMoveValidator = GetComponent<PawnMoveValidator>();

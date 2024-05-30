@@ -20,6 +20,8 @@ public class PawnMoveValidator : MonoBehaviour
         SetValues(pawnToCheck, targetTileToCheck);
         if (!IsMoveDiagonal() || IsTileOccupied(targetTileIndex))
             return false;
+        
+        
         if (!IsPawnKing())
             return positionDifferenceInIndex.Row == GetPawnRowMoveDirection();
         else
@@ -65,7 +67,7 @@ public class PawnMoveValidator : MonoBehaviour
 
     private TileIndex GetDiagonalMoveDirectionInIndex()
     {
-        //Move direction means TileIndex with both values equal to +-1.
+        
         return new TileIndex(positionDifferenceInIndex.Column / Mathf.Abs(positionDifferenceInIndex.Column),
             positionDifferenceInIndex.Row / Mathf.Abs(positionDifferenceInIndex.Row));
     }
@@ -90,6 +92,23 @@ public class PawnMoveValidator : MonoBehaviour
 
     private bool IsCapturePositionChangeValid()
     {
+        if (IsPawnKing())
+        {
+            return Mathf.Abs(positionDifferenceInIndex.Row) >= 2;
+            // return Mathf.Abs(positionDifferenceInIndex.Column) == Mathf.Abs(positionDifferenceInIndex.Row);
+        }
+        else
+        {
+            if (pawn.GetComponent<IPawnProperties>().PawnColor == PawnColor.White)
+            {
+                return positionDifferenceInIndex.Row == 2;
+            }
+            else
+            {
+                return positionDifferenceInIndex.Row == -2;
+            }
+        }
+        
         return (!IsPawnKing() && Mathf.Abs(positionDifferenceInIndex.Row) == 2) ||
                (IsPawnKing() && Mathf.Abs(positionDifferenceInIndex.Row) >= 2);
     }
