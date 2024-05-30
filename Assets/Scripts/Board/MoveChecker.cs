@@ -95,9 +95,9 @@ public class MoveChecker : MonoBehaviour
         return tileIndex.Column >= 0 && tileIndex.Column < boardSize && tileIndex.Row >= 0 && tileIndex.Row < boardSize;
     }
 
+    
     public bool PawnHasAnyMove(GameObject pawn)
     {
-        Debug.Log("pawn Has any move");
         pawnToCheck = pawn;
         return PawnHasNoncapturingMove() || PawnHasCapturingMove(pawn);
     }
@@ -106,10 +106,18 @@ public class MoveChecker : MonoBehaviour
     {
         TileIndex checkingDirectionInIndex = new TileIndex(1, 1);
         if (HasNoncapturingMoveOnDiagonal(checkingDirectionInIndex))
+        {
+            Debug.Log("HNCMOD 1 1");
             return true;
+        }
         checkingDirectionInIndex = new TileIndex(-1, 1);
         if (HasNoncapturingMoveOnDiagonal(checkingDirectionInIndex))
+        {
+            Debug.Log("HNCMOD -1 1");
             return true;
+        }
+
+        Debug.Log("HNCMOD Fail");    
         return false;
     }
 
@@ -118,10 +126,15 @@ public class MoveChecker : MonoBehaviour
         var pawnTileIndex = pawnToCheck.GetComponent<IPawnProperties>().GetTileIndex();
         var firstTileIndexToCheck = pawnTileIndex - checkingDirectionInIndex;
         if (IsIndexValid(firstTileIndexToCheck) && IsMoveValid(firstTileIndexToCheck))
+        {
             return true;
+        }
         var secondTileIndexToCheck = pawnTileIndex + checkingDirectionInIndex;
         if (IsIndexValid(secondTileIndexToCheck) && IsMoveValid(secondTileIndexToCheck))
+        {
             return true;
+        }
+        
         return false;
     }
 

@@ -15,17 +15,40 @@ public class PawnMoveValidator : MonoBehaviour
         tileGetter = GetComponent<TileGetter>();
     }
 
+    public int validModeDirection;
+    
     public bool IsValidMove(GameObject pawnToCheck, GameObject targetTileToCheck)
     {
         SetValues(pawnToCheck, targetTileToCheck);
         if (!IsMoveDiagonal() || IsTileOccupied(targetTileIndex))
             return false;
+
+        // if (GameRuleManager.Instance.flyingKingMovement)
+        // {
+        //     if (!IsPawnKing())
+        //         return positionDifferenceInIndex.Row == GetPawnRowMoveDirection();
+        //     else
+        //     {
+        //         return IsPathCollidingWithOtherPawns();
+        //     }
+        // }
+        // else
+        // {
+        //     return positionDifferenceInIndex.Row == GetPawnRowMoveDirection();
+        // }
+
         
+
+        validModeDirection = GetPawnRowMoveDirection();
+        
+        if (!GameRuleManager.Instance.flyingKingMovement && IsPawnKing())
+            return Mathf.Abs(positionDifferenceInIndex.Row) ==  Mathf.Abs(validModeDirection);
         
         if (!IsPawnKing())
-            return positionDifferenceInIndex.Row == GetPawnRowMoveDirection();
-        else
-            return IsPathCollidingWithOtherPawns();
+            return positionDifferenceInIndex.Row == validModeDirection;
+        
+        return IsPathCollidingWithOtherPawns();
+
     }
 
     private void SetValues(GameObject pawnToCheck, GameObject targetTileToCheck)
@@ -56,20 +79,24 @@ public class PawnMoveValidator : MonoBehaviour
     private bool IsPathCollidingWithOtherPawns()
     {
         var moveDirectionInIndex = GetDiagonalMoveDirectionInIndex();
-        for (var checkedTileIndex = currentTileIndex + moveDirectionInIndex;
-            checkedTileIndex != targetTileIndex;
-            checkedTileIndex += moveDirectionInIndex)
+        var cti = currentTileIndex + moveDirectionInIndex;
+        for (var checkedTileIndex = cti; checkedTileIndex != targetTileIndex; checkedTileIndex += moveDirectionInIndex)
+        {
             if (IsTileOccupied(checkedTileIndex))
+            {
                 return false;
-
+            }
+        }
         return true;
     }
 
+    public TileIndex diagonalMoveDirectionInIndex;
+    
     private TileIndex GetDiagonalMoveDirectionInIndex()
     {
+        diagonalMoveDirectionInIndex = new TileIndex(positionDifferenceInIndex.Column / Mathf.Abs(positionDifferenceInIndex.Column), positionDifferenceInIndex.Row / Mathf.Abs(positionDifferenceInIndex.Row));
         
-        return new TileIndex(positionDifferenceInIndex.Column / Mathf.Abs(positionDifferenceInIndex.Column),
-            positionDifferenceInIndex.Row / Mathf.Abs(positionDifferenceInIndex.Row));
+        return diagonalMoveDirectionInIndex;
     }
 
     private bool IsTileOccupied(TileIndex tileIndex)
@@ -83,7 +110,7 @@ public class PawnMoveValidator : MonoBehaviour
         if (!IsMoveDiagonal() || IsTileOccupied(targetTileIndex))
         {
             // YEAH TAAB CHALY GHA JAAB DIAGONAL MOVE NAHI KAR SAKTA AND TILE OCCUPIED HOON.........//
-          //  Debug.Log("YEAH TAAB CHALY GHA JAAB DIAGONAL MOVE NAHI KAR SAKTA AND TILE OCCUPIED HOON");
+            // Debug.Log("YEAH TAAB CHALY GHA JAAB DIAGONAL MOVE NAHI KAR SAKTA AND TILE OCCUPIED HOON");
             return false;
 
         }
@@ -92,25 +119,17 @@ public class PawnMoveValidator : MonoBehaviour
 
     private bool IsCapturePositionChangeValid()
     {
-        if (IsPawnKing())
-        {
-            return Mathf.Abs(positionDifferenceInIndex.Row) >= 2;
-            // return Mathf.Abs(positionDifferenceInIndex.Column) == Mathf.Abs(positionDifferenceInIndex.Row);
-        }
-        else
-        {
-            if (pawn.GetComponent<IPawnProperties>().PawnColor == PawnColor.White)
-            {
-                return positionDifferenceInIndex.Row == 2;
-            }
-            else
-            {
-                return positionDifferenceInIndex.Row == -2;
-            }
-        }
+        if (GameRuleManager.Instance.captureBackwards)
+            return (!IsPawnKing() && Mathf.Abs(positionDifferenceInIndex.Row) == 2) || (IsPawnKing() && Mathf.Abs(positionDifferenceInIndex.Row) >= 2);
         
-        return (!IsPawnKing() && Mathf.Abs(positionDifferenceInIndex.Row) == 2) ||
-               (IsPawnKing() && Mathf.Abs(positionDifferenceInIndex.Row) >= 2);
+        if (IsPawnKing())
+            return Mathf.Abs(positionDifferenceInIndex.Row) == 2;
+
+        if (pawn.GetComponent<IPawnProperties>().PawnColor == PawnColor.White)
+            return positionDifferenceInIndex.Row == 2;
+        
+        return positionDifferenceInIndex.Row == -2;
+
     }
 
     private bool IsOpponentsPawnOnOneBeforeTargetTile()
