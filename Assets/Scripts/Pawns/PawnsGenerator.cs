@@ -43,7 +43,7 @@ public class PawnsGenerator : MonoBehaviour
         GenerateWhitePawns();
         GenerateBlackPawns();
         blackPawnsArray = blackPawnsList.ToArray(); // Convert the list to an array
-        StartCoroutine(BlackFetch());
+       // StartCoroutine(BlackFetch());
     }
 
     private void GenerateWhitePawns()
@@ -65,7 +65,7 @@ public class PawnsGenerator : MonoBehaviour
         instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
         if (pawnColor == PawnColor.Black)
         {
-            blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+           // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
         }
     }
 

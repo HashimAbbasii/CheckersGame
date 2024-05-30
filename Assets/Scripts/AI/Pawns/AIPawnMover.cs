@@ -96,7 +96,7 @@ public class AIPawnMover : MonoBehaviour
         lastMove.IsMulticapturing = moveChecker.PawnHasCapturingMove(lastSelectedPawn);
     }
 
-    private void MovePawn()
+    public void MovePawn()
     {
         ChangePawnParent();
         CheckPromotion();
