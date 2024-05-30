@@ -49,6 +49,7 @@ public class MoveChecker : MonoBehaviour
         TileIndex checkingDirectionInIndex = new TileIndex(1, 1);
         if (HasCapturingMoveOnDiagonal(checkingDirectionInIndex))
         {
+            Debug.Log("Front capture");
             return true;
 
         }
@@ -64,6 +65,8 @@ public class MoveChecker : MonoBehaviour
 
     private bool HasCapturingMoveOnDiagonal(TileIndex checkingDirectionInIndex)
     {
+
+      
         for (var tileIndexToCheck = GetFirstTileIndexToCheck(checkingDirectionInIndex);
             IsIndexValid(tileIndexToCheck);
             tileIndexToCheck += checkingDirectionInIndex)

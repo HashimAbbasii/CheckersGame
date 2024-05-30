@@ -33,7 +33,7 @@ public class TileClickDetector : MonoBehaviour
         else
         {
             //.......................When u click on another tile in which pawn not Exist..............................//
-            Debug.Log("When u click on another tile in which pawn not Exist");
+          //  Debug.Log("When u click on another tile in which pawn not Exist");
             pawnMover.TileClicked(this.gameObject);
         }
     }
