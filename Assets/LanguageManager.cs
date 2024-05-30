@@ -51,6 +51,7 @@ public class LanguageManager : MonoBehaviour
     public void LanguageSelect(int index)
     {
         Debug.Log("LanguageSelect Called");
+
         switch (index)
         {
             case 0:

@@ -1,15 +1,40 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class AITilesGenerator : MonoBehaviour, ITilesGenerator
 {
     public int BoardSize { get; private set; } = 8;
     public GameObject Tile;
-
+    public GameObject[] blackTilesArray;
+    private List<GameObject> blackTilesList = new List<GameObject>();
+    public List<GameObject> newList = new List<GameObject>();
     private void Start()
     {
         CreateTileColumns();
         CreateTiles();
+        blackTilesArray = blackTilesList.ToArray();
+        StartCoroutine(fetchtiles());
     }
+
+    IEnumerator fetchtiles()
+    {
+        yield return null;
+        for (int i = 0; i < blackTilesList.Count; i++)
+        {
+            // Debug.Log("In List");
+            if (i == 2 || i == 10 || i == 18 || i == 26)
+            {
+                //newList[i] = blackTilesList[i];
+                newList.Add(blackTilesList[i]);
+            }
+            else
+            {
+                Debug.Log("Not Usable");
+            }
+        }
+    }
+
 
     private void Awake()
     {
@@ -49,5 +74,7 @@ public class AITilesGenerator : MonoBehaviour, ITilesGenerator
             columnTransform.position + Vector3.forward * rowIndex, Tile.transform.rotation,
             columnTransform);
         instantiatedTile.name = "Tile" + rowIndex;
+        blackTilesList.Add(instantiatedTile);
+
     }
 }

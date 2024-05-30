@@ -1,12 +1,17 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class AIPawnsGenerator : MonoBehaviour
 {
     public int PawnRows { get; private set; } = 3;
     public GameObject Pawn;
+    public GameObject[] blackPawnsArray;
 
     private TileGetter tileGetter;
     private int boardSize;
+    private List<GameObject> blackPawnsList = new List<GameObject>();
+    public List<GameObject> pawnSelected = new List<GameObject>();
 
     private void Awake()
     {
@@ -19,10 +24,24 @@ public class AIPawnsGenerator : MonoBehaviour
             PawnRows = ManagerHandler.Instance.dataManager.PawnRows;
     }
 
+    IEnumerator BlackFetch()
+    {
+        yield return null;
+        for (int i = 0; i < blackPawnsList.Count; i++)
+        {
+            if (i == 8 || i == 9 || i == 10 || i == 11)
+            {
+                pawnSelected.Add(blackPawnsList[i]);
+            }
+        }
+    }
+
     private void Start()
     {
         GenerateWhitePawns();
         GenerateBlackPawns();
+        blackPawnsArray = blackPawnsList.ToArray(); // Convert the list to an array
+        StartCoroutine(BlackFetch());
     }
 
     private void GenerateWhitePawns()
@@ -32,6 +51,7 @@ public class AIPawnsGenerator : MonoBehaviour
             for (var columnIndex = 0; columnIndex < boardSize; ++columnIndex)
                 if ((columnIndex + rowIndex) % 2 == 0)
                     GeneratePawn(columnIndex, rowIndex, PawnColor.White);
+
         }
     }
 
@@ -40,6 +60,10 @@ public class AIPawnsGenerator : MonoBehaviour
         Transform tileTransform = tileGetter.GetTile(columnIndex, rowIndex).transform;
         GameObject instantiatedPawn = Instantiate(Pawn, tileTransform.position, Pawn.transform.rotation, tileTransform);
         instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
+        if (pawnColor == PawnColor.Black)
+        {
+            blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+        }
     }
 
     private void GenerateBlackPawns()

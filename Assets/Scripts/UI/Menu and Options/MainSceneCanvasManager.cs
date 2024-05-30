@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +13,44 @@ public class MainSceneCanvasManager : MonoBehaviour
     public HorizontalLayoutGroup topMenu;
     public List<GameObject> buttons;
     public bool menuToggle;
+
+    [Header("Bools")]
+    public bool OnPointerDownBool = false;
+    public bool fullscreenToggle = false;
+    public bool soundToggle = false;
+    public bool musicToggle = false;
+    private bool isToggle = true;
+
+    [Header("ButtonSprites")]
+    public Sprite OnSoundToggle;
+    public Sprite OffSoundToggle;
+    public Sprite OnMusicToggle;
+    public Sprite OffMusicToggle;
+    public Sprite OnFullScreenToggle;
+    public Sprite OffFullScreenToggle;
+
+    [Header("TopMenuButtons")]
+    public Button soundBtn;
+    public Button musicBtn;
+    public Button fullScreenBtn;
+
+    public FullscreenWebGLManager fullScreenWebGLManager;
+
+    public static MainSceneCanvasManager Instance { get; set; }
+
+#if UNITY_WEBGL
+
+    [DllImport("__Internal")]
+    private static extern void closewindow();
+
+    public void QuitAndClose()
+    {
+        Application.Quit();
+        closewindow();
+    }
+
+#endif
+
 
     // public void Play(bool vsCPU)
     // {
@@ -80,7 +119,6 @@ public class MainSceneCanvasManager : MonoBehaviour
     }
     #endregion
 
-
     #region LanguageChange
 
     public void LanguageChange(int index)
@@ -90,9 +128,111 @@ public class MainSceneCanvasManager : MonoBehaviour
 
     #endregion
 
+    #region FullScreen
+    private void Awake()
+    {
+        Instance = this;
+
+        if (Application.platform == RuntimePlatform.WebGLPlayer)
+        {
+            if (IsRunningOnAndroid())
+            {
+                fullScreenWebGLManager.EnterFullscreen();
+            }
+        }
+
+    }
+
+    public bool IsRunningOnAndroid()
+    {
+        return SystemInfo.operatingSystem.ToLower().Contains("android");
+
+    }
+
+    public bool IsRunningOniOS()
+    {
+        return SystemInfo.operatingSystem.ToLower().Contains("iphone") ||
+               SystemInfo.operatingSystem.ToLower().Contains("ipad") ||
+               SystemInfo.operatingSystem.ToLower().Contains("ios");
+    }
+
+
+    #endregion
+
+    #region TopMenuButtons
+
+
+    public void ToggleBoolSound()
+    {
+        Debug.Log("ToggleBoolSound");
+        soundToggle = !soundToggle;
+
+        MyAudioManager.Instance.ToggleVFXSound(soundToggle);
+
+        if (soundToggle)
+        {
+            soundBtn.image.sprite = OffSoundToggle;
+        }
+        else
+        {
+            soundBtn.image.sprite = OnSoundToggle;
+        }
+    }
+
+    public void ToggleBoolMusic()
+    {
+        musicToggle = !musicToggle;
+        MyAudioManager.Instance.ToggleMusicSound(musicToggle);
+
+        if (musicToggle)
+        {
+            musicBtn.image.sprite = OffMusicToggle;
+        }
+        else
+        {
+            musicBtn.image.sprite = OnMusicToggle;
+        }
+
+    }
+
+    public void OnPointerDown()
+    {
+        ToggleBoolean();
+        ToggleBoolFullScreen(isToggle);
+    }
+
+    public void ToggleBoolean()
+    {
+        isToggle = !isToggle;
+    }
+
+    public void ToggleBoolFullScreen(bool isToggle)
+    {
+
+        if (isToggle)
+        {
+            GameManager.Instance.fullScreenWebGLManager.EnterFullscreen();
+            fullScreenBtn.image.sprite = OnFullScreenToggle;
+        }
+        else
+        {
+            GameManager.Instance.fullScreenWebGLManager.ExitFullscreen();
+            fullScreenBtn.image.sprite = OffFullScreenToggle;
+        }
+    }
+
+    #endregion
+
     private void Start()
     {
+
+#if UNITY_ANDROID
+        Application.targetFrameRate = 60;
+        fullScreenBtn.gameObject.SetActive(false);
+#endif
+
         SetAI(false);
+
     }
 
     public void SelectGameMode(bool online)

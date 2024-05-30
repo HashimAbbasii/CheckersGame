@@ -6,7 +6,7 @@ public class TurnHandler : MonoBehaviour
     public PawnColor StartingPawnColor;
     public TurnTextChanger TurnTextChanger;
     public GameOverPanel GameOverPanel;
-    public  PawnMover moveAi;
+    public  AIPawnMover moveAi;
     private PawnColor turn;
     private int whitePawnCount;
     private int blackPawnCount;
@@ -14,8 +14,8 @@ public class TurnHandler : MonoBehaviour
     public CPUPlayer cpuPlayer;
     public GameObject boardPlayer;
     public GameObject starterTile;
-    private PawnsGenerator pawnsGenerator;
-    private TilesGenerator tilesGenerate;
+    private  AIPawnsGenerator pawnsGenerator;
+    private  AITilesGenerator tilesGenerate;
     public PawnMover moves;
     private void Awake()
     {
@@ -34,8 +34,8 @@ public class TurnHandler : MonoBehaviour
         int pawnRows = GetComponent<PawnsGenerator>().PawnRows;
         whitePawnCount = blackPawnCount = Mathf.CeilToInt(boardSize * pawnRows / 2f);
         cpuPlayer = GetComponent<CPUPlayer>();
-        boardPlayer = GameObject.Find("Board");
-        moveAi=boardPlayer.GetComponent<PawnMover>();
+        boardPlayer = GameObject.Find("AIBoard");
+        moveAi=boardPlayer.GetComponent<AIPawnMover>();
         TurnTextChanger.ChangeTurnText(turn); // Update turn text to reflect the initial turn
         StartCoroutine(RandomSelectPawns());
          StartCoroutine(IsGameVsCpu());
@@ -60,28 +60,28 @@ public class TurnHandler : MonoBehaviour
     IEnumerator RandomSelectPawns()
     {
         yield return new WaitForSeconds(1);
-        pawnsGenerator = boardPlayer.GetComponent<PawnsGenerator>();
-        tilesGenerate=boardPlayer.GetComponent<TilesGenerator>();
+        pawnsGenerator = boardPlayer.GetComponent<AIPawnsGenerator>();
+        tilesGenerate=boardPlayer.GetComponent<AITilesGenerator>();
         int randomIndex = Random.Range(0, pawnsGenerator.pawnSelected.Count);
-        moveAi.lastClickedPawn= pawnsGenerator.pawnSelected[randomIndex];
+        moveAi.lastSelectedPawn= pawnsGenerator.pawnSelected[randomIndex];
 
         if (randomIndex == 0)
         {
-            moveAi.lastClickedTile = tilesGenerate.newList[3];
+            moveAi.lastSelectedTile = tilesGenerate.newList[3];
         }
         else if (randomIndex == 1)
         {
 
-            moveAi.lastClickedTile = tilesGenerate.newList[2];
+            moveAi.lastSelectedTile = tilesGenerate.newList[2];
 
         }
         else if (randomIndex == 2)
         {
-            moveAi.lastClickedTile = tilesGenerate.newList[1];
+            moveAi.lastSelectedTile = tilesGenerate.newList[1];
         }
         else
         {
-            moveAi.lastClickedTile = tilesGenerate.newList[0];
+            moveAi.lastSelectedTile = tilesGenerate.newList[0];
         }
 
        // int getPawn=

@@ -18,8 +18,8 @@ public class TilesGenerator : MonoBehaviour, ITilesGenerator
     {
         CreateTileColumns();
         CreateTiles();
-        blackTilesArray = blackTilesList.ToArray();
-        StartCoroutine(fetchtiles());
+       // blackTilesArray = blackTilesList.ToArray();
+       // StartCoroutine(fetchtiles());
     }
 
     IEnumerator fetchtiles()
@@ -85,7 +85,7 @@ public class TilesGenerator : MonoBehaviour, ITilesGenerator
         else
         {
             instantiatedTile.GetComponent<Renderer>().material = BlackMaterial;
-            blackTilesList.Add(instantiatedTile); // Add the black tile to the list
+           // blackTilesList.Add(instantiatedTile); // Add the black tile to the list
         }
         
 
