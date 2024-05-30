@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 public class TilesGenerator : MonoBehaviour, ITilesGenerator
 {
@@ -6,11 +7,14 @@ public class TilesGenerator : MonoBehaviour, ITilesGenerator
     public GameObject Tile;
     public Material WhiteMaterial;
     public Material BlackMaterial;
+    public GameObject[] blackTilesArray;
+    private List<GameObject> blackTilesList = new List<GameObject>();
 
     private void Start()
     {
         CreateTileColumns();
         CreateTiles();
+        blackTilesArray = blackTilesList.ToArray();
     }
 
     private void Awake()
@@ -51,7 +55,16 @@ public class TilesGenerator : MonoBehaviour, ITilesGenerator
             columnTransform.position + Vector3.forward * rowIndex, Tile.transform.rotation,
             columnTransform);
         instantiatedTile.name = "Tile" + rowIndex;
-        instantiatedTile.GetComponent<Renderer>().material =
-            (columnIndex + rowIndex) % 2 != 0 ? WhiteMaterial : BlackMaterial;
+        if ((columnIndex + rowIndex) % 2 != 0)
+        {
+            instantiatedTile.GetComponent<Renderer>().material = WhiteMaterial;
+        }
+        else
+        {
+            instantiatedTile.GetComponent<Renderer>().material = BlackMaterial;
+            blackTilesList.Add(instantiatedTile); // Add the black tile to the list
+        }
+        
+
     }
 }
