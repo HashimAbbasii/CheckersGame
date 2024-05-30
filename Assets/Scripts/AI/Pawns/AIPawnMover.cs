@@ -3,13 +3,13 @@
 public class AIPawnMover : MonoBehaviour
 {
     private Move lastMove;
-    private GameObject lastSelectedTile;
-    private GameObject lastSelectedPawn;
-    private PawnMoveValidator pawnMoveValidator;
-    private MoveChecker moveChecker;
-    private PromotionChecker promotionChecker;
-    private TileGetter tileGetter;
-    private bool isMoveMulticapturing;
+    public GameObject lastSelectedTile;
+    public GameObject lastSelectedPawn;
+    public PawnMoveValidator pawnMoveValidator;
+    public MoveChecker moveChecker;
+    public PromotionChecker promotionChecker;
+    public TileGetter tileGetter;
+    public bool isMoveMulticapturing;
 
     private void Awake()
     {

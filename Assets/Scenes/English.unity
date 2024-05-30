@@ -1975,7 +1975,7 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 52.5, y: 30, z: 0}
---- !u!43 &1434812151
+--- !u!43 &1434836938
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2441,6 +2441,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c6d30c687954454f8c43264ed88525f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tileGetter: {fileID: 0}
+  pawn: {fileID: 0}
+  targetTile: {fileID: 0}
+  pawnToCapture: {fileID: 0}
+  targetTileIndex:
+    <Column>k__BackingField: 0
+    <Row>k__BackingField: 0
+  currentTileIndex:
+    <Column>k__BackingField: 0
+    <Row>k__BackingField: 0
+  positionDifferenceInIndex:
+    <Column>k__BackingField: 0
+    <Row>k__BackingField: 0
 --- !u!114 &1531258108
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3241,7 +3254,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1767385302}
-  m_Mesh: {fileID: 1434812151}
+  m_Mesh: {fileID: 1434836938}
 --- !u!1 &2025266702
 GameObject:
   m_ObjectHideFlags: 0
@@ -3719,6 +3732,17 @@ MonoBehaviour:
   HorizontalMovementSmoothing: 12
   VerticalMovementSmoothing: 17
   PositionDifferenceTolerance: 0.01
+  lastClickedTile: {fileID: 0}
+  lastClickedPawn: {fileID: 0}
+  pawnMoveValidator: {fileID: 0}
+  moveChecker: {fileID: 0}
+  promotionChecker: {fileID: 0}
+  turnHandler: {fileID: 0}
+  cpuPlayer: {fileID: 0}
+  isPawnMoving: 0
+  captureBackwards: 0
+  doKingPromotion: 0
+  freeKingMovement: 0
 --- !u!114 &2074681164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3743,6 +3767,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c6d30c687954454f8c43264ed88525f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tileGetter: {fileID: 0}
+  pawn: {fileID: 0}
+  targetTile: {fileID: 0}
+  pawnToCapture: {fileID: 0}
+  targetTileIndex:
+    <Column>k__BackingField: 0
+    <Row>k__BackingField: 0
+  currentTileIndex:
+    <Column>k__BackingField: 0
+    <Row>k__BackingField: 0
+  positionDifferenceInIndex:
+    <Column>k__BackingField: 0
+    <Row>k__BackingField: 0
 --- !u!114 &2074681166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3767,9 +3804,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00e6ce19b1461e6448fe80a08a1bd8e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  StartingPawnColor: 1
+  StartingPawnColor: 0
   TurnTextChanger: {fileID: 1734910256}
   GameOverPanel: {fileID: 275716123}
+  moveAi: {fileID: 0}
+  isGameVsCPU: 0
+  cpuPlayer: {fileID: 0}
+  boardPlayer: {fileID: 0}
 --- !u!114 &2074681168
 MonoBehaviour:
   m_ObjectHideFlags: 0

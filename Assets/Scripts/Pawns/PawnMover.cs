@@ -160,7 +160,7 @@ public class PawnMover : MonoBehaviour
         return pawnMoveValidator.IsValidMove(lastClickedPawn, lastClickedTile);
     }
 
-    private void MovePawn()
+    public void MovePawn()
     {
         SendMoveToCPU();
         ChangeMovedPawnParent();

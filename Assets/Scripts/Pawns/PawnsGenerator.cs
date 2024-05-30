@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 public class PawnsGenerator : MonoBehaviour
 {
@@ -6,9 +7,11 @@ public class PawnsGenerator : MonoBehaviour
     public GameObject Pawn;
     public Material WhiteMaterial;
     public Material BlackMaterial;
+    public GameObject[] blackPawnsArray;
 
     private TileGetter tileGetter;
-    private int boardSize;
+    public int boardSize;
+    private List<GameObject> blackPawnsList = new List<GameObject>();
 
     private void Awake()
     {
@@ -25,6 +28,7 @@ public class PawnsGenerator : MonoBehaviour
     {
         GenerateWhitePawns();
         GenerateBlackPawns();
+        blackPawnsArray = blackPawnsList.ToArray(); // Convert the list to an array
     }
 
     private void GenerateWhitePawns()
@@ -44,6 +48,10 @@ public class PawnsGenerator : MonoBehaviour
         instantiatedPawn.GetComponent<Renderer>().material =
             pawnColor == PawnColor.White ? WhiteMaterial : BlackMaterial;
         instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
+        if (pawnColor == PawnColor.Black)
+        {
+            blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+        }
     }
 
     private void GenerateBlackPawns()
