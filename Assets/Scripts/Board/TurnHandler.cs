@@ -17,6 +17,9 @@ public class TurnHandler : MonoBehaviour
     private  AIPawnsGenerator pawnsGenerator;
     private  AITilesGenerator tilesGenerate;
     public PawnMover moves;
+    public TileGetter tileGetter;
+    public PawnMoveValidator moveValidator;
+    private PawnMoveValidator pawnChecker;
     private void Awake()
     {
         //turn = StartingPawnColor;
@@ -31,11 +34,15 @@ public class TurnHandler : MonoBehaviour
         //moveAi = moveAi.GetComponent<PawnMover>();
         int boardSize = GetComponent<ITilesGenerator>().BoardSize;
         
+        
         int pawnRows = GetComponent<PawnsGenerator>().PawnRows;
         whitePawnCount = blackPawnCount = Mathf.CeilToInt(boardSize * pawnRows / 2f);
         cpuPlayer = GetComponent<CPUPlayer>();
         boardPlayer = GameObject.Find("AIBoard");
-        moveAi=boardPlayer.GetComponent<AIPawnMover>();
+        tileGetter=boardPlayer.GetComponent<TileGetter>();
+        tileGetter.GetComponent<TileGetter>();
+        moveValidator = boardPlayer.GetComponent<PawnMoveValidator>();
+       moveAi =boardPlayer.GetComponent<AIPawnMover>();
         TurnTextChanger.ChangeTurnText(turn); // Update turn text to reflect the initial turn
         StartCoroutine(RandomSelectPawns());
          StartCoroutine(IsGameVsCpu());
@@ -64,24 +71,30 @@ public class TurnHandler : MonoBehaviour
         tilesGenerate=boardPlayer.GetComponent<AITilesGenerator>();
         int randomIndex = Random.Range(0, pawnsGenerator.pawnSelected.Count);
         moveAi.lastSelectedPawn= pawnsGenerator.pawnSelected[randomIndex];
+        moveValidator.pawn = pawnsGenerator.pawnSelected[randomIndex];
+        moveValidator.pawnToCapture = pawnsGenerator.pawnSelected[randomIndex];
 
         if (randomIndex == 0)
         {
             moveAi.lastSelectedTile = tilesGenerate.newList[3];
+            moveValidator.targetTile = tilesGenerate.newList[3];
         }
         else if (randomIndex == 1)
         {
 
             moveAi.lastSelectedTile = tilesGenerate.newList[2];
+            moveValidator.targetTile = tilesGenerate.newList[2];
 
         }
         else if (randomIndex == 2)
         {
             moveAi.lastSelectedTile = tilesGenerate.newList[1];
+            moveValidator.targetTile = tilesGenerate.newList[1];
         }
         else
         {
             moveAi.lastSelectedTile = tilesGenerate.newList[0];
+            moveValidator.targetTile = tilesGenerate.newList[0];
         }
 
        // int getPawn=
