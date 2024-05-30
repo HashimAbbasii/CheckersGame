@@ -50,10 +50,11 @@ public class PawnMover : MonoBehaviour
         }
     }
 
+    
     private bool CanPawnBeSelected(GameObject pawn)
     {
         PawnColor turn = turnHandler.GetTurn();
-        if (isPawnMoving ||turn != GetPawnColor(pawn) ||isMoveMulticapturing ||!moveChecker.PawnHasAnyMove(pawn))
+        if (isPawnMoving || turn != GetPawnColor(pawn) || isMoveMulticapturing || !moveChecker.PawnHasAnyMove(pawn))
         {
             Debug.Log("Can be Select");
             return false;
@@ -103,11 +104,13 @@ public class PawnMover : MonoBehaviour
 
     public void TileClicked(GameObject tile)
     {
+        Debug.Log("Tile Clicked");
+        
         //TODO: Add available moves highlight.
         if (!CanTileBeClicked())
         {
             ///////...........ITS Work only when u click on wrong Block.................//
-            Debug.Log("Can Tiled be click");
+            Debug.Log("Tile Cant be clicked");
             return;
 
         }
@@ -129,13 +132,13 @@ public class PawnMover : MonoBehaviour
 
         if (IsMoveNoncapturingAndValid())
         {
-            Debug.Log("IsMoveNoncapturingAndValid");
+            Debug.Log("Move is a Non-Capturing And Valid");
             MovePawn();
 
         }
         else if (IsMoveCapturingAndValid())
         {
-            Debug.Log("IsMoveCapturingAndValid");
+            Debug.Log("Move is Capturing And Valid");
             CapturePawn();
 
         }
@@ -150,7 +153,6 @@ public class PawnMover : MonoBehaviour
     {
         if (moveChecker.PawnHasCapturingMove(lastClickedPawn))
         {
-
             return false;
         }
         return pawnMoveValidator.IsValidMove(lastClickedPawn, lastClickedTile);

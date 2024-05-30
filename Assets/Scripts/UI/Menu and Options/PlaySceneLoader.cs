@@ -15,18 +15,20 @@ public class PlaySceneLoader : MonoBehaviour
         }
         else
         {
-            switch (ManagerHandler.Instance.dataManager.gameRules)
-            {
-                case GameRules.Brazilian:
-                    SceneManager.LoadScene(ManagerHandler.Instance.dataManager.brazilianScene, LoadSceneMode.Single);
-                    break;
-                case GameRules.Russian:
-                    SceneManager.LoadScene(ManagerHandler.Instance.dataManager.russianScene, LoadSceneMode.Single);
-                    break;
-                case GameRules.English:
-                    SceneManager.LoadScene(ManagerHandler.Instance.dataManager.englishScene, LoadSceneMode.Single);
-                    break;
-            }
+            SceneManager.LoadScene(ManagerHandler.Instance.dataManager.englishScene, LoadSceneMode.Single);
+            
+            // switch (ManagerHandler.Instance.dataManager.gameRules)
+            // {
+            //     case GameRules.Brazilian:
+            //         SceneManager.LoadScene(ManagerHandler.Instance.dataManager.brazilianScene, LoadSceneMode.Single);
+            //         break;
+            //     case GameRules.Russian:
+            //         SceneManager.LoadScene(ManagerHandler.Instance.dataManager.russianScene, LoadSceneMode.Single);
+            //         break;
+            //     case GameRules.English:
+            //         SceneManager.LoadScene(ManagerHandler.Instance.dataManager.englishScene, LoadSceneMode.Single);
+            //         break;
+            // }
         }
     }
 
