@@ -5799,7 +5799,7 @@ MonoBehaviour:
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: LanguageChange
-        m_Mode: 3
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -7732,7 +7732,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &549003084
 RectTransform:
   m_ObjectHideFlags: 0
