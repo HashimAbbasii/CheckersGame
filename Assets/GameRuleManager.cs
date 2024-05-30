@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class GameRuleManager : MonoBehaviour
 {
@@ -25,7 +26,7 @@ public class GameRuleManager : MonoBehaviour
     #endregion
 
     public bool captureBackwards;
-    public bool doKingPromotion;
+    public bool doKingPromotionBetweenFlow;
     public bool flyingKingMovement;
     public bool breakFlowWhenPromoted;
 
@@ -36,19 +37,19 @@ public class GameRuleManager : MonoBehaviour
             case GameRules.Brazilian:
                 flyingKingMovement = true;
                 captureBackwards = true;
-                doKingPromotion = false;
+                doKingPromotionBetweenFlow = false;
                 breakFlowWhenPromoted = false;
                 break;
             case GameRules.Russian:
                 flyingKingMovement = true;
                 captureBackwards = true;
-                doKingPromotion = true;
+                doKingPromotionBetweenFlow = true;
                 breakFlowWhenPromoted = false;
                 break;
             case GameRules.English:
                 flyingKingMovement = false;
                 captureBackwards = false;
-                doKingPromotion = true;
+                doKingPromotionBetweenFlow = true;
                 breakFlowWhenPromoted = true;
                 break;
         }

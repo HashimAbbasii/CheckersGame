@@ -37,7 +37,6 @@ public class PawnMoveValidator : MonoBehaviour
         //     return positionDifferenceInIndex.Row == GetPawnRowMoveDirection();
         // }
 
-        
 
         validModeDirection = GetPawnRowMoveDirection();
         
@@ -112,7 +111,6 @@ public class PawnMoveValidator : MonoBehaviour
             // YEAH TAAB CHALY GHA JAAB DIAGONAL MOVE NAHI KAR SAKTA AND TILE OCCUPIED HOON.........//
             // Debug.Log("YEAH TAAB CHALY GHA JAAB DIAGONAL MOVE NAHI KAR SAKTA AND TILE OCCUPIED HOON");
             return false;
-
         }
         return IsCapturePositionChangeValid() && IsOpponentsPawnOnOneBeforeTargetTile();
     }
