@@ -297,6 +297,8 @@ public class PawnMover : MonoBehaviour
             //     MulticaptureOrEndTurn();
             // }
             
+            //...............omer and HASHIM Check this its not work on English and Russian and Brazlian on King State...........//
+
             if (GameRuleManager.Instance.doKingPromotionBetweenFlow)
             {
                 _hasPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
