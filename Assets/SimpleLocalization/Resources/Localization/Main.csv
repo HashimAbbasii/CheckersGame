@@ -18,3 +18,20 @@ MainMenu.Unlimited,Unlimited,Ilimitado,Безлимитный,Необмежен
 MainMenu.CreateRoom,Create Room,Crear habitación,Создать комнату,Створити кімнату,Créer une chambre,Crea stanza,إنشاء غرفة,Criar quarto,Platz schaffen
 MainMenu.RandomRoom,Random Room,Sala aleatoria,Случайная комната,Випадкова кімната,Salle aléatoire,Stanza casuale,غرفة عشوائية,Sala Aleatória,Zufälliger Raum
 MainMenu.Create,Create ,Crear ,Создавать ,Створити ,Créer ,Creare ,يخلق ,Criar ,Erstellen 
+MainMenu.BR,Brazilian Rules,Reglas brasileñas,Бразильские правила,Бразильські правила,Règles brésiliennes,Regole brasiliane,القواعد البرازيلية,Regras Brasileiras,Brasilianische Regeln
+MainMenu.Features,Features,Características,Функции,особливості,Caractéristiques,Caratteristiche,سمات,Características,Merkmale
+MainMenu.Board,Board,Junta,Доска,дошка,Conseil,Asse,سبورة,Quadro,Planke
+MainMenu.RR,Russian Rules,reglas rusas,Русские правила,Російські правила,Règles russes,Regole russe,القواعد الروسية,Regras Russas,Russische Regeln
+MainMenu.ER,English Rules,reglas inglesas,Английские правила,Правила англійської мови,Règles anglaises,Regole inglesi,قواعد اللغة الإنجليزية,Regras Inglesas,Englische Regeln
+MainMenu.BS,Board size:,Tamaño del tablero:,Размер платы:,Розмір плати:,Taille du tableau :,Dimensioni della scheda:,حجم اللوحة:,Tamanho da placa:,Brettgröße:
+MainMenu.8x8,8x8,8x8,8х8,8x8,8x8,8x8,8x8,8x8,8x8
+MainMenu.MC,Mandatory Captures:,Capturas obligatorias:,Обязательные захваты:,Обов'язкові знімки:,Captures obligatoires :,Catture obbligatorie:,الالتقاطات الإلزامية:,Capturas obrigatórias:,Obligatorische Erfassungen:
+MainMenu.max,"Yes, max Pieces","Sí, máximo de piezas","Да, максимум штук","Так, максимум штук","Oui, nombre maximum de pièces","Sì, pezzi massimi",نعم، الحد الأقصى للقطع,"Sim, máximo de peças","Ja, max. Stück"
+MainMenu.AP,"Yes, anyPieces","Si, cualquier pieza","Да, любые штуки","Так, будь-які шматки","Oui, toutes les pièces","Sì, qualsiasi pezzo",نعم، أي قطعة,"Sim, qualquer peça","Ja, anyPieces"
+MainMenu.FK,Flying Kings:,Reyes Voladores:,Летающие короли:,Літаючі королі:,Rois volants :,Re volanti:,ملوك الطيران:,Reis Voadores:,Fliegende Könige:
+MainMenu.Any,"Yes, anywhere","Si, en cualquier lugar","Да, где угодно","Так, де завгодно","Oui, n'importe où","Sì, ovunque",نعم، في أي مكان,"Sim, em qualquer lugar","Ja, überall"
+MainMenu.CB,Capture Backwards:,Capturar al revés:,Захват назад:,Знімок назад:,Capturer à l'envers :,Cattura all'indietro:,التقاط إلى الوراء:,Capturar para trás:,Rückwärts erfassen:
+MainMenu.Yes,Yes,Sí,Да,Так,Oui,SÌ,نعم,Sim,Ja
+MainMenu.No,No,No,Нет,Немає,Non,NO,لا,Não,NEIN
+MainMenu.king,Only King,solo rey,Только король,Тільки Король,Seul roi,Solo Re,الملك فقط,Único rei,Nur König
+MainMenu.Next,Next,Próximo,Следующий,Далі,Suivant,Prossimo,التالي,Próximo,Nächste

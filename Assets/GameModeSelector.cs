@@ -1,3 +1,4 @@
+using Assets.SimpleLocalization.Scripts;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,7 +7,7 @@ using UnityEngine;
 
 public class GameModeSelector : MonoBehaviour
 {
-    public TMP_Text gameModeText;
+    public LocalizedTextTMP gameModeText;
     
     public GameObject brazilianRules;
     public GameObject russianRules;
@@ -43,19 +44,22 @@ public class GameModeSelector : MonoBehaviour
         switch (ManagerHandler.Instance.dataManager.gameRules)
         {
             case GameRules.Brazilian:
-                gameModeText.text = "Brazilian Rules";
+                // gameModeText.text = "Brazilian Rules";
+                gameModeText.variableText = "MainMenu.BR";
                 brazilianRules.SetActive(true);
                 russianRules.SetActive(false);
                 englishRules.SetActive(false);
                 break;
             case GameRules.Russian:
-                gameModeText.text = "Russian Rules";
+                //gameModeText.text = "Russian Rules";
+                gameModeText.variableText = "MainMenu.RR";
                 brazilianRules.SetActive(false);
                 russianRules.SetActive(true);
                 englishRules.SetActive(false);
                 break;
             case GameRules.English:
-                gameModeText.text = "English Rules";
+               // gameModeText.text = "English Rules";
+                gameModeText.variableText = "MainMenu.ER";
                 brazilianRules.SetActive(false);
                 russianRules.SetActive(false);
                 englishRules.SetActive(true);
