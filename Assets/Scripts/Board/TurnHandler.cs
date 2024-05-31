@@ -119,7 +119,8 @@ public class TurnHandler : MonoBehaviour
     {
         if (!ManagerHandler.Instance.dataManager.vsAI)
         {
-            GameOverPanel.gameObject.SetActive(true);
+           HumanVsHumanGameOverPanel.gameObject.SetActive(true);
+            GameOverPanel.SetWinnerText(winnerPawnColor);
             //GameOverPanel.SetWinnerText(winnerPawnColor);
         }
         else if (winnerPawnColor == PawnColor.White)
@@ -128,8 +129,7 @@ public class TurnHandler : MonoBehaviour
         }
         else
         {
-            HumanVsHumanGameOverPanel.gameObject.SetActive(true);
-            GameOverPanel.SetWinnerText(winnerPawnColor);
+             GameOverPanel.gameObject.SetActive(true);
         }
         
     }
