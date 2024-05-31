@@ -64,9 +64,22 @@ public class AIPawnMover : MonoBehaviour
 
     private void CapturePawn()
     {
+
         ChangePawnParent();
         DeactivateAndAddCapturedPawn();
-        CheckPromotion();
+        CheckPromotion(); // 
+
+        // After promotion, check if the pawn is now a king before handling multi-capture logic
+        if (lastSelectedPawn.GetComponent<IPawnProperties>().IsKing)
+        {
+           
+            if (GameRuleManager.Instance.breakFlowWhenPromoted)
+            {
+               
+                return;
+            }
+        }
+
         CheckMulticapture();
     }
 
