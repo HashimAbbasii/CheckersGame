@@ -256,6 +256,12 @@ public class MainSceneCanvasManager : MonoBehaviour
         TitleScreenAnimator.SetTrigger("PlayGame");
     }
     
+    public void Play(int difficulty)
+    {
+        ManagerHandler.Instance.dataManager.SetDifficulty(difficulty);
+        TitleScreenAnimator.SetTrigger("PlayGame");
+    }
+    
     public void ExitGame()
     {
         Application.Quit();
