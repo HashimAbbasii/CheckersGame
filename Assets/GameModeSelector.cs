@@ -46,6 +46,8 @@ public class GameModeSelector : MonoBehaviour
             case GameRules.Brazilian:
                 // gameModeText.text = "Brazilian Rules";
                 gameModeText.variableText = "MainMenu.BR";
+                LanguageManager.OnVariableChanged();
+
                 brazilianRules.SetActive(true);
                 russianRules.SetActive(false);
                 englishRules.SetActive(false);
@@ -53,6 +55,8 @@ public class GameModeSelector : MonoBehaviour
             case GameRules.Russian:
                 //gameModeText.text = "Russian Rules";
                 gameModeText.variableText = "MainMenu.RR";
+                LanguageManager.OnVariableChanged();
+
                 brazilianRules.SetActive(false);
                 russianRules.SetActive(true);
                 englishRules.SetActive(false);
@@ -60,6 +64,8 @@ public class GameModeSelector : MonoBehaviour
             case GameRules.English:
                // gameModeText.text = "English Rules";
                 gameModeText.variableText = "MainMenu.ER";
+                LanguageManager.OnVariableChanged();
+
                 brazilianRules.SetActive(false);
                 russianRules.SetActive(false);
                 englishRules.SetActive(true);
