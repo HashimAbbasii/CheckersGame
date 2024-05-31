@@ -12,7 +12,7 @@ public class PromotionChecker : MonoBehaviour
     public bool CheckPromotion(GameObject pawnToCheck)
     {
         var pawnProperties = pawnToCheck.GetComponent<IPawnProperties>();
-        if (pawnProperties.IsKing) return true;
+        if (pawnProperties.IsKing) return false;
         
         var tileIndex = pawnProperties.GetTileIndex();
         int promotionRow = GetPromotionRow(pawnProperties);
