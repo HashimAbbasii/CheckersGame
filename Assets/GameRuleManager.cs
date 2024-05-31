@@ -19,8 +19,6 @@ public class GameRuleManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        
-        DontDestroyOnLoad(gameObject);
     }
     
     #endregion
