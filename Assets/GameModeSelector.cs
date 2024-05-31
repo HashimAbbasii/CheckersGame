@@ -15,6 +15,11 @@ public class GameModeSelector : MonoBehaviour
 
     private int index;
 
+    public void Start()
+    {
+        gameModeText.LocalizationKey = "MainMenu.BR";
+        LanguageManager.OnVariableChanged();
+    }
     public void SelectGameRulesNext()
     {
         index++;
@@ -45,7 +50,7 @@ public class GameModeSelector : MonoBehaviour
         {
             case GameRules.Brazilian:
                 // gameModeText.text = "Brazilian Rules";
-                gameModeText.variableText = "MainMenu.BR";
+                gameModeText.LocalizationKey = "MainMenu.BR";
                 LanguageManager.OnVariableChanged();
 
                 brazilianRules.SetActive(true);
@@ -54,7 +59,7 @@ public class GameModeSelector : MonoBehaviour
                 break;
             case GameRules.Russian:
                 //gameModeText.text = "Russian Rules";
-                gameModeText.variableText = "MainMenu.RR";
+                gameModeText.LocalizationKey = "MainMenu.RR";
                 LanguageManager.OnVariableChanged();
 
                 brazilianRules.SetActive(false);
@@ -62,8 +67,8 @@ public class GameModeSelector : MonoBehaviour
                 englishRules.SetActive(false);
                 break;
             case GameRules.English:
-               // gameModeText.text = "English Rules";
-                gameModeText.variableText = "MainMenu.ER";
+                // gameModeText.text = "English Rules";
+                gameModeText.LocalizationKey = "MainMenu.ER";
                 LanguageManager.OnVariableChanged();
 
                 brazilianRules.SetActive(false);
