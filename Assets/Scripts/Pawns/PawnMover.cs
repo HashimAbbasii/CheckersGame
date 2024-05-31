@@ -272,9 +272,11 @@ public class PawnMover : MonoBehaviour
         Destroy(pawnToCapture);
     }
 
+    bool _hasPromoted = false;
+    
     private void PawnMoved(bool isCapturing)
     {
-        var hasPromoted = false;
+        _hasPromoted = false;
         
         if (isCapturing)
         {
@@ -297,12 +299,12 @@ public class PawnMover : MonoBehaviour
             
             if (GameRuleManager.Instance.doKingPromotionBetweenFlow)
             {
-                hasPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
+                _hasPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
             }
 
             if (GameRuleManager.Instance.breakFlowWhenPromoted)
             {
-                if (hasPromoted)
+                if (_hasPromoted)
                 {
                     EndTurn();
                 }
@@ -322,11 +324,11 @@ public class PawnMover : MonoBehaviour
             }
             else
             {
-                // if (!hasCheckPromotion)
+                // if (!hasPromoted)
                 // {
                 //     promotionChecker.CheckPromotion(lastClickedPawn);
                 // }
-                MulticaptureOrEndTurn();
+                MyCheckMultiCaptureOrEndTurn();
             }
             
         }
@@ -349,6 +351,20 @@ public class PawnMover : MonoBehaviour
         }
     }
 
+    private void MyCheckMultiCaptureOrEndTurn()
+    {
+        if (moveChecker.PawnHasCapturingMove(lastClickedPawn))
+        {
+            Multicapture();
+        }
+        else
+        {
+            if (!_hasPromoted)
+                promotionChecker.CheckPromotion(lastClickedPawn);
+            EndTurn();
+        }
+    }
+    
     private void Multicapture()
     {
         isMoveMulticapturing = true;
