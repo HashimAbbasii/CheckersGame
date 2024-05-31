@@ -33,7 +33,12 @@ public class MainSceneCanvasManager : MonoBehaviour
     public Button soundBtn;
     public Button musicBtn;
     public Button fullScreenBtn;
-    
+
+
+    [Header("OnlinePlayInputFields")]
+    public InputField lobbyInputField;
+    public InputField createRoomInputField;
+
 
     public FullscreenWebGLManager fullScreenWebGLManager;
 
@@ -254,5 +259,11 @@ public class MainSceneCanvasManager : MonoBehaviour
     public void ExitGame()
     {
         Application.Quit();
+    }
+
+    public void ClearInputFields()
+    {
+        lobbyInputField.text = "";
+        createRoomInputField.text = "";
     }
 }
