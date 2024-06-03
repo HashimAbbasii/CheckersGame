@@ -2,7 +2,7 @@ Key,English,Spanish,Russian,Ukrainian,French,Italian,Arabic,Portuguese,German
 MainMenu.OnlinePlay,Online Play,Juego en línea,Онлайн-игра,Онлайн гра,Jouer en ligne,Gioco in linea,اللعب على الانترنت,Jogo on-line,Online-Spiel
 MainMenu.OfflinePlay,Offline Play,Jugar sin conexión,Оффлайн игра,Відтворення в автономному режимі,Jouer hors ligne,Gioca offline,اللعب دون اتصال,Jogo off-line,Offline-Spiel
 OfflineMode.VsHuman,Vs Human,contra humano,против человека,Проти людини,Contre l'humain,Contro Umano,مقابل الإنسان,Contra Humano,Gegen Mensch
-OfflineMode.VsComputer,Vs Computer,contra computadora,против компьютера,Проти комп'ютера,Contre l'ordinateur,Contro il computer,مقابل الكمبيوتر,Contra o computador,Gegen Computer
+OfflineMode.VsComputer,Vs Computer,contra computadora,против компьютера,Проти комп'ютера,Contre ordinateur,Contro il computer,مقابل الكمبيوتر,Contra o computador,Gegen Computer
 OnlineMode.EnterName,Enter your Name,Introduzca su nombre,Введите ваше имя,Введіть ім'я,Entrez votre nom,Inserisci il tuo nome,أدخل أسمك,Digite seu nome,Gib deinen Namen ein
 OnlineMode.Login,Login,Acceso,Авторизоваться,Логін,Se connecter,Login,تسجيل الدخول,Conecte-se,Anmeldung
 MainMenu.PlayComputer,Play Computer,Jugar a la computadora,Играть в компьютер,Гратися на комп'ютері,Jouer à l'ordinateur,Giocare al computer,العب الكمبيوتر,Jogar computador,Computer spielen
@@ -36,3 +36,5 @@ MainMenu.No,No,No,Нет,Немає,Non,NO,لا,Não,NEIN
 MainMenu.king,Only King,solo rey,Только король,Тільки Король,Seul roi,Solo Re,الملك فقط,Único rei,Nur König
 MainMenu.Next,Next,Próximo,Следующий,Далі,Suivant,Prossimo,التالي,Próximo,Nächste
 MainMenu.Play,Play,Jugar,Играть,грати,Jouer,Giocare,يلعب,Jogar,Spielen
+GamePlay.Points,Points,Puntos,Точки,Очки,Points,Punti,نقاط,Pontos,Punkte
+GamePlay.JusNumber,{0},{0},{0},{0},{0},{0},{0},{0},{0}
