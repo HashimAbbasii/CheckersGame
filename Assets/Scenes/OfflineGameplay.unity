@@ -1781,11 +1781,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 512313110}
-<<<<<<< Updated upstream
   m_Mesh: {fileID: 1480284624}
-=======
-  m_Mesh: {fileID: 126849040}
->>>>>>> Stashed changes
 --- !u!4 &512313113
 Transform:
   m_ObjectHideFlags: 1
