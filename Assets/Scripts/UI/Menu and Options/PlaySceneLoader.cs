@@ -34,6 +34,6 @@ public class PlaySceneLoader : MonoBehaviour
 
     public void FadeMenuMusic()
     {
-        MenuAudio.FadeMenuMusic();
+       // MenuAudio.FadeMenuMusic();
     }
 }

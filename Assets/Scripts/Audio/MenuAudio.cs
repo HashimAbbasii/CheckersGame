@@ -22,8 +22,8 @@ public class MenuAudio : MonoBehaviour
 
     private void Start()
     {
-        SetInitialVolumeValues();
-        SetVolume();
+       // SetInitialVolumeValues();
+      //  SetVolume();
     }
 
     private void SetInitialVolumeValues()

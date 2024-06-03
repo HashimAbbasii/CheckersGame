@@ -50,7 +50,9 @@ public class PawnProperties : MonoBehaviour, IPawnProperties
     private void PlayPromotionSound()
     {
         var gameAudio = GameObject.FindGameObjectWithTag("Audio").GetComponent<GameAudio>();
-        gameAudio.PlayPromotionSound();
+        //gameAudio.PlayPromotionSound();
+
+        ManagerHandler.Instance.audioManager.PlayPromotionSound();
     }
 
     public void AddPawnSelection()

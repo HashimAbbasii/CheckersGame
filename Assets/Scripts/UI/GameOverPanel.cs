@@ -43,7 +43,7 @@ public class GameOverPanel : MonoBehaviour
 
     public void FadeGameMusic()
     {
-        GameAudio.FadeGameMusic();
+        //GameAudio.FadeGameMusic();
     }
 
     public void ExitGame()

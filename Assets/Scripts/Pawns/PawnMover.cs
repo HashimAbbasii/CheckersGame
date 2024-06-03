@@ -70,7 +70,8 @@ public class PawnMover : MonoBehaviour
         }
         lastClickedPawn = pawn;
         AddPawnSelection();
-        GameAudio.PlayButtonClickSound();
+        // GameAudio.PlayButtonClickSound();
+        ManagerHandler.Instance.audioManager.ButtonClicked();
     }
 
     private void AddPawnSelection()
@@ -82,7 +83,8 @@ public class PawnMover : MonoBehaviour
     {
         RemoveLastClickedPawnSelection();
         lastClickedPawn = null;
-        GameAudio.PlayButtonClickSound();
+        //GameAudio.PlayButtonClickSound();
+        ManagerHandler.Instance.audioManager.ButtonClicked();
     }
 
     private void RemoveLastClickedPawnSelection()
@@ -169,7 +171,9 @@ public class PawnMover : MonoBehaviour
         isPawnMoving = false;
         PawnMoved(false);
         // EndTurn();
-        GameAudio.PlayPawnSound();
+
+        //GameAudio.PlayPawnSound();
+        ManagerHandler.Instance.audioManager.PlayPawnSound();
     }
 
     private void EndTurn()
@@ -213,7 +217,9 @@ public class PawnMover : MonoBehaviour
         isPawnMoving = false;
         PawnMoved(true);
         // MulticaptureOrEndTurn();
-        GameAudio.PlayPawnSound();
+
+        // GameAudio.PlayPawnSound();
+        ManagerHandler.Instance.audioManager.PlayPawnSound();
     }
 
     private IEnumerator DoCaptureMovement()

@@ -20,14 +20,23 @@ public class AudioManager : MonoBehaviour
 
     [Header("Audio Clips")]
     public AudioClip pawnPlacement;
-    public AudioClip diceRoll;
+    public AudioClip buttonClicked;
+    public AudioClip promotionSound;
+
     public AudioClip actionSuccess;
     public AudioClip actionFail;
-    public AudioClip buttonClicked;
+    
     public AudioClip gameWin;
     public AudioClip gameLose;
     public AudioClip menuMusic;
     public AudioClip gameMusic;
+
+
+
+    public void PlayPromotionSound()
+    {
+        vfxAudioSource.PlayOneShot(promotionSound);
+    }
 
 
     public void ButtonClicked()
@@ -35,16 +44,11 @@ public class AudioManager : MonoBehaviour
         vfxAudioSource.PlayOneShot(buttonClicked);
     }
 
-    public void DiceRoll()
-    {
-        vfxAudioSource.PlayOneShot(diceRoll);
-    }
-
-
-    public void PawnPlacement()
+    public void PlayPawnSound()
     {
         vfxAudioSource.PlayOneShot(pawnPlacement);
     }
+
 
 
     public void GameWon()
@@ -81,23 +85,6 @@ public class AudioManager : MonoBehaviour
     }
 
 
-    private void PlaceShip()
-    {
-        if (vfxAudioSource.isPlaying)
-            vfxAudioSource.Stop();
-        vfxAudioSource.clip = pawnPlacement;
-        //vfxAudioSource.Play();
-    }
-
-    public void ActionFailed()
-    {
-        vfxAudioSource.PlayOneShot(actionFail);
-    }
-
-    public void ActionSucceeded()
-    {
-        vfxAudioSource.PlayOneShot(actionSuccess);
-    }
 
     public void ToggleMusicSound(bool toggle)
     {
