@@ -34,6 +34,7 @@ public class AlwaysOnCanvas : MonoBehaviour
     public Button musicBtn;
     public Button fullScreenBtn;
     public Button infoBtn;
+    public Button pauseBtn;
 
 
     private void Awake()
@@ -57,27 +58,8 @@ public class AlwaysOnCanvas : MonoBehaviour
         fullScreenBtn.gameObject.SetActive(false);
 #endif
 
-
     }
 
-
-    private void Update()
-    {
-        StartCoroutine(CheckIfGameStarted());
-    }
-
-    public IEnumerator CheckIfGameStarted()
-    {
-        //if(gameStarted)
-        //{
-        //    infoBtn.gameObject.SetActive(false);
-        //}
-        //else
-        //{
-        //    infoBtn.gameObject.SetActive(true);
-        //}
-        yield return null;
-    }
 
     #region TopMenu
     public void MenuButtonToggle()
@@ -103,7 +85,7 @@ public class AlwaysOnCanvas : MonoBehaviour
     private IEnumerator AnimateTopMenu(bool toggle)
     {
 #if UNITY_ANDROID
-        buttons[2].gameObject.SetActive(false);
+        buttons[4].gameObject.SetActive(false);
 #endif
 
         float elapsedTime = 0;
@@ -113,11 +95,15 @@ public class AlwaysOnCanvas : MonoBehaviour
         {
             topMenu.startCorner = GridLayoutGroup.Corner.LowerLeft;
             topMenu.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+
+            buttons[1].gameObject.SetActive(false);
         }
         else
         {
             topMenu.startCorner = GridLayoutGroup.Corner.UpperRight;
             topMenu.constraint = GridLayoutGroup.Constraint.FixedRowCount;
+
+            buttons[0].gameObject.SetActive(false);
         }
 
         if (toggle)
@@ -210,6 +196,11 @@ public class AlwaysOnCanvas : MonoBehaviour
             ManagerHandler.Instance.gameManager.fullScreenWebGLManager.ExitFullscreen();
             fullScreenBtn.image.sprite = OffFullScreenToggle;
         }
+    }
+
+    public void ActivePausePanel()
+    {
+        GameplayCanvasHandler.Instance.pauseGame();
     }
 
     #endregion

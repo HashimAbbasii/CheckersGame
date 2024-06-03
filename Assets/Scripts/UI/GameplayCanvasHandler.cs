@@ -10,8 +10,19 @@ public class GameplayCanvasHandler : MonoBehaviour
     public GameOverPanel YouWinPanel;
     public GameObject pausePanel;
 
+<<<<<<< Updated upstream
     
     public void PauseGame()
+=======
+    public static GameplayCanvasHandler Instance;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    public void pauseGame()
+>>>>>>> Stashed changes
     {
         pausePanel.SetActive(true);
         Time.timeScale = 0;
