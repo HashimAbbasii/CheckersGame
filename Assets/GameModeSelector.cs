@@ -14,9 +14,11 @@ public class GameModeSelector : MonoBehaviour
     public GameObject englishRules;
 
     private int index;
+    
 
     public void Start()
     {
+        //testS = ManagerHandler.Instance.dataManager.gameRules.ToString();
         gameModeText.LocalizationKey = "MainMenu.BR";
         LanguageManager.OnVariableChanged();
     }
@@ -42,10 +44,11 @@ public class GameModeSelector : MonoBehaviour
         SelectGameRules(index);
     }
 
+
     private void SelectGameRules(int rules)
     {
         ManagerHandler.Instance.dataManager.gameRules = (GameRules)rules;
-        
+
         switch (ManagerHandler.Instance.dataManager.gameRules)
         {
             case GameRules.Brazilian:

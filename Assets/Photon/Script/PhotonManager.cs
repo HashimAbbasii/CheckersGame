@@ -35,11 +35,13 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     private Dictionary<int, GameObject> playerListGameObject;
     public TextMeshProUGUI roomCreateReference;
 
-    [Header("Room List Panel")]
+    [Header("Room List info")]
     public RoomEntry roomListPrefab;
     public RectTransform roomListParent;
+    public string referenceMode;
+    public string referenceTime;
 
-    [Header("Inside Room Panel")]
+    [Header("Inside Room info")]
     public GameObject InsideRoomPanel;
     public PlayerEntry playerListItemPrefab;
     public RectTransform playerListItemParent;
@@ -50,12 +52,13 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     //public DateTime startingTime;
     public bool multiPlayerMode = false;
 
+
     #region UnityMethod
     public override void OnConnected()
     {
         Debug.Log("Connected to Internet");
     }
-    public void onCancelClick()
+    public void OnCancelClick()
     {
         ActiveMyPanel(LobbyPanel.name);
     }
@@ -66,14 +69,17 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     }
     public override void OnConnectedToMaster()
     {
-        Debug.Log(PhotonNetwork.LocalPlayer.NickName + "is connected to photon");
+        Debug.Log(PhotonNetwork.LocalPlayer.NickName + " is connected to photon");
         onlinePanel.gameObject.SetActive(false);
         ActiveMyPanel(LobbyPanel.name);
 
     }
     public GameObject onlinePanel;
 
-
+    public void GameRuleSelection()
+    {
+        referenceMode = ManagerHandler.Instance.dataManager.gameRules.ToString();
+    }
 
     public override void OnRoomListUpdate(List<RoomInfo> roomList)
     {
@@ -131,7 +137,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     public void OnLoginClick()
     {
 
-        PhotonNetwork.LocalPlayer.NickName = name;
+        PhotonNetwork.LocalPlayer.NickName = userNameText.text;
         PhotonNetwork.ConnectUsingSettings();
         ActiveMyPanel(ConnectingPanel.name);
         roomNameText.text = "";
