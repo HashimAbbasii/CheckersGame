@@ -5,14 +5,17 @@ using UnityEngine;
 using Photon.Pun;
 using TMPro;
 using UnityEngine.UI;
+using Photon.Realtime;
 
 public class PhotonManager : MonoBehaviourPunCallbacks
 {
     public InputField userNameText;
+    public InputField roomNameText;
 
     [Header("PanelActivate")]
     public GameObject MainMenuPanel;
     public GameObject LobbyPanel;
+    public GameObject ConnectingPanel;
     // Start is called before the first frame update
     void Start()
     {
@@ -35,6 +38,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         {
             PhotonNetwork.LocalPlayer.NickName=name;
             PhotonNetwork.ConnectUsingSettings();
+            ConnectingPanel.SetActive(true);
         }
         else
         {
@@ -42,6 +46,22 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         }
 
 
+    }
+
+    public void OnClickRoomCreate()
+    {
+        string roomName=roomNameText.text;
+        if(string.IsNullOrEmpty(roomName))
+        {
+            roomName = roomName+Random.Range(0,1000);
+
+
+
+        }
+
+        RoomOptions roomOptions = new RoomOptions();
+        roomOptions.MaxPlayers = 2;
+        PhotonNetwork.CreateRoom(roomName, roomOptions);
     }
 
     #endregion
@@ -56,17 +76,27 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     public override void OnConnectedToMaster()
     {
         base.OnConnectedToMaster();
+        ConnectingPanel.gameObject.SetActive(false);
         Debug.Log(PhotonNetwork.LocalPlayer.NickName + " is connected to photon");
         MainMenuPanel.SetActive(false);
         LobbyPanel.gameObject.SetActive(true);
         //ActiveMyPanel(LobbyPanel.name);
     }
+    public override void OnCreatedRoom()
+    {
+        Debug.Log(PhotonNetwork.CurrentRoom.Name + " is connected to photon");
+    }
 
+    public override void OnJoinedRoom()
+    {
+        base.OnJoinedRoom();
+        Debug.Log(PhotonNetwork.LocalPlayer.NickName + " Room Joined");
+    }
     #endregion
 
     #region _public Method
 
-    
+
 
     #endregion
 
