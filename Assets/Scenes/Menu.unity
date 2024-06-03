@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.3708985, g: 0.3783704, b: 0.35722548, a: 1}
+  m_IndirectSpecularColor: {r: 0.37311953, g: 0.38074014, b: 0.3587274, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -8417,7 +8417,7 @@ MonoBehaviour:
   musicBtn: {fileID: 1991214405}
   fullScreenBtn: {fileID: 1536183881}
   infoBtn: {fileID: 1550587230}
-  pauseBtn: {fileID: 630926566}
+  pauseBtn: {fileID: 0}
 --- !u!1 &760643182
 GameObject:
   m_ObjectHideFlags: 0
@@ -11127,11 +11127,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5727d83b71fe7b04d9e4134e8765f9a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  lobbyPanelInputField: {fileID: 0}
+  createRoomPanelInputField: {fileID: 0}
   userNameText: {fileID: 118109450}
   roomNameText: {fileID: 1621508266}
-  MainMenuPanel: {fileID: 2033332574}
+  maxPlayer: {fileID: 0}
   LobbyPanel: {fileID: 1579211945}
+  PlayerNamePanel: {fileID: 0}
+  RoomCreatePanel: {fileID: 598586016}
   ConnectingPanel: {fileID: 992326251}
+  Roomlist: {fileID: 1007082654}
+  roomCreateReference: {fileID: 0}
+  roomListPrefab: {fileID: 7143344332003013538, guid: cd3436a3f953e4740a8585d12e618884,
+    type: 3}
+  roomListParent: {fileID: 1288009063}
+  InsideRoomPanel: {fileID: 924914238}
+  playerListItemPrefab: {fileID: 3546963946586361549, guid: 6ae31aa2794f7b4459d963a006afd3b1,
+    type: 3}
+  playerListItemParent: {fileID: 2139017027}
+  PlayButton: {fileID: 0}
+  referenceText: {fileID: 0}
+  loginButton: {fileID: 0}
+  multiPlayerMode: 0
+  onlinePanel: {fileID: 2033332574}
+  joinLobbyButton: {fileID: 0}
+  DestroyPurpose: {fileID: 0}
 --- !u!1 &945097409
 GameObject:
   m_ObjectHideFlags: 0
