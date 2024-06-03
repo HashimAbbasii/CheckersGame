@@ -620,9 +620,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1402939517}
-  - {fileID: 2024843315}
+  m_Children: []
   m_Father: {fileID: 970401730}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -13435,6 +13433,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b3b1fef632598f4cbbf9c5844832a66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  vfxAudioSource: {fileID: 1402939518}
+  musicAudioSource: {fileID: 2024843316}
+  audioMixer: {fileID: 24100000, guid: 58af416e39dc0bd4283497b2a2cb6a9c, type: 2}
+  pawnPlacement: {fileID: 0}
+  diceRoll: {fileID: 0}
+  actionSuccess: {fileID: 0}
+  actionFail: {fileID: 0}
+  buttonClicked: {fileID: 0}
+  gameWin: {fileID: 0}
+  gameLose: {fileID: 0}
+  menuMusic: {fileID: 0}
+  gameMusic: {fileID: 0}
 --- !u!4 &1382404521
 Transform:
   m_ObjectHideFlags: 0
@@ -13446,7 +13456,9 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1402939517}
+  - {fileID: 2024843315}
   m_Father: {fileID: 970401730}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -13474,12 +13486,12 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1402939516}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 83971804}
+  m_Father: {fileID: 1382404521}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &1402939518
@@ -19069,12 +19081,12 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2024843314}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 83971804}
+  m_Father: {fileID: 1382404521}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &2024843316
