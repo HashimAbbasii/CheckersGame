@@ -240,7 +240,10 @@ public class MainSceneCanvasManager : MonoBehaviour
         SetAI(false);
 
     }
+    public void SceneChanger()
+    {
 
+    }
     public void SelectGameMode(bool online)
     {
         ManagerHandler.Instance.networkManager.isOnlineGame = online;

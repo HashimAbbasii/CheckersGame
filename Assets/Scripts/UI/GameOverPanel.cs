@@ -17,6 +17,7 @@ public class GameOverPanel : MonoBehaviour
 
     public void SetWinnerText(PawnColor winnerPawnColor)
     {
+        Debug.Log("Winner pawn color: " + winnerPawnColor);
         WinnerText.text = winnerPawnColor.ToString().ToUpper() + " WINS";
     }
 
