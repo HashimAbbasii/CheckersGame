@@ -208,6 +208,82 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 12064228}
   m_CullTransparentMesh: 1
+--- !u!1 &82763896
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 82763897}
+  - component: {fileID: 82763899}
+  - component: {fileID: 82763898}
+  m_Layer: 5
+  m_Name: Image (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &82763897
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 82763896}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2082057415}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -4.3098755, y: 11.388306}
+  m_SizeDelta: {x: -1198.193, y: -437.9146}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &82763898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 82763896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.23921569}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: c121b4a7768e2b44aa0929458158625c, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &82763899
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 82763896}
+  m_CullTransparentMesh: 1
 --- !u!1 &124416922
 GameObject:
   m_ObjectHideFlags: 0
@@ -1062,6 +1138,7 @@ RectTransform:
   m_Children:
   - {fileID: 12064229}
   - {fileID: 2246645378287545888}
+  - {fileID: 82763897}
   m_Father: {fileID: 0}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1495,6 +1572,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: HvsH_GameOverPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 1643523820570848418, guid: 3dad9d13d92b53a4a9106083e0438153,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1643523820570848429, guid: 3dad9d13d92b53a4a9106083e0438153,
         type: 3}
       propertyPath: m_Pivot.x
@@ -1798,7 +1880,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: fe7427534f4cf6646a6021017a14781d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7478a8c5725d8dc4aadae28ae9eecef0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1951,56 +2033,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 12064229}
     m_Modifications:
-    - target: {fileID: 5592337987835350342, guid: 88813983b32aba448a9af99b7d4d6205,
-        type: 3}
-      propertyPath: m_Color.b
-      value: 0.4433962
-      objectReference: {fileID: 0}
-    - target: {fileID: 5592337987835350342, guid: 88813983b32aba448a9af99b7d4d6205,
-        type: 3}
-      propertyPath: m_Color.g
-      value: 0.4433962
-      objectReference: {fileID: 0}
-    - target: {fileID: 5592337987835350342, guid: 88813983b32aba448a9af99b7d4d6205,
-        type: 3}
-      propertyPath: m_Color.r
-      value: 0.4433962
-      objectReference: {fileID: 0}
-    - target: {fileID: 5592337987835350342, guid: 88813983b32aba448a9af99b7d4d6205,
-        type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6953959504006774462, guid: 88813983b32aba448a9af99b7d4d6205,
-        type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6953959504006774462, guid: 88813983b32aba448a9af99b7d4d6205,
-        type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6953959504006774462, guid: 88813983b32aba448a9af99b7d4d6205,
-        type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6953959504006774462, guid: 88813983b32aba448a9af99b7d4d6205,
-        type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6953959504006774462, guid: 88813983b32aba448a9af99b7d4d6205,
-        type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6953959504006774462, guid: 88813983b32aba448a9af99b7d4d6205,
-        type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7673479068108251036, guid: 88813983b32aba448a9af99b7d4d6205,
         type: 3}
       propertyPath: m_Pivot.x
@@ -2110,16 +2142,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: PausePanel
-      objectReference: {fileID: 0}
-    - target: {fileID: 7673479068108251039, guid: 88813983b32aba448a9af99b7d4d6205,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7917653344420435813, guid: 88813983b32aba448a9af99b7d4d6205,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 88813983b32aba448a9af99b7d4d6205, type: 3}
