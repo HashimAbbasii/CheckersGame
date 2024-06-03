@@ -28,3 +28,9 @@ public class GameManager : MonoBehaviour
     public FullscreenWebGLManager fullScreenWebGLManager;
     
 }
+public enum Scenes
+{
+    MainMenu,
+    Gameplay,
+    Multiplayer
+}

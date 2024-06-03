@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class MainSceneCanvasManager : MonoBehaviour
 {
@@ -240,10 +241,7 @@ public class MainSceneCanvasManager : MonoBehaviour
         SetAI(false);
 
     }
-    public void SceneChanger()
-    {
 
-    }
     public void SelectGameMode(bool online)
     {
         ManagerHandler.Instance.networkManager.isOnlineGame = online;
@@ -276,3 +274,4 @@ public class MainSceneCanvasManager : MonoBehaviour
         createRoomInputField.text = "";
     }
 }
+
