@@ -113,17 +113,44 @@ public class MainSceneCanvasManager : MonoBehaviour
     
     public void Play()
     {
-        TitleScreenAnimator.SetTrigger("PlayGame");
-        
+        LoadScene();
+        //TitleScreenAnimator.SetTrigger("PlayGame");
+
     }
     
     public void Play(int difficulty)
     {
         ManagerHandler.Instance.dataManager.SetDifficulty(difficulty);
-        TitleScreenAnimator.SetTrigger("PlayGame");
+        LoadScene();
+        //TitleScreenAnimator.SetTrigger("PlayGame");
         AlwaysOnCanvas.Instance.gameStarted = true;
     }
     
+    private void LoadScene()
+    {
+        if (ManagerHandler.Instance.networkManager.isOnlineGame)
+        {
+
+        }
+        else
+        {
+            SceneManager.LoadScene(ManagerHandler.Instance.dataManager.englishScene, LoadSceneMode.Single);
+
+            // switch (ManagerHandler.Instance.dataManager.gameRules)
+            // {
+            //     case GameRules.Brazilian:
+            //         SceneManager.LoadScene(ManagerHandler.Instance.dataManager.brazilianScene, LoadSceneMode.Single);
+            //         break;
+            //     case GameRules.Russian:
+            //         SceneManager.LoadScene(ManagerHandler.Instance.dataManager.russianScene, LoadSceneMode.Single);
+            //         break;
+            //     case GameRules.English:
+            //         SceneManager.LoadScene(ManagerHandler.Instance.dataManager.englishScene, LoadSceneMode.Single);
+            //         break;
+            // }
+        }
+    }
+
     public void ExitGame()
     {
         Application.Quit();

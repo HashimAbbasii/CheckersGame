@@ -7,7 +7,11 @@ public class AlwaysOnCanvas : MonoBehaviour
 {
     public static AlwaysOnCanvas Instance;
 
-
+    [Header("TopMenuAnimationValues")]
+    [SerializeField]
+    int toggleOnValue = 0;
+    [SerializeField]
+    int toggleOffValue = 0;
     [Header("TopMenu")]
     public GridLayoutGroup topMenu;
     public List<GameObject> buttons;
@@ -79,8 +83,14 @@ public class AlwaysOnCanvas : MonoBehaviour
                 button.SetActive(true);
             }
             StopAllCoroutines();
-            StartCoroutine(AnimateTopMenu(true));
+            StartAnimateCoroutine(true);
+           // StartCoroutine(AnimateTopMenu(true));
         }
+    }
+
+    public void StartAnimateCoroutine(bool x)
+    {
+        StartCoroutine(AnimateTopMenu(x));
     }
     private IEnumerator AnimateTopMenu(bool toggle)
     {
@@ -90,13 +100,44 @@ public class AlwaysOnCanvas : MonoBehaviour
 
         float elapsedTime = 0;
         float percentageComplete = 0;
-
+        
         if(gameStarted)
         {
             topMenu.startCorner = GridLayoutGroup.Corner.LowerLeft;
             topMenu.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
 
             buttons[1].gameObject.SetActive(false);
+            //toggleOnValue = 60;
+            //toggleOffValue = -50;
+
+            if (toggle)
+            {
+                while (topMenu.spacing.y < toggleOnValue) // -207 
+                {
+                    elapsedTime += Time.deltaTime;
+                    percentageComplete = elapsedTime / 1.8f;
+                    topMenu.spacing = new Vector2(topMenu.spacing.x, Mathf.Lerp(topMenu.spacing.y, 10f, percentageComplete));
+                    yield return new WaitForFixedUpdate();
+                }
+            }
+
+            else
+            {
+                while (topMenu.spacing.y > toggleOffValue) //-580 ,-100
+                {
+                    elapsedTime += Time.deltaTime;
+                    percentageComplete = elapsedTime / 1.8f;
+
+                    topMenu.spacing = new Vector2(topMenu.spacing.x, Mathf.Lerp(topMenu.spacing.y, -580f, percentageComplete));
+                    yield return new WaitForFixedUpdate();
+                }
+
+                foreach (var button in buttons)
+                {
+                    button.SetActive(false);
+                }
+            }
+
         }
         else
         {
@@ -104,11 +145,13 @@ public class AlwaysOnCanvas : MonoBehaviour
             topMenu.constraint = GridLayoutGroup.Constraint.FixedRowCount;
 
             buttons[0].gameObject.SetActive(false);
-        }
 
-        if (toggle)
+            toggleOnValue = 60;
+            toggleOffValue = -80;
+
+             if (toggle)
         {
-            while (topMenu.spacing.x < 60f) // -207 
+            while (topMenu.spacing.x < toggleOnValue) // -207 
             {
                 elapsedTime += Time.deltaTime;
                 percentageComplete = elapsedTime / 1.8f;
@@ -119,7 +162,7 @@ public class AlwaysOnCanvas : MonoBehaviour
 
         else
         {
-            while (topMenu.spacing.x > -50f) //-580 ,-100
+            while (topMenu.spacing.x > toggleOffValue) //-580 ,-100
             {
                 elapsedTime += Time.deltaTime;
                 percentageComplete = elapsedTime / 1.8f;
@@ -133,6 +176,10 @@ public class AlwaysOnCanvas : MonoBehaviour
                 button.SetActive(false);
             }
         }
+
+        }
+
+       
     }
     #endregion
 
