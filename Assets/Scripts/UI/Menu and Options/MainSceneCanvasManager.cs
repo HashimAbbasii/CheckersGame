@@ -124,6 +124,9 @@ public class MainSceneCanvasManager : MonoBehaviour
         LoadScene();
         //TitleScreenAnimator.SetTrigger("PlayGame");
         AlwaysOnCanvas.Instance.gameStarted = true;
+
+        AlwaysOnCanvas.Instance.StartAnimateCoroutine(false);
+        AlwaysOnCanvas.Instance.menuToggle = false;
     }
     
     private void LoadScene()

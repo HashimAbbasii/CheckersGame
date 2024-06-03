@@ -21,12 +21,12 @@ public class GameplayCanvasHandler : MonoBehaviour
     public void pauseGame()
     {
         pausePanel.SetActive(true);
-        Time.timeScale = 0;
+        //Time.timeScale = 0;
     }
     public void ResumeGame()
     {
         pausePanel.SetActive(false);
-        Time.timeScale = 1;
+        //Time.timeScale = 1;
     }
     public void ReloadGame()
     {

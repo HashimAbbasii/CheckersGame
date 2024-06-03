@@ -24,7 +24,7 @@ public class Timer : MonoBehaviour
         timerText = GetComponent<TextMeshProUGUI>();
         time = 0;
     }
-
+    
     private void Update()
     {
         if (!TimerRunning) return;

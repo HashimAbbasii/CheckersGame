@@ -107,8 +107,8 @@ public class AlwaysOnCanvas : MonoBehaviour
             topMenu.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
 
             buttons[1].gameObject.SetActive(false);
-            //toggleOnValue = 60;
-            //toggleOffValue = -50;
+            toggleOnValue = 60;
+            toggleOffValue = 100; //580 
 
             if (toggle)
             {
@@ -128,7 +128,7 @@ public class AlwaysOnCanvas : MonoBehaviour
                     elapsedTime += Time.deltaTime;
                     percentageComplete = elapsedTime / 1.8f;
 
-                    topMenu.spacing = new Vector2(topMenu.spacing.x, Mathf.Lerp(topMenu.spacing.y, -580f, percentageComplete));
+                    topMenu.spacing = new Vector2(topMenu.spacing.x, Mathf.Lerp(topMenu.spacing.y, -100f, percentageComplete)); //-580
                     yield return new WaitForFixedUpdate();
                 }
 
