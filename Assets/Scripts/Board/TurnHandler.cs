@@ -168,12 +168,15 @@ public class TurnHandler : MonoBehaviour
 
     private void EndGame(PawnColor winnerPawnColor)
     {
-        SetTimerBool(false);
+        SetTimerBool(false);  
+        _timer.PauseTimer(true);
         _timer.DisplayTimeInPanel();
+        gameplayCanvasHandler.DisplayDifficultyLevel();
         if (!ManagerHandler.Instance.dataManager.vsAI)
         {
             gameplayCanvasHandler.HumanVsHumanGameOverPanel.gameObject.SetActive(true);
             gameplayCanvasHandler.GameOverPanel.SetWinnerText(winnerPawnColor);
+
             //GameOverPanel.SetWinnerText(winnerPawnColor);
         }
         else if (winnerPawnColor == PawnColor.Black)
