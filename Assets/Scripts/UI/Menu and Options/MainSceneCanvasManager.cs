@@ -101,6 +101,11 @@ public class MainSceneCanvasManager : MonoBehaviour
         ManagerHandler.Instance.networkManager.isOnlineGame = online;
     }
 
+    public void SelectTimeLimit(float value)
+    {
+        ManagerHandler.Instance.dataManager.SetTimer(value * 60f);
+    }
+    
     public void SetAI(bool value)
     {
         ManagerHandler.Instance.dataManager.SetAI(value);

@@ -7,9 +7,7 @@ public class TurnHandler : MonoBehaviour
 {
     public PawnColor StartingPawnColor;
     public TurnTextChanger TurnTextChanger;
-    public GameOverPanel GameOverPanel;
-    public GameOverPanel HumanVsHumanGameOverPanel;
-    public GameOverPanel YouWinPanel;
+    public GameplayCanvasHandler gameplayCanvasHandler;
     public  AIPawnMover moveAi;
     private PawnColor turn;
     private int whitePawnCount;
@@ -25,7 +23,11 @@ public class TurnHandler : MonoBehaviour
     public PawnMoveValidator moveValidator;
     private PawnMoveValidator pawnChecker;
 
-    public bool doCountDown;
+    [SerializeField] private Timer _timer; 
+    
+    [field: SerializeField]
+    public bool DoCountDown
+    { get; private set; }
     [field: SerializeField]
     public float BlackTime { get; set; }
     [field: SerializeField]
@@ -49,19 +51,27 @@ public class TurnHandler : MonoBehaviour
         cpuPlayer = GetComponent<CPUPlayer>();
     }
 
+    public void SetTimerBool(bool toggle)
+    {
+        DoCountDown = toggle;
+        _timer.TimerRunning = toggle;
+    }
+    
     private void Update()
     {
-        if (doCountDown) TimerDown();
+        if (DoCountDown) TimerDown();
     }
 
     private void TimerDown()
     {
+        // if (WhiteTime < -1 || BlackTime < -1) return;
+        
         switch (turn)
         {
             case PawnColor.White:
             {
                 WhiteTime -= Time.deltaTime;
-                if (WhiteTime <= 0)
+                if (WhiteTime is <= 0 and > -1)
                 {
                     EndGame(PawnColor.Black);
                 }
@@ -71,7 +81,7 @@ public class TurnHandler : MonoBehaviour
             case PawnColor.Black:
             {
                 BlackTime -= Time.deltaTime;
-                if (BlackTime <= 0)
+                if (BlackTime is <= 0 and > -1)
                 {
                     EndGame(PawnColor.White);
                 }
@@ -158,20 +168,20 @@ public class TurnHandler : MonoBehaviour
 
     private void EndGame(PawnColor winnerPawnColor)
     {
-        doCountDown = false;
+        SetTimerBool(false);
         if (!ManagerHandler.Instance.dataManager.vsAI)
         {
-           HumanVsHumanGameOverPanel.gameObject.SetActive(true);
-           GameOverPanel.SetWinnerText(winnerPawnColor);
+            gameplayCanvasHandler.HumanVsHumanGameOverPanel.gameObject.SetActive(true);
+            gameplayCanvasHandler.GameOverPanel.SetWinnerText(winnerPawnColor);
             //GameOverPanel.SetWinnerText(winnerPawnColor);
         }
         else if (winnerPawnColor == PawnColor.White)
         {
-            YouWinPanel.gameObject.SetActive(true);
+            gameplayCanvasHandler.YouWinPanel.gameObject.SetActive(true);
         }
         else
         {
-             GameOverPanel.gameObject.SetActive(true);
+            gameplayCanvasHandler.GameOverPanel.gameObject.SetActive(true);
         }
         
     }
