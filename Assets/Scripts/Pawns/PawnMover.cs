@@ -29,7 +29,7 @@ public class PawnMover : MonoBehaviour
 
     public void PawnClicked(GameObject pawn)
     {
-        turnHandler.doCountDown = true;
+        turnHandler.SetTimerBool(true);
         if (!CanPawnBeSelected(pawn))
         {
             return;

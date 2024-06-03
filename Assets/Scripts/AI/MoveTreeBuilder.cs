@@ -231,11 +231,8 @@ public class MoveTreeBuilder : MonoBehaviour
 
     private Move ChooseOptimalCPUMove()
     {
-        Debug.Log("Time Before : " + DateTime.Now.ToString("hh:mm:ss.fff"));
         var minimalScore = moveTree.Children.Min(move => move.Value.Score);
-        Debug.Log("Time Mid : " + DateTime.Now.ToString("hh:mm:ss.fff"));
         var moveWithMinimalScore = moveTree.Children.First(move => move.Value.Score == minimalScore);
-        Debug.Log("Time End : " + DateTime.Now.ToString("hh:mm:ss.fff"));
         return moveWithMinimalScore.Value;
     }
 }
