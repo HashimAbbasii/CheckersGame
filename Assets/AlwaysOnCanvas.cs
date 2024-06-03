@@ -9,7 +9,7 @@ public class AlwaysOnCanvas : MonoBehaviour
 
 
     [Header("TopMenu")]
-    public HorizontalLayoutGroup topMenu;
+    public GridLayoutGroup topMenu;
     public List<GameObject> buttons;
     public bool menuToggle;
 
@@ -68,14 +68,14 @@ public class AlwaysOnCanvas : MonoBehaviour
 
     public IEnumerator CheckIfGameStarted()
     {
-        if(gameStarted)
-        {
-            infoBtn.gameObject.SetActive(false);
-        }
-        else
-        {
-            infoBtn.gameObject.SetActive(true);
-        }
+        //if(gameStarted)
+        //{
+        //    infoBtn.gameObject.SetActive(false);
+        //}
+        //else
+        //{
+        //    infoBtn.gameObject.SetActive(true);
+        //}
         yield return null;
     }
 
@@ -109,25 +109,36 @@ public class AlwaysOnCanvas : MonoBehaviour
         float elapsedTime = 0;
         float percentageComplete = 0;
 
+        if(gameStarted)
+        {
+            topMenu.startCorner = GridLayoutGroup.Corner.LowerLeft;
+            topMenu.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        }
+        else
+        {
+            topMenu.startCorner = GridLayoutGroup.Corner.UpperRight;
+            topMenu.constraint = GridLayoutGroup.Constraint.FixedRowCount;
+        }
+
         if (toggle)
         {
-            while (topMenu.spacing < -207f) //10f
+            while (topMenu.spacing.x < 60f) // -207 
             {
                 elapsedTime += Time.deltaTime;
                 percentageComplete = elapsedTime / 1.8f;
-                topMenu.spacing = Mathf.Lerp(topMenu.spacing, 10f, percentageComplete);
+                topMenu.spacing = new Vector2 (Mathf.Lerp(topMenu.spacing.x, 10f, percentageComplete), topMenu.spacing.y);  
                 yield return new WaitForFixedUpdate();
             }
         }
 
         else
         {
-            while (topMenu.spacing > -580f)
+            while (topMenu.spacing.x > -50f) //-580 ,-100
             {
                 elapsedTime += Time.deltaTime;
                 percentageComplete = elapsedTime / 1.8f;
 
-                topMenu.spacing = Mathf.Lerp(topMenu.spacing, -580f, percentageComplete);
+                topMenu.spacing  = new Vector2 (Mathf.Lerp(topMenu.spacing.x, -580f, percentageComplete), topMenu.spacing.y);
                 yield return new WaitForFixedUpdate();
             }
 
