@@ -12,6 +12,11 @@ public class Timer : MonoBehaviour
     private int minutes;
     private int hours;
 
+    [Header("DisplayInPanels")]
+    public TextMeshProUGUI youWinPanelTimer;
+    public TextMeshProUGUI gameOverPanelTimer;
+    public TextMeshProUGUI hVHPanelTimer;
+    public TextMeshProUGUI pausePanelTimer;
     public bool TimerRunning { get; set; }
 
     private void Start()

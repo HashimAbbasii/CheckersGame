@@ -9,7 +9,7 @@ public class GameplayCanvasHandler : MonoBehaviour
     public GameOverPanel HumanVsHumanGameOverPanel;
     public GameOverPanel YouWinPanel;
     public GameObject pausePanel;
-
+    
 
     public static GameplayCanvasHandler Instance;
 
