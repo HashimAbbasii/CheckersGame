@@ -28,7 +28,6 @@ public class ManagerHandler : MonoBehaviour
     public NetworkManager networkManager;
     public AudioManager audioManager;
     public GameManager gameManager;
-    public PhotonManager photonManager;
 
 
 }

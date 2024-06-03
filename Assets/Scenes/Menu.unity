@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.37311953, g: 0.38074014, b: 0.3587274, a: 1}
+  m_IndirectSpecularColor: {r: 0.3708985, g: 0.3783704, b: 0.35722548, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -11107,13 +11107,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 939428338}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 970401730}
-  m_RootOrder: 5
+  m_Father: {fileID: 0}
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &939428340
 MonoBehaviour:
@@ -11127,28 +11127,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5727d83b71fe7b04d9e4134e8765f9a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lobbyPanelInputField: {fileID: 0}
-  createRoomPanelInputField: {fileID: 0}
   userNameText: {fileID: 118109450}
   roomNameText: {fileID: 1621508266}
-  maxPlayer: {fileID: 0}
+  MainMenuPanel: {fileID: 2033332574}
   LobbyPanel: {fileID: 1579211945}
-  PlayerNamePanel: {fileID: 0}
-  RoomCreatePanel: {fileID: 0}
   ConnectingPanel: {fileID: 992326251}
-  Roomlist: {fileID: 0}
-  roomCreateReference: {fileID: 0}
-  roomListPrefab: {fileID: 0}
-  roomListParent: {fileID: 0}
-  InsideRoomPanel: {fileID: 0}
-  playerListItemPrefab: {fileID: 0}
-  playerListItemParent: {fileID: 0}
-  PlayButton: {fileID: 0}
-  referenceText: {fileID: 0}
-  loginButton: {fileID: 0}
-  multiPlayerMode: 0
-  joinLobbyButton: {fileID: 0}
-  DestroyPurpose: {fileID: 0}
 --- !u!1 &945097409
 GameObject:
   m_ObjectHideFlags: 0
@@ -11658,7 +11641,6 @@ Transform:
   - {fileID: 1382404521}
   - {fileID: 582330486}
   - {fileID: 83971804}
-  - {fileID: 939428339}
   m_Father: {fileID: 0}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -11678,7 +11660,6 @@ MonoBehaviour:
   networkManager: {fileID: 1292654568}
   audioManager: {fileID: 1382404520}
   gameManager: {fileID: 582330485}
-  photonManager: {fileID: 939428340}
 --- !u!1 &974984937
 GameObject:
   m_ObjectHideFlags: 0
