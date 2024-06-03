@@ -104,13 +104,13 @@ public class PawnMover : MonoBehaviour
 
     public void TileClicked(GameObject tile)
     {
-        Debug.Log("Tile Clicked");
+        // Debug.Log("Tile Clicked");
         
         //TODO: Add available moves highlight.
         if (!CanTileBeClicked())
         {
             ///////...........ITS Work only when u click on wrong Block.................//
-            Debug.Log("Tile Cant be clicked");
+            // Debug.Log("Tile Cant be clicked");
             return;
 
         }
@@ -132,13 +132,13 @@ public class PawnMover : MonoBehaviour
 
         if (IsMoveNoncapturingAndValid())
         {
-            Debug.Log("Move is a Non-Capturing And Valid");
+            // Debug.Log("Move is a Non-Capturing And Valid");
             MovePawn();
 
         }
         else if (IsMoveCapturingAndValid())
         {
-            Debug.Log("Move is Capturing And Valid");
+            // Debug.Log("Move is Capturing And Valid");
             CapturePawn();
 
         }

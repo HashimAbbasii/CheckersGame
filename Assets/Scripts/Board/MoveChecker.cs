@@ -49,14 +49,12 @@ public class MoveChecker : MonoBehaviour
         TileIndex checkingDirectionInIndex = new TileIndex(1, 1);
         if (HasCapturingMoveOnDiagonal(checkingDirectionInIndex))
         {
-            Debug.Log("Front capture");
             return true;
 
         }
         checkingDirectionInIndex = new TileIndex(-1, 1);
         if (HasCapturingMoveOnDiagonal(checkingDirectionInIndex))
         {
-            Debug.Log("BACK Captured i think so");
             return true;
 
         }
@@ -107,17 +105,14 @@ public class MoveChecker : MonoBehaviour
         TileIndex checkingDirectionInIndex = new TileIndex(1, 1);
         if (HasNoncapturingMoveOnDiagonal(checkingDirectionInIndex))
         {
-            Debug.Log("HNCMOD 1 1");
             return true;
         }
         checkingDirectionInIndex = new TileIndex(-1, 1);
         if (HasNoncapturingMoveOnDiagonal(checkingDirectionInIndex))
         {
-            Debug.Log("HNCMOD -1 1");
             return true;
         }
 
-        Debug.Log("HNCMOD Fail");    
         return false;
     }
 

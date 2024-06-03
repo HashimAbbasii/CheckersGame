@@ -30,7 +30,7 @@ public class AITilesGenerator : MonoBehaviour, ITilesGenerator
             }
             else
             {
-                Debug.Log("Not Usable");
+                // Debug.Log("Not Usable");
             }
         }
     }

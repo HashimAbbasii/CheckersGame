@@ -27,7 +27,7 @@ public class TileClickDetector : MonoBehaviour
         if (tileProperties.IsOccupied())
         {
             //.......................When u clicked on pawns...............................//
-            Debug.Log("When u clicked on pawns");
+            // Debug.Log("When u clicked on pawns");
             pawnMover.PawnClicked(tileProperties.GetPawn());
         }
         else

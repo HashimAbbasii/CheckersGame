@@ -4,7 +4,7 @@ public class TileProperties : MonoBehaviour
 {
     public bool IsOccupied()
     {
-        Debug.Log("isOccupied");
+        // Debug.Log("isOccupied");
         return GetComponentInChildren<IPawnProperties>() != null;
     }
 
