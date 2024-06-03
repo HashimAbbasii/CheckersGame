@@ -9,6 +9,7 @@ public class GameplayCanvasHandler : MonoBehaviour
     public GameOverPanel HumanVsHumanGameOverPanel;
     public GameOverPanel YouWinPanel;
     public GameObject pausePanel;
+    public Timer timer;
     
 
     public static GameplayCanvasHandler Instance;
@@ -21,6 +22,7 @@ public class GameplayCanvasHandler : MonoBehaviour
     public void pauseGame()
     {
         pausePanel.SetActive(true);
+        timer.DisplayTimeInPanel();
         //Time.timeScale = 0;
     }
     public void ResumeGame()
