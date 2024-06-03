@@ -29,11 +29,13 @@ public class GameOverPanel : MonoBehaviour
     public void ReturnToMenu()
     {
         gameOverPanelAnimator.SetTrigger("ReturnToMenu");
+        AlwaysOnCanvas.Instance.gameStarted = false;
     }
 
     public void LoadMenuScene()
     {
         SceneManager.LoadScene("Menu", LoadSceneMode.Single);
+        AlwaysOnCanvas.Instance.gameStarted = false;
     }
 
     public void FadeGameMusic()
