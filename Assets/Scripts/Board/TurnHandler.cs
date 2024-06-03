@@ -7,9 +7,7 @@ public class TurnHandler : MonoBehaviour
 {
     public PawnColor StartingPawnColor;
     public TurnTextChanger TurnTextChanger;
-    public GameOverPanel GameOverPanel;
-    public GameOverPanel HumanVsHumanGameOverPanel;
-    public GameOverPanel YouWinPanel;
+    public GameplayCanvasHandler gameplayCanvasHandler;
     public  AIPawnMover moveAi;
     private PawnColor turn;
     private int whitePawnCount;
@@ -161,17 +159,17 @@ public class TurnHandler : MonoBehaviour
         doCountDown = false;
         if (!ManagerHandler.Instance.dataManager.vsAI)
         {
-           HumanVsHumanGameOverPanel.gameObject.SetActive(true);
-           GameOverPanel.SetWinnerText(winnerPawnColor);
+            gameplayCanvasHandler.HumanVsHumanGameOverPanel.gameObject.SetActive(true);
+            gameplayCanvasHandler.GameOverPanel.SetWinnerText(winnerPawnColor);
             //GameOverPanel.SetWinnerText(winnerPawnColor);
         }
         else if (winnerPawnColor == PawnColor.White)
         {
-            YouWinPanel.gameObject.SetActive(true);
+            gameplayCanvasHandler.YouWinPanel.gameObject.SetActive(true);
         }
         else
         {
-             GameOverPanel.gameObject.SetActive(true);
+            gameplayCanvasHandler.GameOverPanel.gameObject.SetActive(true);
         }
         
     }
