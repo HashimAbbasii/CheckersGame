@@ -1,5 +1,5 @@
 ﻿public enum PawnColor
 {
-    White,
-    Black
+    Black,
+    White
 }

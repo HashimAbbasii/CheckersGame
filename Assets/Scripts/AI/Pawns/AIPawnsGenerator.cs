@@ -50,7 +50,7 @@ public class AIPawnsGenerator : MonoBehaviour
         {
             for (var columnIndex = 0; columnIndex < boardSize; ++columnIndex)
                 if ((columnIndex + rowIndex) % 2 == 0)
-                    GeneratePawn(columnIndex, rowIndex, PawnColor.White);
+                    GeneratePawn(columnIndex, rowIndex, PawnColor.Black);
 
         }
     }
@@ -60,7 +60,7 @@ public class AIPawnsGenerator : MonoBehaviour
         Transform tileTransform = tileGetter.GetTile(columnIndex, rowIndex).transform;
         GameObject instantiatedPawn = Instantiate(Pawn, tileTransform.position, Pawn.transform.rotation, tileTransform);
         instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
-        if (pawnColor == PawnColor.Black)
+        if (pawnColor == PawnColor.White)
         {
             blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
         }
@@ -72,7 +72,7 @@ public class AIPawnsGenerator : MonoBehaviour
         {
             for (var columnIndex = boardSize - 1; columnIndex >= 0; --columnIndex)
                 if ((rowIndex + columnIndex) % 2 == 0)
-                    GeneratePawn(columnIndex, rowIndex, PawnColor.Black);
+                    GeneratePawn(columnIndex, rowIndex, PawnColor.White);
         }
     }
 }

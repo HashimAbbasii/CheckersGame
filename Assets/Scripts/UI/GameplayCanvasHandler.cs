@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 
 public class GameplayCanvasHandler : MonoBehaviour
@@ -9,19 +10,25 @@ public class GameplayCanvasHandler : MonoBehaviour
     public GameOverPanel YouWinPanel;
     public GameObject pausePanel;
 
-    void Start()
-    {
-        
-    }
-
-    public void pauseGame()
+    
+    public void PauseGame()
     {
         pausePanel.SetActive(true);
         Time.timeScale = 0;
     }
-    public void resumeGame()
+    public void ResumeGame()
     {
         pausePanel.SetActive(false);
         Time.timeScale = 1;
+    }
+    public void ReloadGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        Time.timeScale = 1;
+    }
+
+    public void DisplayTime()
+    {
+
     }
 }

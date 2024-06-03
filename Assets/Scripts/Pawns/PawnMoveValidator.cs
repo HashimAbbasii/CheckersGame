@@ -72,7 +72,7 @@ public class PawnMoveValidator : MonoBehaviour
     private int GetPawnRowMoveDirection()
     {
         var pawnProperties = pawn.GetComponent<IPawnProperties>();
-        return pawnProperties.PawnColor == PawnColor.White ? 1 : -1;
+        return pawnProperties.PawnColor == PawnColor.Black ? 1 : -1;
     }
 
     private bool IsPathCollidingWithOtherPawns()
@@ -123,7 +123,7 @@ public class PawnMoveValidator : MonoBehaviour
         if (IsPawnKing())
             return Mathf.Abs(positionDifferenceInIndex.Row) == 2;
 
-        if (pawn.GetComponent<IPawnProperties>().PawnColor == PawnColor.White)
+        if (pawn.GetComponent<IPawnProperties>().PawnColor == PawnColor.Black)
             return positionDifferenceInIndex.Row == 2;
         
         return positionDifferenceInIndex.Row == -2;

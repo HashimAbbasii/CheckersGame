@@ -26,6 +26,6 @@ public class PromotionChecker : MonoBehaviour
 
     private int GetPromotionRow(IPawnProperties pawnProperties)
     {
-        return pawnProperties.PawnColor == PawnColor.White ? boardSize - 1 : 0;
+        return pawnProperties.PawnColor == PawnColor.Black ? boardSize - 1 : 0;
     }
 }

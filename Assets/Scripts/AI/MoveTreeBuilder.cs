@@ -39,7 +39,7 @@ public class MoveTreeBuilder : MonoBehaviour
         var pawnsProperties = GetComponentsInChildren<IPawnProperties>();
         foreach (var element in pawnsProperties)
         {
-            if (element.PawnColor == PawnColor.White)
+            if (element.PawnColor == PawnColor.Black)
                 whitePawns.AddLast(element.gameObject);
             else
                 blackPawns.AddLast(element.gameObject);
@@ -82,7 +82,7 @@ public class MoveTreeBuilder : MonoBehaviour
     private void DecrementPawnsCountIfCapturing(Move move)
     {
         if (move.CapturedPawn == null) return;
-        if (GetPawnColor(move.CapturedPawn) == PawnColor.White)
+        if (GetPawnColor(move.CapturedPawn) == PawnColor.Black)
             --whitePawnsCount;
         else
             --blackPawnsCount;
@@ -159,7 +159,7 @@ public class MoveTreeBuilder : MonoBehaviour
     {
         GameObject pawn = GetPawnFromTreeNode(treeNode);
         PawnColor pawnColor = GetPawnColor(pawn);
-        var pawnsToCheck = pawnColor == PawnColor.White ? blackPawns : whitePawns; //Opposite pawns should be checked.
+        var pawnsToCheck = pawnColor == PawnColor.Black ? blackPawns : whitePawns; //Opposite pawns should be checked.
         return pawnsToCheck.OrderBy(element => Random.value);
     }
 
@@ -197,7 +197,7 @@ public class MoveTreeBuilder : MonoBehaviour
          *   0  |      0       |  1
          */
         PawnColor pawnColor = GetPawnColor(GetPawnFromTreeNode(treeNode));
-        return (pawnColor == PawnColor.White) == treeNode.Value.IsMulticapturing; //XNOR
+        return (pawnColor == PawnColor.Black) == treeNode.Value.IsMulticapturing; //XNOR
     }
 
     private void UndoMove(Move move)
@@ -209,7 +209,7 @@ public class MoveTreeBuilder : MonoBehaviour
     private void IncrementPawnsCountIfCapturing(Move move)
     {
         if (move.CapturedPawn == null) return;
-        if (GetPawnColor(move.CapturedPawn) == PawnColor.White)
+        if (GetPawnColor(move.CapturedPawn) == PawnColor.Black)
             ++whitePawnsCount;
         else
             ++blackPawnsCount;

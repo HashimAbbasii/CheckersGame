@@ -22,7 +22,7 @@ public class MoveChecker : MonoBehaviour
         var pawnsProperties = GetComponentsInChildren<IPawnProperties>();
         foreach (var element in pawnsProperties)
         {
-            if (element.PawnColor == PawnColor.White)
+            if (element.PawnColor == PawnColor.Black)
                 whitePawns.AddLast(element.gameObject);
             else
                 blackPawns.AddLast(element.gameObject);
@@ -31,7 +31,7 @@ public class MoveChecker : MonoBehaviour
 
     public bool PawnsHaveCapturingMove(PawnColor pawnsColor)
     {
-        var pawnsToCheck = pawnsColor == PawnColor.White ? whitePawns : blackPawns;
+        var pawnsToCheck = pawnsColor == PawnColor.Black ? whitePawns : blackPawns;
         foreach (var pawn in pawnsToCheck)
         {
             if (pawn == null || !pawn.activeInHierarchy)

@@ -68,16 +68,6 @@ public class TurnHandler : MonoBehaviour
         
         switch (turn)
         {
-            case PawnColor.White:
-            {
-                WhiteTime -= Time.deltaTime;
-                if (WhiteTime is <= 0 and > -1)
-                {
-                    EndGame(PawnColor.Black);
-                }
-
-                break;
-            }
             case PawnColor.Black:
             {
                 BlackTime -= Time.deltaTime;
@@ -88,13 +78,23 @@ public class TurnHandler : MonoBehaviour
 
                 break;
             }
+            case PawnColor.White:
+            {
+                WhiteTime -= Time.deltaTime;
+                if (WhiteTime is <= 0 and > -1)
+                {
+                    EndGame(PawnColor.Black);
+                }
+
+                break;
+            }
         }
     }
     
     IEnumerator IsGameVsCpu()
     {
         yield return new WaitForSecondsRealtime(1.5f);
-        if (isGameVsCPU && turn == PawnColor.Black)
+        if (isGameVsCPU && turn == PawnColor.White)
         {
             moveAi.MovePawn();
             cpuPlayer.DoCPUMove();
@@ -137,9 +137,9 @@ public class TurnHandler : MonoBehaviour
 
     public void NextTurn()
     {
-        turn = turn == PawnColor.White ? PawnColor.Black : PawnColor.White;
+        turn = turn == PawnColor.Black ? PawnColor.White : PawnColor.Black;
         TurnTextChanger.ChangeTurnText(turn);
-        if (isGameVsCPU && turn == PawnColor.Black)
+        if (isGameVsCPU && turn == PawnColor.White)
             cpuPlayer.DoCPUMove();
     }
 
@@ -151,7 +151,7 @@ public class TurnHandler : MonoBehaviour
     public void DecrementPawnCount(GameObject pawn)
     {
         var pawnColor = pawn.GetComponent<IPawnProperties>().PawnColor;
-        if (pawnColor == PawnColor.White)
+        if (pawnColor == PawnColor.Black)
             --whitePawnCount;
         else
             --blackPawnCount;
@@ -161,9 +161,9 @@ public class TurnHandler : MonoBehaviour
     private void CheckVictory()
     {
         if (whitePawnCount == 0)
-            EndGame(PawnColor.Black);
-        else if (blackPawnCount == 0)
             EndGame(PawnColor.White);
+        else if (blackPawnCount == 0)
+            EndGame(PawnColor.Black);
     }
 
     private void EndGame(PawnColor winnerPawnColor)
@@ -175,7 +175,7 @@ public class TurnHandler : MonoBehaviour
             gameplayCanvasHandler.GameOverPanel.SetWinnerText(winnerPawnColor);
             //GameOverPanel.SetWinnerText(winnerPawnColor);
         }
-        else if (winnerPawnColor == PawnColor.White)
+        else if (winnerPawnColor == PawnColor.Black)
         {
             gameplayCanvasHandler.YouWinPanel.gameObject.SetActive(true);
         }
@@ -188,9 +188,9 @@ public class TurnHandler : MonoBehaviour
 
     public void Forfeit()
     {
-        if (turn == PawnColor.White)
-            EndGame(PawnColor.Black);
-        else if (turn == PawnColor.Black)
+        if (turn == PawnColor.Black)
             EndGame(PawnColor.White);
+        else if (turn == PawnColor.White)
+            EndGame(PawnColor.Black);
     }
 }

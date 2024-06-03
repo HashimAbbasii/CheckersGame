@@ -14,7 +14,7 @@ public class TurnTextChanger : MonoBehaviour
 
     public void ChangeTurnText(PawnColor pawnColor)
     {
-        if(pawnColor == PawnColor.Black)
+        if(pawnColor == PawnColor.White)
         {
             turnText.text = "White".ToUpper() + "'S TURN";
         }
