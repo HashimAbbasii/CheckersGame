@@ -14646,7 +14646,7 @@ MonoBehaviour:
     m_SceneName: Main
   englishScene:
     m_SceneAsset: {fileID: 102900000, guid: 04cbaba045a594849a999417d1805e2b, type: 3}
-    m_SceneName: English
+    m_SceneName: OfflineGameplay
   russianScene:
     m_SceneAsset: {fileID: 0}
     m_SceneName: 
