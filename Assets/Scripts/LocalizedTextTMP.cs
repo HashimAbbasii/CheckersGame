@@ -59,13 +59,13 @@ namespace Assets.SimpleLocalization.Scripts
         [ContextMenu("Localize")]
         public void Localize()
         {
-            if (GameManager.Instance.languageManager.LanguageEnum == LanguageEnumerated.Arabic)
+            if  (ManagerHandler.Instance.gameManager.languageManager.LanguageEnum == LanguageEnumerated.Arabic)
             {
                 Debug.Log("Arabic");
                 if (TryGetComponent<FixLocalizedText>(out var flt))
                 {
-                    _tmpText.font = GameManager.Instance.languageManager.arabicFont;
-                    _tmpText.fontMaterial = GameManager.Instance.languageManager.arabicMaterial;
+                    _tmpText.font = ManagerHandler.Instance.gameManager.languageManager.arabicFont;
+                    _tmpText.fontMaterial = ManagerHandler.Instance.gameManager.languageManager.arabicMaterial;
                     flt.text = LocalizationManager.Localize(localizationKey, variableText);
                     flt.FixText();
                 }
@@ -77,20 +77,20 @@ namespace Assets.SimpleLocalization.Scripts
                 {
 
                     case TextTypes.Heading:
-                        _tmpText.font = GameManager.Instance.languageManager.headingFont;
-                        _tmpText.fontMaterial = GameManager.Instance.languageManager.headingMaterial;
+                        _tmpText.font = ManagerHandler.Instance.gameManager.languageManager.headingFont;
+                        _tmpText.fontMaterial = ManagerHandler.Instance.gameManager.languageManager.headingMaterial;
                         _tmpText.color = textColor;
                         Debug.Log("1");
                         break;
                     case TextTypes.Button:
-                        _tmpText.font = GameManager.Instance.languageManager.buttonFont;
-                        _tmpText.fontMaterial = GameManager.Instance.languageManager.buttonMaterial;
+                        _tmpText.font = ManagerHandler.Instance.gameManager.languageManager.buttonFont;
+                        _tmpText.fontMaterial = ManagerHandler.Instance.gameManager.languageManager.buttonMaterial;
                         _tmpText.color = textColor;
                         Debug.Log("2");
                         break;
                     case TextTypes.Normal:
-                        _tmpText.font = GameManager.Instance.languageManager.normalFont;
-                        _tmpText.fontMaterial = GameManager.Instance.languageManager.normalMaterial;
+                        _tmpText.font = ManagerHandler.Instance.gameManager.languageManager.normalFont;
+                        _tmpText.fontMaterial = ManagerHandler.Instance.gameManager.languageManager.normalMaterial;
                         _tmpText.color = textColor;
                       //  Debug.Log("3");
                         break;

@@ -27,5 +27,7 @@ public class ManagerHandler : MonoBehaviour
     public DataManager dataManager;
     public NetworkManager networkManager;
     public AudioManager audioManager;
+    public GameManager gameManager;
+
 
 }

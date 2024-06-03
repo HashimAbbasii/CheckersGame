@@ -130,7 +130,7 @@ public class MainSceneCanvasManager : MonoBehaviour
 
     public void LanguageChange(int index)
     {
-       GameManager.Instance.languageManager.LanguageSelect(index);
+        ManagerHandler.Instance.gameManager.languageManager.LanguageSelect(index);
     }
 
     #endregion
@@ -218,12 +218,12 @@ public class MainSceneCanvasManager : MonoBehaviour
 
         if (isToggle)
         {
-            GameManager.Instance.fullScreenWebGLManager.EnterFullscreen();
+            ManagerHandler.Instance.gameManager.fullScreenWebGLManager.EnterFullscreen();
             fullScreenBtn.image.sprite = OnFullScreenToggle;
         }
         else
         {
-            GameManager.Instance.fullScreenWebGLManager.ExitFullscreen();
+            ManagerHandler.Instance.gameManager.fullScreenWebGLManager.ExitFullscreen();
             fullScreenBtn.image.sprite = OffFullScreenToggle;
         }
     }
