@@ -1,4 +1,6 @@
 ﻿using System.Globalization;
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -31,7 +33,22 @@ public class Timer : MonoBehaviour
         time += Time.deltaTime;
         UpdateTimer();
     }
-
+    public void DisplayTimeInPanel()
+    {
+        StartCoroutine(DisplayTimeCoroutine());
+    }
+    public IEnumerator DisplayTimeCoroutine()
+    {
+        while (TimerRunning)
+        {
+            
+            youWinPanelTimer.text = timerText.text;
+            gameOverPanelTimer.text = timerText.text;
+            hVHPanelTimer.text = timerText.text;
+            pausePanelTimer.text = timerText.text;
+            yield return new WaitForSeconds(1f);
+        }
+    }
     private void UpdateTimer()
     {
         UpdateTimerValues();
@@ -50,10 +67,14 @@ public class Timer : MonoBehaviour
         timerText.text = GetFormatedTimerValue(minutes) + ':' + GetFormatedTimerValue(seconds);
         if (hours > 0)
             timerText.text = GetFormatedTimerValue(hours) + ':' + timerText.text;
+
     }
 
     private string GetFormatedTimerValue(int timeValue)
     {
+        //return "<mspace=" + DigitsSpacing.ToString("F2", CultureInfo.CreateSpecificCulture("en-US")) + "em>" +
+        //       timeValue.ToString("00") + "</mspace>";
+
         return "<mspace=" + DigitsSpacing.ToString("F2", CultureInfo.CreateSpecificCulture("en-US")) + "em>" +
                timeValue.ToString("00") + "</mspace>";
     }
