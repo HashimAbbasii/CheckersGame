@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
 
 public class GameplayCanvasHandler : MonoBehaviour
 {
@@ -10,7 +12,12 @@ public class GameplayCanvasHandler : MonoBehaviour
     public GameOverPanel YouWinPanel;
     public GameObject pausePanel;
     public Timer timer;
-    
+
+    [Header("DifficultyLEvelText")]
+    public TextMeshProUGUI difficultyLevelYouWinPanel;
+    public TextMeshProUGUI difficultyLevelPausePanelPanel;
+    public TextMeshProUGUI difficultyLevelHvhPanel;
+    public TextMeshProUGUI difficultyLevelGameOverPanel;
 
     public static GameplayCanvasHandler Instance;
 
@@ -37,8 +44,13 @@ public class GameplayCanvasHandler : MonoBehaviour
         Time.timeScale = 1;
     }
 
-    public void DisplayTime()
+    public void DisplayDifficultyLevel()
     {
+        difficultyLevelYouWinPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
+        difficultyLevelGameOverPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
+        difficultyLevelPausePanelPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
+        difficultyLevelHvhPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
+
 
     }
 }
