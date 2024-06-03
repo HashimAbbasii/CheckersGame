@@ -20,62 +20,63 @@ public class Timer : MonoBehaviour
     public TextMeshProUGUI hVHPanelTimer;
     public TextMeshProUGUI pausePanelTimer;
     public bool TimerRunning { get; set; }
-
+ 
     private void Start()
     {
         timerText = GetComponent<TextMeshProUGUI>();
         time = 0;
     }
-    
+
     private void Update()
     {
-        if (!TimerRunning) return;
-        time += Time.deltaTime;
-        UpdateTimer();
+        if (TimerRunning)
+        {
+            time += Time.deltaTime;
+            UpdateTimer();
+        }
     }
+
     public void DisplayTimeInPanel()
     {
         StartCoroutine(DisplayTimeCoroutine());
     }
+
     public IEnumerator DisplayTimeCoroutine()
     {
         while (TimerRunning)
         {
-            
-            youWinPanelTimer.text = timerText.text;
-            gameOverPanelTimer.text = timerText.text;
-            hVHPanelTimer.text = timerText.text;
-            pausePanelTimer.text = timerText.text;
+            youWinPanelTimer.text = FormatTime(time);
+            gameOverPanelTimer.text = FormatTime(time);
+            hVHPanelTimer.text = FormatTime(time);
+            pausePanelTimer.text = FormatTime(time);
             yield return new WaitForSeconds(1f);
         }
     }
+
     private void UpdateTimer()
     {
-        UpdateTimerValues();
         SetTimerText();
-    }
-
-    private void UpdateTimerValues()
-    {
-        seconds = (int) (time % 60);
-        minutes = (int) (time / 60) % 60;
-        hours = (int) (time / 60 / 60) % 24;
     }
 
     private void SetTimerText()
     {
-        timerText.text = GetFormatedTimerValue(minutes) + ':' + GetFormatedTimerValue(seconds);
-        if (hours > 0)
-            timerText.text = GetFormatedTimerValue(hours) + ':' + timerText.text;
-
+        timerText.text = FormatTime(time);
     }
 
-    private string GetFormatedTimerValue(int timeValue)
+    private string FormatTime(float timeValue)
     {
-        //return "<mspace=" + DigitsSpacing.ToString("F2", CultureInfo.CreateSpecificCulture("en-US")) + "em>" +
-        //       timeValue.ToString("00") + "</mspace>";
+        int seconds = (int)(timeValue % 60);
+        int minutes = (int)(timeValue / 60) % 60;
+        int hours = (int)(timeValue / 3600) % 24;
 
-        return "<mspace=" + DigitsSpacing.ToString("F2", CultureInfo.CreateSpecificCulture("en-US")) + "em>" +
-               timeValue.ToString("00") + "</mspace>";
+        string formattedTime = hours > 0 ? string.Format("{0:D2}:{1:D2}:{2:D2}", hours, minutes, seconds) : string.Format("{0:D2}:{1:D2}", minutes, seconds);
+
+        return formattedTime;
+    }
+
+    public void PauseTimer(bool isPaused)
+    {
+        TimerRunning = !isPaused;
     }
 }
+

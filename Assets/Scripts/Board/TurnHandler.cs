@@ -168,7 +168,8 @@ public class TurnHandler : MonoBehaviour
 
     private void EndGame(PawnColor winnerPawnColor)
     {
-        SetTimerBool(false);
+        SetTimerBool(false);  
+        _timer.PauseTimer(true);
         _timer.DisplayTimeInPanel();
         if (!ManagerHandler.Instance.dataManager.vsAI)
         {

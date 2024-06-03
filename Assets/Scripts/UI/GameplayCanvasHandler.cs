@@ -23,6 +23,7 @@ public class GameplayCanvasHandler : MonoBehaviour
     {
         pausePanel.SetActive(true);
         timer.DisplayTimeInPanel();
+        timer.PauseTimer(true);
         //Time.timeScale = 0;
     }
     public void ResumeGame()
