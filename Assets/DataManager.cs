@@ -12,8 +12,10 @@ public class DataManager : MonoBehaviour
     public SceneField englishScene;
     public SceneField russianScene;
     public SceneField brazilianScene;
-    
+
     [field: Header("Do Not Touch without Discussion")]
+    [field: SerializeField]
+    public float TimeLimit { get; private set; }
     
     [field: SerializeField]
     public bool vsAI { get; private set; }
@@ -26,7 +28,6 @@ public class DataManager : MonoBehaviour
     public int PawnRows { get; private set; }
 
     
-    
     private void Awake()
     {
         // Difficulty = 1;
@@ -34,6 +35,11 @@ public class DataManager : MonoBehaviour
         // PawnRows = 3;
     }
 
+    public void SetTimer(float value)
+    {
+        TimeLimit = value;
+    }
+    
     public void SetDifficulty(int value)
     {
         Difficulty = value;

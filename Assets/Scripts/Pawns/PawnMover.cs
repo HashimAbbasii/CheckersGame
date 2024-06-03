@@ -29,22 +29,19 @@ public class PawnMover : MonoBehaviour
 
     public void PawnClicked(GameObject pawn)
     {
+        turnHandler.doCountDown = true;
         if (!CanPawnBeSelected(pawn))
         {
-            //..............When u select  a pawn which have not turn............................//
-            Debug.Log("When u select  a pawn which have not turn");
             return;
 
         }
         if (pawn != lastClickedPawn)
         {
-            Debug.Log("Select pawn");
             SelectPawn(pawn);
 
         }
         else
         {
-            Debug.Log("UnSelect pawn");
             UnselectPawn();
 
         }
@@ -56,12 +53,10 @@ public class PawnMover : MonoBehaviour
         PawnColor turn = turnHandler.GetTurn();
         if (isPawnMoving || turn != GetPawnColor(pawn) || isMoveMulticapturing || !moveChecker.PawnHasAnyMove(pawn))
         {
-            Debug.Log("Can be Select");
             return false;
         }
         if (moveChecker.PawnsHaveCapturingMove(turn) &&!moveChecker.PawnHasCapturingMove(pawn))
         {
-            Debug.Log("Can be Selected 1");
             return false;
         }
         return true;
@@ -71,9 +66,7 @@ public class PawnMover : MonoBehaviour
     {
         if (lastClickedPawn != null)
         {
-            Debug.Log("UnSelect pawn");
             UnselectPawn();
-
         }
         lastClickedPawn = pawn;
         AddPawnSelection();
@@ -104,43 +97,22 @@ public class PawnMover : MonoBehaviour
 
     public void TileClicked(GameObject tile)
     {
-        // Debug.Log("Tile Clicked");
-        
         //TODO: Add available moves highlight.
         if (!CanTileBeClicked())
         {
             ///////...........ITS Work only when u click on wrong Block.................//
-            // Debug.Log("Tile Cant be clicked");
             return;
-
         }
         lastClickedTile = tile;
 
-        //switch (ManagerHandler.Instance.dataManager.gameRules)
-        //{
-        //    case GameRules.Brazilian:
-
-        //        break;
-        //    case GameRules.Russian:
-
-        //        break;
-        //    case GameRules.English:
-
-        //        break;
-        //}
-
-
         if (IsMoveNoncapturingAndValid())
         {
-            // Debug.Log("Move is a Non-Capturing And Valid");
             MovePawn();
 
         }
         else if (IsMoveCapturingAndValid())
         {
-            // Debug.Log("Move is Capturing And Valid");
             CapturePawn();
-
         }
     }
 
@@ -173,8 +145,8 @@ public class PawnMover : MonoBehaviour
             return;
         }
         //....................KHA PAR JANA HAIN AUR KHA SY JANA HAIN.........................//
-        TileIndex fromIndex = lastClickedPawn.GetComponent<IPawnProperties>().GetTileIndex();
-        TileIndex toIndex = lastClickedTile.GetComponent<TileProperties>().GetTileIndex();
+        var fromIndex = lastClickedPawn.GetComponent<IPawnProperties>().GetTileIndex();
+        var toIndex = lastClickedTile.GetComponent<TileProperties>().GetTileIndex();
         cpuPlayer.DoPlayerMove(new Move(fromIndex, toIndex));
     }
 
@@ -280,25 +252,6 @@ public class PawnMover : MonoBehaviour
         
         if (isCapturing)
         {
-            // if (GameRuleManager.Instance.doKingPromotionBetweenFlow)
-            // {
-            //     isPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
-            // }
-            //
-            // if (GameRuleManager.Instance.breakFlowWhenPromoted)
-            // {
-            //     if (isPromoted) return;
-            //     isPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
-            //     if (isPromoted) return;
-            //     EndTurn();
-            // }
-            // else
-            // {
-            //     MulticaptureOrEndTurn();
-            // }
-            
-            //...............omer and HASHIM Check this its not work on English and Russian and Brazlian on King State...........//
-
             if (GameRuleManager.Instance.doKingPromotionBetweenFlow)
             {
                 _hasPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
@@ -326,10 +279,6 @@ public class PawnMover : MonoBehaviour
             }
             else
             {
-                // if (!hasPromoted)
-                // {
-                //     promotionChecker.CheckPromotion(lastClickedPawn);
-                // }
                 MyCheckMultiCaptureOrEndTurn();
             }
             

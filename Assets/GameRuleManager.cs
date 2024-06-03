@@ -19,6 +19,8 @@ public class GameRuleManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        MyAwake();
     }
     
     #endregion
@@ -28,8 +30,11 @@ public class GameRuleManager : MonoBehaviour
     public bool flyingKingMovement;
     public bool breakFlowWhenPromoted;
 
-    private void Start()
+    public float gameTime;
+    
+    private void MyAwake()
     {
+        gameTime = ManagerHandler.Instance.dataManager.TimeLimit;
         switch (ManagerHandler.Instance.dataManager.gameRules)
         {
             case GameRules.Brazilian:

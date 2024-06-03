@@ -1,5 +1,7 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class TurnHandler : MonoBehaviour
 {
@@ -22,11 +24,20 @@ public class TurnHandler : MonoBehaviour
     public TileGetter tileGetter;
     public PawnMoveValidator moveValidator;
     private PawnMoveValidator pawnChecker;
+
+    public bool doCountDown;
+    [field: SerializeField]
+    public float BlackTime { get; set; }
+    [field: SerializeField]
+    public float WhiteTime { get; set; }
+    
     private void Awake()
     {
         turn = StartingPawnColor;
         
         isGameVsCPU = ManagerHandler.Instance.dataManager.vsAI;
+        BlackTime = GameRuleManager.Instance.gameTime;
+        WhiteTime = GameRuleManager.Instance.gameTime;
     }
 
     private void Start()
@@ -36,9 +47,40 @@ public class TurnHandler : MonoBehaviour
         int pawnRows = GetComponent<PawnsGenerator>().PawnRows;
         whitePawnCount = blackPawnCount = Mathf.CeilToInt(boardSize * pawnRows / 2f);
         cpuPlayer = GetComponent<CPUPlayer>();
-
     }
 
+    private void Update()
+    {
+        if (doCountDown) TimerDown();
+    }
+
+    private void TimerDown()
+    {
+        switch (turn)
+        {
+            case PawnColor.White:
+            {
+                WhiteTime -= Time.deltaTime;
+                if (WhiteTime <= 0)
+                {
+                    EndGame(PawnColor.Black);
+                }
+
+                break;
+            }
+            case PawnColor.Black:
+            {
+                BlackTime -= Time.deltaTime;
+                if (BlackTime <= 0)
+                {
+                    EndGame(PawnColor.White);
+                }
+
+                break;
+            }
+        }
+    }
+    
     IEnumerator IsGameVsCpu()
     {
         yield return new WaitForSecondsRealtime(1.5f);
@@ -81,7 +123,6 @@ public class TurnHandler : MonoBehaviour
             moveValidator.targetTile = tilesGenerate.newList[0];
         }
 
-       // int getPawn=
     }
 
     public void NextTurn()
@@ -117,6 +158,7 @@ public class TurnHandler : MonoBehaviour
 
     private void EndGame(PawnColor winnerPawnColor)
     {
+        doCountDown = false;
         if (!ManagerHandler.Instance.dataManager.vsAI)
         {
            HumanVsHumanGameOverPanel.gameObject.SetActive(true);

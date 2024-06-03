@@ -12,6 +12,8 @@ public class Timer : MonoBehaviour
     private int minutes;
     private int hours;
 
+    public bool TimerRunning { get; set; }
+
     private void Start()
     {
         timerText = GetComponent<TextMeshProUGUI>();
@@ -20,6 +22,7 @@ public class Timer : MonoBehaviour
 
     private void Update()
     {
+        if (!TimerRunning) return;
         time += Time.deltaTime;
         UpdateTimer();
     }
