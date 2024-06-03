@@ -162,7 +162,7 @@ public class TurnHandler : MonoBehaviour
         if (!ManagerHandler.Instance.dataManager.vsAI)
         {
            HumanVsHumanGameOverPanel.gameObject.SetActive(true);
-            GameOverPanel.SetWinnerText(winnerPawnColor);
+           GameOverPanel.SetWinnerText(winnerPawnColor);
             //GameOverPanel.SetWinnerText(winnerPawnColor);
         }
         else if (winnerPawnColor == PawnColor.White)
