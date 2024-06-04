@@ -13,11 +13,24 @@ public class TurnTextChanger : MonoBehaviour
     public GameObject player1HighlightImg1;
     public GameObject player1HighlightImg2;
 
+    [Header("PlayerNameText")]
+    public TextMeshProUGUI player2Name;
+
 
     private void Start()
     {
         turnText = GetComponent<TextMeshProUGUI>();
         textAnimator = GetComponent<Animator>();
+
+        if(ManagerHandler.Instance.dataManager.vsAI == true)
+        {
+            player2Name.text = "Computer";
+        }
+        else
+        {
+            player2Name.text = "Player 2";
+        }
+      
     }
 
     public void ChangeTurnText(PawnColor pawnColor)
