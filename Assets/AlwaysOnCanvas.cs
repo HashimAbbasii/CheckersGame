@@ -88,9 +88,9 @@ public class AlwaysOnCanvas : MonoBehaviour
         }
     }
 
-    public void StartAnimateCoroutine(bool x)
+    public void StartAnimateCoroutine(bool toggle)
     {
-        StartCoroutine(AnimateTopMenu(x));
+        StartCoroutine(AnimateTopMenu(toggle));
     }
     private IEnumerator AnimateTopMenu(bool toggle)
     {
@@ -103,21 +103,21 @@ public class AlwaysOnCanvas : MonoBehaviour
         
         if(gameStarted)
         {
-            topMenu.startCorner = GridLayoutGroup.Corner.LowerLeft;
-            topMenu.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-
-            buttons[1].gameObject.SetActive(false);
-            buttons[5].gameObject.SetActive(false);
-            toggleOnValue = 60;
-            toggleOffValue = 100; //580 
+            //buttons[1].gameObject.SetActive(false);
+            //buttons[5].gameObject.SetActive(false);
+            toggleOnValue = 70;
+            toggleOffValue = -70; //580 
 
             if (toggle)
             {
+                buttons[1].gameObject.SetActive(false);
+                buttons[5].gameObject.SetActive(false);
+
                 while (topMenu.spacing.y < toggleOnValue) // -207 
                 {
                     elapsedTime += Time.deltaTime;
-                    percentageComplete = elapsedTime / 1.8f;
-                    topMenu.spacing = new Vector2(topMenu.spacing.x, Mathf.Lerp(topMenu.spacing.y, 10f, percentageComplete));
+                    percentageComplete = elapsedTime / 0.8f;
+                    topMenu.spacing = new Vector2(topMenu.spacing.x, Mathf.Lerp(topMenu.spacing.y, 20f, percentageComplete));
                     yield return new WaitForFixedUpdate();
                 }
             }
@@ -127,18 +127,24 @@ public class AlwaysOnCanvas : MonoBehaviour
                 while (topMenu.spacing.y > toggleOffValue) //-580 ,-100
                 {
                     elapsedTime += Time.deltaTime;
-                    percentageComplete = elapsedTime / 1.8f;
+                    percentageComplete = elapsedTime / 0.4f;
 
-                    topMenu.spacing = new Vector2(topMenu.spacing.x, Mathf.Lerp(topMenu.spacing.y, -100f, percentageComplete)); //-580
+                    topMenu.spacing = new Vector2(topMenu.spacing.x, Mathf.Lerp(topMenu.spacing.y, -70f, percentageComplete)); //-580
                     yield return new WaitForFixedUpdate();
                 }
+
+                buttons[1].gameObject.SetActive(false);
+                buttons[5].gameObject.SetActive(false);
 
                 foreach (var button in buttons)
                 {
                     button.SetActive(false);
                 }
             }
-
+            
+            topMenu.startCorner = GridLayoutGroup.Corner.LowerLeft;
+            topMenu.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+           
         }
         else
         {
@@ -147,8 +153,8 @@ public class AlwaysOnCanvas : MonoBehaviour
 
             buttons[0].gameObject.SetActive(false);
 
-            toggleOnValue = 60;
-            toggleOffValue = -80;
+            toggleOnValue = 70;
+            toggleOffValue = -30;
 
              if (toggle)
         {
@@ -156,7 +162,7 @@ public class AlwaysOnCanvas : MonoBehaviour
             {
                 elapsedTime += Time.deltaTime;
                 percentageComplete = elapsedTime / 1.8f;
-                topMenu.spacing = new Vector2 (Mathf.Lerp(topMenu.spacing.x, 10f, percentageComplete), topMenu.spacing.y);  
+                topMenu.spacing = new Vector2 (Mathf.Lerp(topMenu.spacing.x, 30f, percentageComplete), topMenu.spacing.y);  
                 yield return new WaitForFixedUpdate();
             }
         }
@@ -168,7 +174,7 @@ public class AlwaysOnCanvas : MonoBehaviour
                 elapsedTime += Time.deltaTime;
                 percentageComplete = elapsedTime / 1.8f;
 
-                topMenu.spacing  = new Vector2 (Mathf.Lerp(topMenu.spacing.x, -580f, percentageComplete), topMenu.spacing.y);
+                topMenu.spacing  = new Vector2 (Mathf.Lerp(topMenu.spacing.x, -70f, percentageComplete), topMenu.spacing.y);
                 yield return new WaitForFixedUpdate();
             }
 

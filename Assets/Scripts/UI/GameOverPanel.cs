@@ -34,11 +34,11 @@ public class GameOverPanel : MonoBehaviour
 
     public void LoadMenuScene()
     {
-
+        AlwaysOnCanvas.Instance.menuToggle = false;
         AlwaysOnCanvas.Instance.StartAnimateCoroutine(false);
         AlwaysOnCanvas.Instance.gameStarted = false; 
+
         SceneManager.LoadScene("Menu", LoadSceneMode.Single);
-        AlwaysOnCanvas.Instance.menuToggle = false;
     }
 
     public void FadeGameMusic()

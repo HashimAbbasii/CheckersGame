@@ -8,6 +8,7 @@ using UnityEngine.SceneManagement;
 using TMPro;
 using System.Security.Cryptography;
 using Assets.SimpleLocalization.Scripts;
+using System.Threading;
 
 public class MainSceneCanvasManager : MonoBehaviour
 {
@@ -214,25 +215,30 @@ public class MainSceneCanvasManager : MonoBehaviour
     }
     
     public void Play(int difficulty)
-    {
+    { 
         ManagerHandler.Instance.dataManager.SetDifficulty(difficulty);
-        LoadScene();
+       
         //TitleScreenAnimator.SetTrigger("PlayGame");
         AlwaysOnCanvas.Instance.gameStarted = true;
-
-        AlwaysOnCanvas.Instance.StartAnimateCoroutine(false);
+        AlwaysOnCanvas.Instance.StartAnimateCoroutine(false);   
         AlwaysOnCanvas.Instance.menuToggle = false;
+
+        StartCoroutine(LoadScene());
     }
     
-    private void LoadScene()
+    
+
+    private IEnumerator LoadScene()
     {
+        yield return new WaitForSeconds(0.5f);
+
         if (ManagerHandler.Instance.networkManager.isOnlineGame)
         {
             SceneManager.LoadScene(ManagerHandler.Instance.dataManager.onlineScene, LoadSceneMode.Single);
         }
         else
         {
-            SceneManager.LoadScene(ManagerHandler.Instance.dataManager.offlineScene, LoadSceneMode.Single);
+            SceneManager.LoadSceneAsync(ManagerHandler.Instance.dataManager.offlineScene, LoadSceneMode.Single);
         }
     }
 
