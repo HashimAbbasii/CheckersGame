@@ -150,10 +150,16 @@ public class TurnHandler : MonoBehaviour
         {
             cpuPlayer.DoCPUMove();
         }
-        if (!isGameVsCPU)
+        else if (!isGameVsCPU || turn == PawnColor.Black)
         {
             CheckForfeit();
+            // return;
         }
+        //
+        // if (!isGameVsCPU)
+        // {
+        //     CheckForfeit();
+        // }
     }
 
     
