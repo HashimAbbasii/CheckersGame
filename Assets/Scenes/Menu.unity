@@ -12432,8 +12432,8 @@ MonoBehaviour:
   menuToggle: 0
   OnPointerDownBool: 0
   fullscreenToggle: 0
-  soundToggle: 0
-  musicToggle: 0
+  soundToggle: 1
+  musicToggle: 1
   gameStarted: 0
   OnSoundToggle: {fileID: 21300000, guid: a8b89edce7640de45be58b96197217b3, type: 3}
   OffSoundToggle: {fileID: 21300000, guid: 82a0bdac99ccd7d4e8f1acdf18bf7daf, type: 3}
