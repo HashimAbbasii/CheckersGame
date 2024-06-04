@@ -14,6 +14,7 @@ public class MainSceneCanvasManager : MonoBehaviour
     public Animator TitleScreenAnimator;
     [Header("MainMenuTimeModeSelection")]
     public LocalizedTextTMP TimeText;
+    public LocalizedTextTMP TimeTextOnline;
     public Image TimerIcon;
     public Sprite blitzImage;
     public Sprite rapidImage;
@@ -29,6 +30,7 @@ public class MainSceneCanvasManager : MonoBehaviour
     public GameObject TimeSelectPanels;
     public GameObject InsideRoom;
     public GameObject playButton;
+    public GameObject RoomList;
 
 
 
@@ -64,18 +66,21 @@ public class MainSceneCanvasManager : MonoBehaviour
 
     public void RoomListButtonClick()
     {
+        ManagerHandler.Instance.audioManager.ButtonClicked();
         LobbyPanel.gameObject.SetActive(false);
         ManagerHandler.Instance.photonManager.RoomListBtnClicked();
     }
 
     public void TimeSelectPanel()
     {
+        ManagerHandler.Instance.audioManager.ButtonClicked();
         SelectRulePanel.gameObject.SetActive(false);
 
         TimeSelectPanels.gameObject.SetActive(true);
     }
     public void CreateRoomOn()
     {
+        ManagerHandler.Instance.audioManager.ButtonClicked();
         LobbyPanel.gameObject.SetActive(false);
         CreateRoomPanel.gameObject.SetActive(true);
     }
@@ -88,6 +93,7 @@ public class MainSceneCanvasManager : MonoBehaviour
     }
     public void SelectGameRule()
     {
+        LobbyPanel.gameObject.SetActive(false);
         ManagerHandler.Instance.audioManager.ButtonClicked();
         CreateRoomPanel.gameObject.SetActive(false);
         SelectRulePanel.gameObject.SetActive(true);
@@ -96,6 +102,7 @@ public class MainSceneCanvasManager : MonoBehaviour
     }
     public void OnClickRoomCreate()
     {
+        ManagerHandler.Instance.audioManager.ButtonClicked();
         ManagerHandler.Instance.photonManager.OnClickRoomCreate();
     }
 

@@ -1169,18 +1169,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &66510493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3724,19 +3712,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TitleScreenAnimator: {fileID: 2036665577}
   TimeText: {fileID: 2392535153608942225}
+  TimeTextOnline: {fileID: 0}
   TimerIcon: {fileID: 2392535153960500755}
   blitzImage: {fileID: 21300000, guid: 0c20a352834251a4794dbfefb31ef6f8, type: 3}
   rapidImage: {fileID: 21300000, guid: dc4ea2b7167d2b94989450cc1a8b3d21, type: 3}
   classicImage: {fileID: 21300000, guid: 80b0146275b39814ab4556d7a29a21ca, type: 3}
   unlimitedImage: {fileID: 21300000, guid: 0e113da182f0f8147b2f4be638c28c90, type: 3}
-  onlineMode: {fileID: 0}
-  LobbyPanel: {fileID: 0}
-  ConnectingPanel: {fileID: 0}
-  CreateRoomPanel: {fileID: 0}
-  SelectRulePanel: {fileID: 0}
-  TimeSelectPanels: {fileID: 0}
-  InsideRoom: {fileID: 0}
-  playButton: {fileID: 0}
+  onlineMode: {fileID: 2033332574}
+  LobbyPanel: {fileID: 1579211945}
+  ConnectingPanel: {fileID: 992326251}
+  CreateRoomPanel: {fileID: 598586016}
+  SelectRulePanel: {fileID: 804299069}
+  TimeSelectPanels: {fileID: 174836644}
+  InsideRoom: {fileID: 924914238}
+  playButton: {fileID: 984073635}
+  RoomList: {fileID: 1007082654}
   lobbyInputField: {fileID: 118109450}
   createRoomInputField: {fileID: 1621508266}
   fullScreenWebGLManager: {fileID: 193921762}
@@ -5739,18 +5729,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 804299071}
         m_TargetAssemblyTypeName: GameModeSelectorOnline, Assembly-CSharp
         m_MethodName: PhotonGameRuleSet
@@ -9135,18 +9113,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 598586016}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -10175,18 +10141,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: RoomListButtonClick
@@ -14890,8 +14844,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 939428340}
-        m_TargetAssemblyTypeName: PhotonManager, Assembly-CSharp
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: OnClickRoomCreate
         m_Mode: 1
         m_Arguments:
@@ -14906,18 +14860,6 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -16210,18 +16152,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 462904176}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -17139,18 +17069,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: Play
@@ -17421,7 +17339,7 @@ MonoBehaviour:
   text: 
   tashkeel: 1
   hinduNumbers: 1
-  showText: {fileID: 0}
+  showText: {fileID: 1010869197}
 --- !u!114 &1010869196
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17436,7 +17354,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 2
   textColor: {r: 0, g: 0, b: 0, a: 1}
-  _tmpText: {fileID: 0}
+  _tmpText: {fileID: 1010869197}
   localizationKey: MainMenu.Unlimited
   variableText: 
 --- !u!114 &1010869197
@@ -19263,38 +19181,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4196078342529069604}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 111003259}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -19564,7 +19458,7 @@ MonoBehaviour:
   text: 
   tashkeel: 1
   hinduNumbers: 1
-  showText: {fileID: 0}
+  showText: {fileID: 1178889564}
 --- !u!114 &1178889563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19579,7 +19473,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 2
   textColor: {r: 0, g: 0, b: 0, a: 1}
-  _tmpText: {fileID: 0}
+  _tmpText: {fileID: 1178889564}
   localizationKey: MainMenu.Blitz
   variableText: 
 --- !u!114 &1178889564
@@ -20563,7 +20457,7 @@ MonoBehaviour:
   text: 
   tashkeel: 1
   hinduNumbers: 1
-  showText: {fileID: 0}
+  showText: {fileID: 1215346258}
 --- !u!114 &1215346257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20578,7 +20472,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 2
   textColor: {r: 0, g: 0, b: 0, a: 1}
-  _tmpText: {fileID: 0}
+  _tmpText: {fileID: 1215346258}
   localizationKey: MainMenu.Rapid
   variableText: 
 --- !u!114 &1215346258
@@ -21349,6 +21243,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1288009063}
+  - component: {fileID: 1288009065}
+  - component: {fileID: 1288009064}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -21374,8 +21270,48 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 300}
+  m_SizeDelta: {x: 0, y: 25}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &1288009064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1288009062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
+--- !u!114 &1288009065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1288009062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 25
+    m_Bottom: 0
+  m_ChildAlignment: 1
+  m_Spacing: 50
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &1290816465
 GameObject:
   m_ObjectHideFlags: 0
@@ -22409,21 +22345,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
-        m_MethodName: CreateRoomOn
+        m_MethodName: SelectGameRule
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -24279,7 +24203,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -93}
-  m_SizeDelta: {x: 600, y: 600}
+  m_SizeDelta: {x: 1250, y: 600}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1456452749
 MonoBehaviour:
@@ -25424,8 +25348,8 @@ MonoBehaviour:
     m_SceneAsset: {fileID: 102900000, guid: 04cbaba045a594849a999417d1805e2b, type: 3}
     m_SceneName: OfflineGameplay
   onlineScene:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: e6d95b2dff593dd49abddac42f939968, type: 3}
+    m_SceneName: OnlineGameplay
   <TimeLimit>k__BackingField: 300
   <vsAI>k__BackingField: 0
   <Difficulty>k__BackingField: 1
@@ -26091,19 +26015,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 1
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -29569,7 +29481,7 @@ MonoBehaviour:
   text: 
   tashkeel: 1
   hinduNumbers: 1
-  showText: {fileID: 0}
+  showText: {fileID: 1799782436}
 --- !u!114 &1799782435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29584,7 +29496,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 2
   textColor: {r: 0, g: 0, b: 0, a: 1}
-  _tmpText: {fileID: 0}
+  _tmpText: {fileID: 1799782436}
   localizationKey: MainMenu.Classic
   variableText: 
 --- !u!114 &1799782436
@@ -31447,19 +31359,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 2
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -33973,18 +33873,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: OnLoginClick
@@ -36440,7 +36328,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 5}
-  m_SizeDelta: {x: 600, y: 600}
+  m_SizeDelta: {x: 900, y: 600}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2121615496
 MonoBehaviour:
@@ -37066,6 +36954,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2139017027}
+  - component: {fileID: 2139017028}
+  - component: {fileID: 2139017029}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -37091,8 +36981,48 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 300}
+  m_SizeDelta: {x: 0, y: 25}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &2139017028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2139017026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 25
+    m_Bottom: 0
+  m_ChildAlignment: 4
+  m_Spacing: 50
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!114 &2139017029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2139017026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
 --- !u!1 &2140683046
 GameObject:
   m_ObjectHideFlags: 0
@@ -46098,7 +46028,7 @@ MonoBehaviour:
   text: 
   tashkeel: 1
   hinduNumbers: 1
-  showText: {fileID: 0}
+  showText: {fileID: 2392535153608942220}
 --- !u!114 &2392535153608942225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46113,7 +46043,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 2
   textColor: {r: 0, g: 0, b: 0, a: 1}
-  _tmpText: {fileID: 0}
+  _tmpText: {fileID: 2392535153608942220}
   localizationKey: MainMenu.15Min
   variableText: 
 --- !u!114 &2392535153683207448

@@ -448,7 +448,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         {
             PhotonNetwork.JoinLobby();
         }
-        ActiveMyPanel(Roomlist.name);
+        MainSceneCanvasManager.Instance.RoomList.gameObject.SetActive(true);
     }
 
     public void OnClickPlayButton()

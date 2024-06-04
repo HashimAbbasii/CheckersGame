@@ -88,7 +88,7 @@ namespace Assets.SimpleLocalization.Scripts
                         _tmpText.color = textColor;
                         Debug.Log("2");
                         break;
-                    case TextTypes.Normal:
+                    case TextTypes.Normal:                        
                         _tmpText.font = ManagerHandler.Instance.gameManager.languageManager.normalFont;
                         _tmpText.fontMaterial = ManagerHandler.Instance.gameManager.languageManager.normalMaterial;
                         _tmpText.color = textColor;
