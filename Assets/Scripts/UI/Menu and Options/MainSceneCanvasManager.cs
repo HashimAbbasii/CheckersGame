@@ -7,12 +7,13 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 using System.Security.Cryptography;
+using Assets.SimpleLocalization.Scripts;
 
 public class MainSceneCanvasManager : MonoBehaviour
 {
     public Animator TitleScreenAnimator;
     [Header("MainMenuTimeModeSelection")]
-    public TextMeshProUGUI TimeText;
+    public LocalizedTextTMP TimeText;
     public Image TimerIcon;
     public Sprite blitzImage;
     public Sprite rapidImage;
@@ -165,25 +166,31 @@ public class MainSceneCanvasManager : MonoBehaviour
     {
         if (mode == 5)
         {
-            TimeText.text = "Blitz 5 min";
+            TimeText.LocalizationKey = "MainMenu.Blitz";
+            LanguageManager.OnVariableChanged();
             TimerIcon.sprite = blitzImage;
         }
-        else if( mode == 15)
+        else if (mode == 15)
         {
-            TimeText.text = "Rapid 15 min";
+            TimeText.LocalizationKey = "MainMenu.Rapid";
+            LanguageManager.OnVariableChanged();
             TimerIcon.sprite = rapidImage;
         }
-        else if(mode == 45)
+        else if (mode == 45)
         {
-            TimeText.text = "Classic 45 min";
+            TimeText.LocalizationKey = "MainMenu.Classic";
+            LanguageManager.OnVariableChanged();
             TimerIcon.sprite = classicImage;
-        }else if(mode == -1)
+        }
+        else if (mode == -1)
         {
-            TimeText.text = "Unlimited";
+            TimeText.LocalizationKey = "MainMenu.Unlimited";
+            LanguageManager.OnVariableChanged();
             TimerIcon.sprite = unlimitedImage;
         }
 
     }
+
 
     public void SetAI(bool value)
     {

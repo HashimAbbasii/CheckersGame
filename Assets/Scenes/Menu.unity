@@ -3723,19 +3723,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TitleScreenAnimator: {fileID: 2036665577}
-  TimeText: {fileID: 2392535153608942220}
+  TimeText: {fileID: 2392535153608942225}
   TimerIcon: {fileID: 2392535153960500755}
   blitzImage: {fileID: 21300000, guid: 0c20a352834251a4794dbfefb31ef6f8, type: 3}
   rapidImage: {fileID: 21300000, guid: dc4ea2b7167d2b94989450cc1a8b3d21, type: 3}
   classicImage: {fileID: 21300000, guid: 80b0146275b39814ab4556d7a29a21ca, type: 3}
   unlimitedImage: {fileID: 21300000, guid: 0e113da182f0f8147b2f4be638c28c90, type: 3}
-  onlineMode: {fileID: 2033332574}
-  LobbyPanel: {fileID: 1579211945}
-  ConnectingPanel: {fileID: 992326251}
-  CreateRoomPanel: {fileID: 598586016}
-  SelectRulePanel: {fileID: 804299069}
-  TimeSelectPanels: {fileID: 174836644}
-  InsideRoom: {fileID: 924914238}
+  onlineMode: {fileID: 0}
+  LobbyPanel: {fileID: 0}
+  ConnectingPanel: {fileID: 0}
+  CreateRoomPanel: {fileID: 0}
+  SelectRulePanel: {fileID: 0}
+  TimeSelectPanels: {fileID: 0}
+  InsideRoom: {fileID: 0}
+  playButton: {fileID: 0}
   lobbyInputField: {fileID: 118109450}
   createRoomInputField: {fileID: 1621508266}
   fullScreenWebGLManager: {fileID: 193921762}
