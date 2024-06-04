@@ -5,12 +5,21 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class MainSceneCanvasManager : MonoBehaviour
 {
     public Animator TitleScreenAnimator;
+    [Header("MainMenuTimeModeSelection")]
+    public TextMeshProUGUI TimeText;
+    public Image TimerIcon;
+    public Sprite blitzImage;
+    public Sprite rapidImage;
+    public Sprite classicImage;
+    public Sprite unlimitedImage;
 
-   
+
+
     [Header("OnlinePlayInputFields")]
     public InputField lobbyInputField;
     public InputField createRoomInputField;
@@ -104,8 +113,33 @@ public class MainSceneCanvasManager : MonoBehaviour
     public void SelectTimeLimit(float value)
     {
         ManagerHandler.Instance.dataManager.SetTimer(value * 60f);
+        TimeModeSelection(value);
     }
-    
+
+    public void TimeModeSelection(float mode)
+    {
+        if (mode == 5)
+        {
+            TimeText.text = "Blitz 5 min";
+            TimerIcon.sprite = blitzImage;
+        }
+        else if( mode == 15)
+        {
+            TimeText.text = "Rapid 15 min";
+            TimerIcon.sprite = rapidImage;
+        }
+        else if(mode == 45)
+        {
+            TimeText.text = "Classic 45 min";
+            TimerIcon.sprite = classicImage;
+        }else if(mode == -1)
+        {
+            TimeText.text = "Unlimited";
+            TimerIcon.sprite = unlimitedImage;
+        }
+
+    }
+
     public void SetAI(bool value)
     {
         ManagerHandler.Instance.dataManager.SetAI(value);
