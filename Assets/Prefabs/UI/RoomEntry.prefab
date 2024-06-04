@@ -308,7 +308,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   roomNameText: {fileID: 7141607703363833727}
   roomNumberText: {fileID: 7141607703363833727}
-  roomPlayerAmountText: {fileID: 3654699744893237072}
+  Timer: {fileID: 3654699744893237072}
   joinRoomButton: {fileID: 3204235735493786856}
   playerName: {fileID: 9002195955174618288}
 --- !u!1 &2577046863585294083

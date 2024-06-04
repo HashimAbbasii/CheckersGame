@@ -34,6 +34,6 @@ public class RoomEntry : MonoBehaviour
         roomName = name;
 
         roomNameText.text = name;
-        Timer.text = currentPlayers + " / " + maxPlayers;
+        Timer.text = ManagerHandler.Instance.photonManager.referenceTime;
     }
 }
