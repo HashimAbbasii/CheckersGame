@@ -22347,7 +22347,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
-        m_MethodName: SelectGameRule
+        m_MethodName: CreateRoomOn
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
