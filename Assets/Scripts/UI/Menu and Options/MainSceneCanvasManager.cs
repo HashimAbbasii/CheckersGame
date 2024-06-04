@@ -14,7 +14,6 @@ public class MainSceneCanvasManager : MonoBehaviour
     public Animator TitleScreenAnimator;
     [Header("MainMenuTimeModeSelection")]
     public LocalizedTextTMP TimeText;
-    public GameObject ex;
     public Image TimerIcon;
     public Sprite blitzImage;
     public Sprite rapidImage;
