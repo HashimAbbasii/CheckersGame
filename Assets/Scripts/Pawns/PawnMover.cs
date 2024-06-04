@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using UnityEngine;
 
 public class PawnMover : MonoBehaviour
@@ -178,6 +179,7 @@ public class PawnMover : MonoBehaviour
 
     private void EndTurn()
     {
+        Debug.Log("End Turn");
         lastClickedPawn = null;
         isMoveMulticapturing = false;
         turnHandler.NextTurn();
@@ -246,6 +248,18 @@ public class PawnMover : MonoBehaviour
     private void RemoveCapturedPawn()
     {
         GameObject pawnToCapture = pawnMoveValidator.GetPawnToCapture();
+        
+        switch (turnHandler.GetTurn())
+        {
+            case PawnColor.Black:
+                turnHandler.whitePawns.Remove(pawnToCapture);    
+                break;
+            
+            case PawnColor.White:
+                turnHandler.blackPawns.Remove(pawnToCapture);
+                break;
+        }
+        
         turnHandler.DecrementPawnCount(pawnToCapture);
         Destroy(pawnToCapture);
     }

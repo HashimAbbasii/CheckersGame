@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class DataManager : MonoBehaviour
 {
@@ -8,10 +9,8 @@ public class DataManager : MonoBehaviour
     public GameRules gameRules;
 
     public SceneField menuScene;
-    public SceneField mainScene;
-    public SceneField englishScene;
-    public SceneField russianScene;
-    public SceneField brazilianScene;
+    [FormerlySerializedAs("englishScene")] public SceneField offlineScene;
+    public SceneField onlineScene;
 
     [field: Header("Do Not Touch without Discussion")]
     [field: SerializeField]
