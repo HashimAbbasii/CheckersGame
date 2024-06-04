@@ -7,6 +7,7 @@ public class PlayerEntry : MonoBehaviour
 {
     public TMP_Text playerNameText;
     public GameObject meIndicator;
+    public TextMeshProUGUI TimerMode;
 
     //private string roomName;
 

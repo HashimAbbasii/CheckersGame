@@ -279,6 +279,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
             rectTransform.anchoredPosition = Vector2.zero;
 
             playerListItem.playerNameText.text = p.NickName;
+            playerListItem.TimerMode.text=DataManager.Instance.TimeLimit.ToString();
             if (p.ActorNumber == PhotonNetwork.LocalPlayer.ActorNumber)
             {
                 playerListItem.meIndicator.SetActive(true);

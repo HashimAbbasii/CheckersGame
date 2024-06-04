@@ -26,10 +26,11 @@ public class DataManager : MonoBehaviour
     public int BoardSize { get; private set; }
     [field: SerializeField]
     public int PawnRows { get; private set; }
-
+    public static DataManager Instance;
     
     private void Awake()
     {
+        Instance = this;
         // Difficulty = 1;
         // BoardSize = 8;
         // PawnRows = 3;
