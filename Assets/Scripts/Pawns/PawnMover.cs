@@ -179,7 +179,6 @@ public class PawnMover : MonoBehaviour
 
     private void EndTurn()
     {
-        Debug.Log("End Turn");
         lastClickedPawn = null;
         isMoveMulticapturing = false;
         turnHandler.NextTurn();
