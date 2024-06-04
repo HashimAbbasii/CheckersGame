@@ -286,6 +286,14 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         {
             MainSceneCanvasManager.Instance.playButton.SetActive(false);
         }
+
+
+        var roomInfo = PhotonNetwork.CurrentRoom.Name.Split("|");
+
+        ManagerHandler.Instance.dataManager.SetTimer(float.Parse(roomInfo[3]) * 60);
+        ManagerHandler.Instance.dataManager.gameRules = Enum.Parse<GameRules>(roomInfo[4]);
+
+
         foreach (Player p in PhotonNetwork.PlayerList)
         {
             var playerListItem = Instantiate(playerListItemPrefab, playerListItemParent.transform);
@@ -295,10 +303,6 @@ public class PhotonManager : MonoBehaviourPunCallbacks
             rectTransform.anchoredPosition = Vector2.zero;
 
             playerListItem.playerNameText.text = p.NickName;
-           // playerListItem.TimerMode.text = referenceTime.ToString();
-           // string firstThreeLetters = GetFirstThreeLetters(referenceMode);
-          //  playerListItem.gameMode.text= firstThreeLetters.ToString();
-            //playerListItem.TimerMode.text=DataManager.Instance.TimeLimit.ToString();
             if (p.ActorNumber == PhotonNetwork.LocalPlayer.ActorNumber)
             {
                 playerListItem.meIndicator.SetActive(true);
@@ -308,9 +312,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
                 playerListItem.meIndicator.SetActive(false);
             }
             playerListGameObject.Add(p.ActorNumber, playerListItem.gameObject);
-            //MyGameManager.Instance.playerNames.Add(playerListItem.playerNameText.text);
-            //  DestroyPurpose= playerListItemPrefab;
-            StartCoroutine(roomname());
+            StartCoroutine(RoomName());
 
         }
 
@@ -327,7 +329,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
             return input; // or handle the case when the input string is shorter than 3 characters
         }
     }
-    IEnumerator roomname()
+    IEnumerator RoomName()
     {
         yield return new WaitForSecondsRealtime(1.5f);
         if (PhotonNetwork.InRoom)
@@ -350,6 +352,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         //playerListItem.transform.localScale = Vector3.one;
         RectTransform rectTransform = playerListItem.GetComponent<RectTransform>();
         rectTransform.position = Vector2.zero;
+
 
 
         playerListItem.playerNameText.text = newPlayer.NickName;
@@ -401,19 +404,8 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         roomListGameObject = new Dictionary<string, GameObject>();
         PhotonNetwork.AutomaticallySyncScene = true;
         //startingTime = DateTime.Now;
-        StartCoroutine(Test());
     }
 
-
-    IEnumerator Test()
-    {
-        while (true)
-        {
-            yield return new WaitForSeconds(Random.Range(0, 10));
-            //Debug.Log(DateTime.Now.Ticks - startingTime.Ticks);
-        }
-
-    }
 
     #region _PublicMethod
 
