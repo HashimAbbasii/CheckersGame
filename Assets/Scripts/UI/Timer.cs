@@ -48,9 +48,10 @@ public class Timer : MonoBehaviour
             youWinPanelTimer.text = FormatTime(time);
             gameOverPanelTimer.text = FormatTime(time);
             hVHPanelTimer.text = FormatTime(time);
-            pausePanelTimer.text = FormatTime(time);
+           
             yield return new WaitForSeconds(1f);
         }
+        pausePanelTimer.text = FormatTime(time);
     }
 
     private void UpdateTimer()
