@@ -9,9 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Menu.unity
     guid: f9410eb253452294ba2376414eb5f175
   - enabled: 1
-    path: Assets/Scenes/Main.unity
-    guid: 18bb39378e6c3e04b8d69a1b985bba26
-  - enabled: 1
     path: Assets/Scenes/OfflineGameplay.unity
     guid: 04cbaba045a594849a999417d1805e2b
+  - enabled: 1
+    path: Assets/Scenes/OnlineGameplay.unity
+    guid: e6d95b2dff593dd49abddac42f939968
   m_configObjects: {}
