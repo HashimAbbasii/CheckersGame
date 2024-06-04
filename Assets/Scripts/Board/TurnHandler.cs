@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -8,21 +10,24 @@ public class TurnHandler : MonoBehaviour
     public PawnColor StartingPawnColor;
     public TurnTextChanger TurnTextChanger;
     public GameplayCanvasHandler gameplayCanvasHandler;
-    public  AIPawnMover moveAi;
+    public AIPawnMover moveAi;
     private PawnColor turn;
     private int whitePawnCount;
     private int blackPawnCount;
-    public  bool isGameVsCPU;
+    public bool isGameVsCPU;
     public CPUPlayer cpuPlayer;
     public GameObject boardPlayer;
     public GameObject starterTile;
-    private  AIPawnsGenerator pawnsGenerator;
-    private  AITilesGenerator tilesGenerate;
+    private AIPawnsGenerator pawnsGenerator;
+    private AITilesGenerator tilesGenerate;
     public PawnMover moves;
     public TileGetter tileGetter;
-    public PawnMoveValidator moveValidator;
-    private PawnMoveValidator pawnChecker;
+    public MoveChecker moveChecker;
+    private PawnMoveValidator moveValidator;
 
+    public List<GameObject> blackPawns = new();
+    public List<GameObject> whitePawns = new();
+    
     [SerializeField] private Timer _timer; 
     
     [field: SerializeField]
@@ -40,6 +45,8 @@ public class TurnHandler : MonoBehaviour
         isGameVsCPU = ManagerHandler.Instance.dataManager.vsAI;
         BlackTime = GameRuleManager.Instance.gameTime;
         WhiteTime = GameRuleManager.Instance.gameTime;
+        
+        moveChecker = GetComponent<MoveChecker>();
     }
 
     private void Start()
@@ -140,9 +147,35 @@ public class TurnHandler : MonoBehaviour
         turn = turn == PawnColor.Black ? PawnColor.White : PawnColor.Black;
         TurnTextChanger.ChangeTurnText(turn);
         if (isGameVsCPU && turn == PawnColor.White)
+        {
             cpuPlayer.DoCPUMove();
+        }
+        if (!isGameVsCPU)
+        {
+            CheckForfeit();
+        }
     }
 
+    
+    private void CheckForfeit()
+    {
+        bool hasAnyMoves = false;
+        
+        switch (turn)
+        {
+            case PawnColor.Black:
+                hasAnyMoves = blackPawns.Any(t => moveChecker.PawnHasAnyMove(t));
+                if (!hasAnyMoves) EndGame(PawnColor.White);
+                break;
+            
+            case PawnColor.White:
+                hasAnyMoves = whitePawns.Any(t => moveChecker.PawnHasAnyMove(t));
+                if (!hasAnyMoves) EndGame(PawnColor.Black);
+                break;
+            
+        }
+    }
+    
     public PawnColor GetTurn()
     {
         return turn;

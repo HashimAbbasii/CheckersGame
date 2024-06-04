@@ -97,7 +97,7 @@ public class MoveChecker : MonoBehaviour
     public bool PawnHasAnyMove(GameObject pawn)
     {
         pawnToCheck = pawn;
-        return PawnHasNoncapturingMove() || PawnHasCapturingMove(pawn);
+        return PawnHasCapturingMove(pawn) || PawnHasNoncapturingMove();
     }
 
     private bool PawnHasNoncapturingMove()
@@ -118,6 +118,7 @@ public class MoveChecker : MonoBehaviour
 
     private bool HasNoncapturingMoveOnDiagonal(TileIndex checkingDirectionInIndex)
     {
+     
         var pawnTileIndex = pawnToCheck.GetComponent<IPawnProperties>().GetTileIndex();
         var firstTileIndexToCheck = pawnTileIndex - checkingDirectionInIndex;
         if (IsIndexValid(firstTileIndexToCheck) && IsMoveValid(firstTileIndexToCheck))

@@ -8,12 +8,11 @@ public class PawnsGenerator : MonoBehaviour
     public GameObject Pawn;
     public Material WhiteMaterial;
     public Material BlackMaterial;
-    public GameObject[] blackPawnsArray;
 
     private TileGetter tileGetter;
     public int boardSize;
-    private List<GameObject> blackPawnsList = new List<GameObject>();
-    public List<GameObject> pawnSelected = new List<GameObject>();
+
+    public TurnHandler turnHandler;
 
     private void Awake()
     {
@@ -22,27 +21,30 @@ public class PawnsGenerator : MonoBehaviour
         // if (PlayerPrefs.HasKey("PawnRows"))
         //     PawnRows = PlayerPrefs.GetInt("PawnRows");
         
+        
         if (ManagerHandler.Instance.dataManager.PawnRows != 0)
             PawnRows = ManagerHandler.Instance.dataManager.PawnRows;
+
+        turnHandler = GetComponent<TurnHandler>();
     }
 
-    IEnumerator BlackFetch()
-    {
-        yield return  null;
-        for(int i = 0; i < blackPawnsList.Count; i++)
-        {
-            if(i==8 || i == 9 || i == 10 || i == 11)
-            {
-                pawnSelected.Add(blackPawnsList[i]);
-            }
-        }
-    }
+    // IEnumerator BlackFetch()
+    // {
+    //     yield return  null;
+    //     for(int i = 0; i < blackPawnsList.Count; i++)
+    //     {
+    //         if(i==8 || i == 9 || i == 10 || i == 11)
+    //         {
+    //             pawnSelected.Add(blackPawnsList[i]);
+    //         }
+    //     }
+    // }
 
     private void Start()
     {
         GenerateWhitePawns();
         GenerateBlackPawns();
-        blackPawnsArray = blackPawnsList.ToArray(); // Convert the list to an array
+        // blackPawnsArray = blackPawnsList.ToArray(); // Convert the list to an array
        // StartCoroutine(BlackFetch());
     }
 
@@ -56,19 +58,6 @@ public class PawnsGenerator : MonoBehaviour
         }
     }
 
-    private void GeneratePawn(int columnIndex, int rowIndex, PawnColor pawnColor)
-    {
-        Transform tileTransform = tileGetter.GetTile(columnIndex, rowIndex).transform;
-        GameObject instantiatedPawn = Instantiate(Pawn, tileTransform.position, Pawn.transform.rotation, tileTransform);
-        instantiatedPawn.GetComponent<Renderer>().material =
-            pawnColor == PawnColor.Black ? WhiteMaterial : BlackMaterial;
-        instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
-        if (pawnColor == PawnColor.White)
-        {
-           // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
-        }
-    }
-
     private void GenerateBlackPawns()
     {
         for (var rowIndex = boardSize - 1; rowIndex >= 0 && rowIndex >= boardSize - PawnRows; --rowIndex)
@@ -76,6 +65,24 @@ public class PawnsGenerator : MonoBehaviour
             for (var columnIndex = boardSize - 1; columnIndex >= 0; --columnIndex)
                 if ((rowIndex + columnIndex) % 2 == 0)
                     GeneratePawn(columnIndex, rowIndex, PawnColor.White);
+        }
+    }
+
+    private void GeneratePawn(int columnIndex, int rowIndex, PawnColor pawnColor)
+    {
+        Transform tileTransform = tileGetter.GetTile(columnIndex, rowIndex).transform;
+        GameObject instantiatedPawn = Instantiate(Pawn, tileTransform.position, Pawn.transform.rotation, tileTransform);
+        instantiatedPawn.GetComponent<Renderer>().material = pawnColor == PawnColor.Black ? WhiteMaterial : BlackMaterial;
+        instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
+        if (pawnColor == PawnColor.White)
+        {
+            turnHandler.whitePawns.Add(instantiatedPawn);
+           // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+        }
+        else
+        {
+            turnHandler.blackPawns.Add(instantiatedPawn);
+           // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
         }
     }
 }

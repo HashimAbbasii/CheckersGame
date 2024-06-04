@@ -15,7 +15,7 @@ public class PlaySceneLoader : MonoBehaviour
         }
         else
         {
-            SceneManager.LoadScene(ManagerHandler.Instance.dataManager.englishScene, LoadSceneMode.Single);
+            SceneManager.LoadScene(ManagerHandler.Instance.dataManager.offlineScene, LoadSceneMode.Single);
             
             // switch (ManagerHandler.Instance.dataManager.gameRules)
             // {
