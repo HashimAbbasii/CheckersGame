@@ -12,8 +12,4 @@ public class GameModeSelectorOnline : GameModeSelector
         ManagerHandler.Instance.photonManager.referenceMode = ManagerHandler.Instance.dataManager.gameRules.ToString();
     }
 
-    public void PhotonGameTimeSet()
-    {
-        ManagerHandler.Instance.photonManager.referenceTime = ((ManagerHandler.Instance.dataManager.TimeLimit) / 60f).ToString();
-    }
 }

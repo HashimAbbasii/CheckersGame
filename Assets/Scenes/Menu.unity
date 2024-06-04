@@ -3432,6 +3432,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 174836645}
+  - component: {fileID: 174836646}
   m_Layer: 5
   m_Name: TimerSelectionPanelOnline
   m_TagString: Untagged
@@ -3457,13 +3458,25 @@ RectTransform:
   - {fileID: 795091237}
   - {fileID: 1600484861}
   m_Father: {fileID: 2036665576}
-  m_RootOrder: 15
+  m_RootOrder: 16
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &174836646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174836644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b22f46f3c8e11d469c2407aacc63a70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &176191122
 GameObject:
   m_ObjectHideFlags: 0
@@ -5724,7 +5737,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1515537351344872292}
+      - m_Target: {fileID: 174836644}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -8494,15 +8507,15 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 193921761}
-        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 3
+      - m_Target: {fileID: 174836646}
+        m_TargetAssemblyTypeName: GameTimeSelectorOnline, Assembly-CSharp
+        m_MethodName: PhotonGameTimeSet
+        m_Mode: 4
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 1
-          m_FloatArgument: 0
+          m_IntArgument: 0
+          m_FloatArgument: 15
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
@@ -13343,7 +13356,7 @@ RectTransform:
   - {fileID: 231781155}
   - {fileID: 279026126}
   m_Father: {fileID: 2036665576}
-  m_RootOrder: 16
+  m_RootOrder: 15
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -14826,15 +14839,15 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 193921761}
-        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 3
+      - m_Target: {fileID: 174836646}
+        m_TargetAssemblyTypeName: GameTimeSelectorOnline, Assembly-CSharp
+        m_MethodName: PhotonGameTimeSet
+        m_Mode: 4
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 3
-          m_FloatArgument: 0
+          m_IntArgument: 0
+          m_FloatArgument: -1
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
@@ -26894,14 +26907,15 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4196078342529069604}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 174836646}
+        m_TargetAssemblyTypeName: GameTimeSelectorOnline, Assembly-CSharp
+        m_MethodName: PhotonGameTimeSet
+        m_Mode: 4
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
+<<<<<<< Updated upstream
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
@@ -26927,6 +26941,9 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
+=======
+          m_FloatArgument: 5
+>>>>>>> Stashed changes
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
@@ -31723,15 +31740,15 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 193921761}
-        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 3
+      - m_Target: {fileID: 174836646}
+        m_TargetAssemblyTypeName: GameTimeSelectorOnline, Assembly-CSharp
+        m_MethodName: PhotonGameTimeSet
+        m_Mode: 4
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 2
-          m_FloatArgument: 0
+          m_IntArgument: 0
+          m_FloatArgument: 45
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
@@ -34840,8 +34857,8 @@ RectTransform:
   - {fileID: 598586017}
   - {fileID: 1007082655}
   - {fileID: 924914239}
-  - {fileID: 174836645}
   - {fileID: 804299070}
+  - {fileID: 174836645}
   - {fileID: 843630253}
   - {fileID: 2120660980}
   - {fileID: 1353968584}
