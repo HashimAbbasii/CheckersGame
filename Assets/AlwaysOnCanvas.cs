@@ -20,8 +20,8 @@ public class AlwaysOnCanvas : MonoBehaviour
     [Header("Bools")]
     public bool OnPointerDownBool = false;
     public bool fullscreenToggle = false;
-    public bool soundToggle = false;
-    public bool musicToggle = false;
+    public bool soundToggle = true;
+    public bool musicToggle = true;
     private bool isToggle = true;
     public bool gameStarted = false;
 
@@ -188,18 +188,17 @@ public class AlwaysOnCanvas : MonoBehaviour
 
     public void ToggleBoolSound()
     {
-        Debug.Log("ToggleBoolSound");
         soundToggle = !soundToggle;
 
         MyAudioManager.Instance.ToggleVFXSound(soundToggle);
 
         if (soundToggle)
         {
-            soundBtn.image.sprite = OffSoundToggle;
+            soundBtn.image.sprite = OnSoundToggle;
         }
         else
         {
-            soundBtn.image.sprite = OnSoundToggle;
+            soundBtn.image.sprite = OffSoundToggle;
         }
     }
 
@@ -210,11 +209,11 @@ public class AlwaysOnCanvas : MonoBehaviour
 
         if (musicToggle)
         {
-            musicBtn.image.sprite = OffMusicToggle;
+            musicBtn.image.sprite = OnMusicToggle;
         }
         else
         {
-            musicBtn.image.sprite = OnMusicToggle;
+            musicBtn.image.sprite = OffMusicToggle;
         }
 
     }

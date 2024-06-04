@@ -7,7 +7,7 @@ public class RoomEntry : MonoBehaviour
 {
     public TMP_Text roomNameText;
     public TMP_Text roomNumberText;
-    public TMP_Text roomPlayerAmountText;
+    public TMP_Text Timer;
     public Button joinRoomButton;
     public TMP_Text playerName;
 
@@ -34,6 +34,6 @@ public class RoomEntry : MonoBehaviour
         roomName = name;
 
         roomNameText.text = name;
-        roomPlayerAmountText.text = currentPlayers + " / " + maxPlayers;
+        Timer.text = currentPlayers + " / " + maxPlayers;
     }
 }

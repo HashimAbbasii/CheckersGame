@@ -385,6 +385,7 @@ MonoBehaviour:
   playerNameText: {fileID: 6555499147612842991}
   meIndicator: {fileID: 1884294201276765075}
   TimerMode: {fileID: 1828520601593634485}
+  gameMode: {fileID: 6441640053825683981}
 --- !u!1 &3790184143145164617
 GameObject:
   m_ObjectHideFlags: 0

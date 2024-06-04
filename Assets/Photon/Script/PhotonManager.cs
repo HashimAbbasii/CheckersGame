@@ -126,14 +126,21 @@ public class PhotonManager : MonoBehaviourPunCallbacks
             roomListItem.roomNameText.text = rif[0];
             roomListItem.roomNumberText.text = rif[1];
             roomListItem.playerName.text = rif[2];
-            roomListItem.roomPlayerAmountText.text = roomitem.PlayerCount + "/" + roomitem.MaxPlayers;
+            roomListItem.Timer.text = referenceTime;
             roomListItem.joinRoomButton.onClick.AddListener(() => RoomJoinFromList(roomitem.Name));
             roomListGameObject.Add(roomitem.Name, roomListItem.gameObject);
         }
     }
 
     #endregion
-
+    //public void RoomListBtnClicked()
+    //{
+    //    if (!PhotonNetwork.InLobby)
+    //    {
+    //        PhotonNetwork.JoinLobby();
+    //    }
+    //    ActiveMyPanel(Roomlist.name);
+    //}
     #region UiMethod
 
     public void OnLoginClick()
@@ -283,8 +290,8 @@ public class PhotonManager : MonoBehaviourPunCallbacks
             playerListItem.playerNameText.text = p.NickName;
             playerListItem.TimerMode.text = referenceTime.ToString();
             string firstThreeLetters = GetFirstThreeLetters(referenceMode);
-            playerListItem.gameMode.text= referenceMode.ToString();
-            playerListItem.TimerMode.text=DataManager.Instance.TimeLimit.ToString();
+            playerListItem.gameMode.text= firstThreeLetters.ToString();
+            //playerListItem.TimerMode.text=DataManager.Instance.TimeLimit.ToString();
             if (p.ActorNumber == PhotonNetwork.LocalPlayer.ActorNumber)
             {
                 playerListItem.meIndicator.SetActive(true);
