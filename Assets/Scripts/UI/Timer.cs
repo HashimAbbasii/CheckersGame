@@ -43,7 +43,7 @@ public class Timer : MonoBehaviour
 
     public IEnumerator DisplayTimeCoroutine()
     {
-        while (TimerRunning)
+        while (!TimerRunning)
         {
             youWinPanelTimer.text = FormatTime(time);
             gameOverPanelTimer.text = FormatTime(time);
