@@ -26,22 +26,24 @@ public class TurnTextChanger : MonoBehaviour
         {
             turnText.text = "White".ToUpper() + "'S TURN";
 
-            player0HighlightImg1.gameObject.SetActive(true);
-            player0HighlightImg2.gameObject.SetActive(true);
+            player0HighlightImg1.gameObject.SetActive(false);
+            player0HighlightImg2.gameObject.SetActive(false);
 
-            player1HighlightImg1.gameObject.SetActive(false);
-            player1HighlightImg2.gameObject.SetActive(false);
+            player1HighlightImg1.gameObject.SetActive(true);
+            player1HighlightImg2.gameObject.SetActive(true);
+
+        
 
         }
         else
         {
             turnText.text = "Black".ToUpper() + "'S TURN";
 
-            player0HighlightImg1.gameObject.SetActive(false);
-            player0HighlightImg2.gameObject.SetActive(false);
+            player0HighlightImg1.gameObject.SetActive(true);
+            player0HighlightImg2.gameObject.SetActive(true);
 
-            player1HighlightImg1.gameObject.SetActive(true);
-            player1HighlightImg2.gameObject.SetActive(true);
+            player1HighlightImg1.gameObject.SetActive(false);
+            player1HighlightImg2.gameObject.SetActive(false);
 
         }
         //turnText.text = pawnColor.ToString().ToUpper() + "'S TURN";
