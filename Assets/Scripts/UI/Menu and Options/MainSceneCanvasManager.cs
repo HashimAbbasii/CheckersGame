@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
+using System.Security.Cryptography;
 
 public class MainSceneCanvasManager : MonoBehaviour
 {
@@ -18,11 +19,21 @@ public class MainSceneCanvasManager : MonoBehaviour
     public Sprite classicImage;
     public Sprite unlimitedImage;
 
+    [Header("Panels")]
+    public GameObject onlineMode;
+    public GameObject LobbyPanel;
+    public GameObject ConnectingPanel;
+    public GameObject CreateRoomPanel;
+    public GameObject SelectRulePanel;
+    public GameObject TimeSelectPanels;
+    public GameObject InsideRoom;
 
 
-    [Header("OnlinePlayInputFields")]
+
+   [Header("OnlinePlayInputFields")]
     public InputField lobbyInputField;
     public InputField createRoomInputField;
+    
 
 
     public FullscreenWebGLManager fullScreenWebGLManager;
@@ -41,7 +52,7 @@ public class MainSceneCanvasManager : MonoBehaviour
     }
 
 #endif
-
+   
 
     // public void Play(bool vsCPU)
     // {
@@ -49,7 +60,40 @@ public class MainSceneCanvasManager : MonoBehaviour
     //     PlayerPrefs.SetInt("VsCPU", vsCPU ? 1 : 0);
     // }
 
+    public void RoomListButtonClick()
+    {
+        LobbyPanel.gameObject.SetActive(false);
+        ManagerHandler.Instance.photonManager.RoomListBtnClicked();
+    }
 
+    public void TimeSelectPanel()
+    {
+        SelectRulePanel.gameObject.SetActive(false);
+
+        TimeSelectPanels.gameObject.SetActive(true);
+    }
+    public void CreateRoomOn()
+    {
+        LobbyPanel.gameObject.SetActive(false);
+        CreateRoomPanel.gameObject.SetActive(true);
+    }
+
+    public void OnLoginClick()
+    {
+        ManagerHandler.Instance.photonManager.OnLoginClick();
+        
+    }
+    public void SelectGameRule()
+    {
+        CreateRoomPanel.gameObject.SetActive(false);
+        SelectRulePanel.gameObject.SetActive(true);
+
+
+    }
+    public void OnClickRoomCreate()
+    {
+        ManagerHandler.Instance.photonManager.OnClickRoomCreate();
+    }
 
 
     #region LanguageChange

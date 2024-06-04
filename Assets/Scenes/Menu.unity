@@ -3729,6 +3729,13 @@ MonoBehaviour:
   rapidImage: {fileID: 21300000, guid: dc4ea2b7167d2b94989450cc1a8b3d21, type: 3}
   classicImage: {fileID: 21300000, guid: 80b0146275b39814ab4556d7a29a21ca, type: 3}
   unlimitedImage: {fileID: 21300000, guid: 0e113da182f0f8147b2f4be638c28c90, type: 3}
+  onlineMode: {fileID: 2033332574}
+  LobbyPanel: {fileID: 1579211945}
+  ConnectingPanel: {fileID: 992326251}
+  CreateRoomPanel: {fileID: 598586016}
+  SelectRulePanel: {fileID: 804299069}
+  TimeSelectPanels: {fileID: 174836644}
+  InsideRoom: {fileID: 924914238}
   lobbyInputField: {fileID: 118109450}
   createRoomInputField: {fileID: 1621508266}
   fullScreenWebGLManager: {fileID: 193921762}
@@ -5743,22 +5750,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 174836644}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 804299069}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 804299071}
+        m_TargetAssemblyTypeName: GameModeSelectorOnline, Assembly-CSharp
+        m_MethodName: PhotonGameRuleSet
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -5767,9 +5762,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 804299071}
-        m_TargetAssemblyTypeName: GameModeSelectorOnline, Assembly-CSharp
-        m_MethodName: PhotonGameRuleSet
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: TimeSelectPanel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -10195,18 +10190,6 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
         m_MethodName: ButtonClicked
         m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1579211945}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -22449,10 +22432,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1579211945}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: CreateRoomOn
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -22460,18 +22443,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 598586016}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &1332919579
 MonoBehaviour:
@@ -27004,22 +26975,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 939428338}
+      - m_Target: {fileID: 174836644}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 939428340}
-        m_TargetAssemblyTypeName: PhotonManager, Assembly-CSharp
-        m_MethodName: OnClickRoomCreate
-        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -27028,10 +26987,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 174836644}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: OnClickRoomCreate
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -34049,8 +34008,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 939428340}
-        m_TargetAssemblyTypeName: PhotonManager, Assembly-CSharp
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: OnLoginClick
         m_Mode: 1
         m_Arguments:

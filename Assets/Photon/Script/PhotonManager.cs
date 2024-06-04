@@ -72,8 +72,11 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     public override void OnConnectedToMaster()
     {
         Debug.Log(PhotonNetwork.LocalPlayer.NickName + " is connected to photon");
-        onlinePanel.gameObject.SetActive(false);
-        ActiveMyPanel(LobbyPanel.name);
+        MainSceneCanvasManager.Instance.onlineMode.gameObject.SetActive(false);
+        //  ActiveMyPanel(LobbyPanel.name);
+        MainSceneCanvasManager.Instance.ConnectingPanel.gameObject.SetActive(false);
+        MainSceneCanvasManager.Instance.LobbyPanel.gameObject.SetActive(true);
+
 
     }
     public GameObject onlinePanel;
@@ -150,7 +153,8 @@ public class PhotonManager : MonoBehaviourPunCallbacks
 
         PhotonNetwork.LocalPlayer.NickName = userNameText.text;
         PhotonNetwork.ConnectUsingSettings();
-        ActiveMyPanel(ConnectingPanel.name);
+        //ActiveMyPanel(ConnectingPanel.name);
+        MainSceneCanvasManager.Instance.ConnectingPanel.gameObject.SetActive(true);
         roomNameText.text = "";
         //TNVirtualKeyboard.instance.words = "";
 
@@ -238,7 +242,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
 
     public void OnClickRoomCreate()
     {
-
+       
         string roomName = roomNameText.text;
         if (!string.IsNullOrEmpty(roomName))
         {
@@ -266,7 +270,8 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     {
         //base.OnCreatedRoom();
         Debug.Log(PhotonNetwork.LocalPlayer.NickName + "Room Joined");
-        ActiveMyPanel(InsideRoomPanel.name);
+        MainSceneCanvasManager.Instance.TimeSelectPanels.gameObject.SetActive(false);
+        MainSceneCanvasManager.Instance.InsideRoom.gameObject.SetActive(true);
 
         if (playerListGameObject == null)
         {
@@ -380,7 +385,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     }
     public override void OnLeftRoom()
     {
-        ActiveMyPanel(LobbyPanel.name);
+        MainSceneCanvasManager.Instance.LobbyPanel.gameObject.SetActive(true);
         foreach (GameObject obj in playerListGameObject.Values)
         {
             Destroy(obj);
