@@ -84,10 +84,12 @@ public class MainSceneCanvasManager : MonoBehaviour
     public void OnLoginClick()
     {
         ManagerHandler.Instance.photonManager.OnLoginClick();
+        ManagerHandler.Instance.audioManager.ButtonClicked();
         
     }
     public void SelectGameRule()
     {
+        ManagerHandler.Instance.audioManager.ButtonClicked();
         CreateRoomPanel.gameObject.SetActive(false);
         SelectRulePanel.gameObject.SetActive(true);
 
