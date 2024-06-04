@@ -283,8 +283,8 @@ public class PhotonManager : MonoBehaviourPunCallbacks
             playerListItem.playerNameText.text = p.NickName;
             playerListItem.TimerMode.text = referenceTime.ToString();
             string firstThreeLetters = GetFirstThreeLetters(referenceMode);
-            playerListItem.gameMode.text= referenceMode.ToString();
-            playerListItem.TimerMode.text=DataManager.Instance.TimeLimit.ToString();
+            playerListItem.gameMode.text= firstThreeLetters.ToString();
+            //playerListItem.TimerMode.text=DataManager.Instance.TimeLimit.ToString();
             if (p.ActorNumber == PhotonNetwork.LocalPlayer.ActorNumber)
             {
                 playerListItem.meIndicator.SetActive(true);
