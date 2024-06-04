@@ -8,6 +8,7 @@ using UnityEngine.UI;
 using Photon.Realtime;
 using Photon.Pun.Demo.PunBasics;
 using UnityEngine.SceneManagement;
+using System;
 
 public class PhotonManager : MonoBehaviourPunCallbacks
 {
@@ -279,6 +280,9 @@ public class PhotonManager : MonoBehaviourPunCallbacks
             rectTransform.anchoredPosition = Vector2.zero;
 
             playerListItem.playerNameText.text = p.NickName;
+            playerListItem.TimerMode.text = referenceTime.ToString();
+            string firstThreeLetters = GetFirstThreeLetters(referenceMode);
+            playerListItem.gameMode.text= referenceMode.ToString();
             playerListItem.TimerMode.text=DataManager.Instance.TimeLimit.ToString();
             if (p.ActorNumber == PhotonNetwork.LocalPlayer.ActorNumber)
             {
@@ -296,6 +300,17 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         }
 
 
+    }
+    string GetFirstThreeLetters(string input)
+    {
+        if (input.Length >= 3)
+        {
+            return input.Substring(0, 3);
+        }
+        else
+        {
+            return input; // or handle the case when the input string is shorter than 3 characters
+        }
     }
     IEnumerator roomname()
     {
