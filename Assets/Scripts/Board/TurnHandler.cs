@@ -171,7 +171,7 @@ public class TurnHandler : MonoBehaviour
         SetTimerBool(false);  
         _timer.PauseTimer(true);
         _timer.DisplayTimeInPanel();
-        gameplayCanvasHandler.DisplayDifficultyLevel();
+        gameplayCanvasHandler.DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
         if (!ManagerHandler.Instance.dataManager.vsAI)
         {
             gameplayCanvasHandler.HumanVsHumanGameOverPanel.gameObject.SetActive(true);

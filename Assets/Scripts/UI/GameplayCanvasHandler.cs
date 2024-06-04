@@ -28,6 +28,7 @@ public class GameplayCanvasHandler : MonoBehaviour
 
     public void pauseGame()
     {
+        DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
         pausePanel.SetActive(true);
         timer.DisplayTimeInPanel();
         timer.PauseTimer(true);
@@ -44,13 +45,34 @@ public class GameplayCanvasHandler : MonoBehaviour
         Time.timeScale = 1;
     }
 
-    public void DisplayDifficultyLevel()
+    public void DisplayDifficultyLevel(int diff)
     {
-        difficultyLevelYouWinPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
-        difficultyLevelGameOverPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
-        difficultyLevelPausePanelPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
-        difficultyLevelHvhPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
-
+       // diff = ManagerHandler.Instance.dataManager.Difficulty;
+        switch (diff)
+        {
+            case 1:
+                difficultyLevelYouWinPanel.text = "Beginner";
+                difficultyLevelGameOverPanel.text = "Beginner";
+                difficultyLevelPausePanelPanel.text = "Beginner";
+                difficultyLevelHvhPanel.text = "Beginner";
+                break;
+            case 2:
+                difficultyLevelYouWinPanel.text = "Intermediate";
+                difficultyLevelGameOverPanel.text = "Intermediate";
+                difficultyLevelPausePanelPanel.text = "Intermediate";
+                difficultyLevelHvhPanel.text = "Intermediate";
+                break;
+            case 3:
+                difficultyLevelYouWinPanel.text = "Grandmaster";
+                difficultyLevelGameOverPanel.text = "Grandmaster";
+                difficultyLevelPausePanelPanel.text = "Grandmaster";
+                difficultyLevelHvhPanel.text = "Grandmaster";
+                break;
+        }
+        //difficultyLevelYouWinPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
+        //difficultyLevelGameOverPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
+        //difficultyLevelPausePanelPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
+        //difficultyLevelHvhPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
 
     }
 }
