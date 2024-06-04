@@ -107,6 +107,7 @@ public class AlwaysOnCanvas : MonoBehaviour
             topMenu.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
 
             buttons[1].gameObject.SetActive(false);
+            buttons[5].gameObject.SetActive(false);
             toggleOnValue = 60;
             toggleOffValue = 100; //580 
 
