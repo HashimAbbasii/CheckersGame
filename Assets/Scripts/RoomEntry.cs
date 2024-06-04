@@ -8,6 +8,7 @@ public class RoomEntry : MonoBehaviour
     public TMP_Text roomNameText;
     public TMP_Text roomNumberText;
     public TMP_Text Timer;
+    public TMP_Text roomRule;
     public Button joinRoomButton;
     public TMP_Text playerName;
 
@@ -29,11 +30,11 @@ public class RoomEntry : MonoBehaviour
         });
     }
 
-    public void Initialize(string name, byte currentPlayers, byte maxPlayers)
-    {
-        roomName = name;
+    //public void Initialize(string name, byte currentPlayers, byte maxPlayers)
+    //{
+    //    roomName = name;
 
-        roomNameText.text = name;
-        Timer.text = ManagerHandler.Instance.photonManager.referenceTime;
-    }
+    //    roomNameText.text = name;
+    //    Timer.text = ManagerHandler.Instance.photonManager.referenceTime;
+    //}
 }
