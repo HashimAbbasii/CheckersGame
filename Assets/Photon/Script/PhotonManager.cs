@@ -133,7 +133,14 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     }
 
     #endregion
-
+    //public void RoomListBtnClicked()
+    //{
+    //    if (!PhotonNetwork.InLobby)
+    //    {
+    //        PhotonNetwork.JoinLobby();
+    //    }
+    //    ActiveMyPanel(Roomlist.name);
+    //}
     #region UiMethod
 
     public void OnLoginClick()
