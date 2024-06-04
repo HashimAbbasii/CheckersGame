@@ -126,7 +126,9 @@ public class PhotonManager : MonoBehaviourPunCallbacks
             roomListItem.roomNameText.text = rif[0];
             roomListItem.roomNumberText.text = rif[1];
             roomListItem.playerName.text = rif[2];
-            roomListItem.Timer.text = referenceTime;
+            roomListItem.Timer.text = rif[3] + " min";
+            roomListItem.roomRule.text = rif[4];
+            //roomListItem.Timer.text = referenceTime;
             roomListItem.joinRoomButton.onClick.AddListener(() => RoomJoinFromList(roomitem.Name));
             roomListGameObject.Add(roomitem.Name, roomListItem.gameObject);
         }
@@ -241,7 +243,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         if (!string.IsNullOrEmpty(roomName))
         {
             loginButton.interactable = true;
-            roomName = roomName + "|" + Random.Range(100000, 1000000) + "|" + userNameText.text;
+            roomName = roomName + "|" + Random.Range(100000, 1000000) + "|" + userNameText.text + "|" + referenceTime + "|" + referenceMode;
             //roomNameText.text=roomName;
         }
         else
@@ -288,9 +290,9 @@ public class PhotonManager : MonoBehaviourPunCallbacks
             rectTransform.anchoredPosition = Vector2.zero;
 
             playerListItem.playerNameText.text = p.NickName;
-            playerListItem.TimerMode.text = referenceTime.ToString();
-            string firstThreeLetters = GetFirstThreeLetters(referenceMode);
-            playerListItem.gameMode.text= firstThreeLetters.ToString();
+           // playerListItem.TimerMode.text = referenceTime.ToString();
+           // string firstThreeLetters = GetFirstThreeLetters(referenceMode);
+          //  playerListItem.gameMode.text= firstThreeLetters.ToString();
             //playerListItem.TimerMode.text=DataManager.Instance.TimeLimit.ToString();
             if (p.ActorNumber == PhotonNetwork.LocalPlayer.ActorNumber)
             {
