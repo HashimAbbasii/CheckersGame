@@ -27,6 +27,7 @@ public class MainSceneCanvasManager : MonoBehaviour
     public GameObject SelectRulePanel;
     public GameObject TimeSelectPanels;
     public GameObject InsideRoom;
+    public GameObject playButton;
 
 
 

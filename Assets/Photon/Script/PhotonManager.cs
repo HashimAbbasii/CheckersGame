@@ -280,11 +280,11 @@ public class PhotonManager : MonoBehaviourPunCallbacks
 
         if (PhotonNetwork.IsMasterClient && PhotonNetwork.CurrentRoom.PlayerCount > 1)
         {
-            PlayButton.SetActive(true);
+            MainSceneCanvasManager.Instance.playButton.SetActive(true);
         }
         else
         {
-            PlayButton.SetActive(false);
+            MainSceneCanvasManager.Instance.playButton.SetActive(false);
         }
         foreach (Player p in PhotonNetwork.PlayerList)
         {
@@ -367,7 +367,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
 
         if (PhotonNetwork.IsMasterClient && PhotonNetwork.CurrentRoom.PlayerCount > 1)
         {
-            PlayButton.SetActive(true); // Enable the Play button
+            MainSceneCanvasManager.Instance.playButton.SetActive(true); // Enable the Play button
         }
     }
     public override void OnPlayerLeftRoom(Player otherPlayer)
@@ -376,11 +376,11 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         playerListGameObject.Remove(otherPlayer.ActorNumber);
         if (PhotonNetwork.IsMasterClient && PhotonNetwork.CurrentRoom.PlayerCount > 1)
         {
-            PlayButton.SetActive(true); // Enable the Play button
+            MainSceneCanvasManager.Instance.playButton.SetActive(true); // Enable the Play button
         }
         else
         {
-            PlayButton.SetActive(false); // Disable the Play button
+            MainSceneCanvasManager.Instance.playButton.SetActive(false); // Disable the Play button
         }
     }
     public override void OnLeftRoom()
