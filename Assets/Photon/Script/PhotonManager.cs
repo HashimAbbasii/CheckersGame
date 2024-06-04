@@ -9,6 +9,7 @@ using Photon.Realtime;
 using Photon.Pun.Demo.PunBasics;
 using UnityEngine.SceneManagement;
 using System;
+using Random = UnityEngine.Random;
 
 public class PhotonManager : MonoBehaviourPunCallbacks
 {
