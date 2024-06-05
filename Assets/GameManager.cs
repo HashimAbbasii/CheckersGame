@@ -6,6 +6,6 @@ public class GameManager : MonoBehaviour
 {
    
     public LanguageManager languageManager;
-    public FullscreenWebGLManager fullScreenWebGLManager;
+    
     
 }

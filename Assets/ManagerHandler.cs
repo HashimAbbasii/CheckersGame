@@ -29,5 +29,6 @@ public class ManagerHandler : MonoBehaviour
     public AudioManager audioManager;
     public GameManager gameManager;
     public PhotonManager photonManager;
+    public FullscreenWebGLManager fullScreenWebGLManager;
 
 }

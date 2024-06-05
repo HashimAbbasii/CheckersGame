@@ -241,12 +241,12 @@ public class AlwaysOnCanvas : MonoBehaviour
 
         if (isToggle)
         {
-            ManagerHandler.Instance.gameManager.fullScreenWebGLManager.EnterFullscreen();
+            ManagerHandler.Instance.fullScreenWebGLManager.EnterFullscreen();
             fullScreenBtn.image.sprite = OnFullScreenToggle;
         }
         else
         {
-            ManagerHandler.Instance.gameManager.fullScreenWebGLManager.ExitFullscreen();
+            ManagerHandler.Instance.fullScreenWebGLManager.ExitFullscreen();
             fullScreenBtn.image.sprite = OffFullScreenToggle;
         }
     }
