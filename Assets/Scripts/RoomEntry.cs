@@ -18,7 +18,7 @@ public class RoomEntry : MonoBehaviour
     {
         joinRoomButton.onClick.AddListener(() =>
         {
-            MainSceneCanvasManager.Instance.InsideRoom.gameObject.SetActive(false);
+            MainSceneCanvasManager.Instance.RoomList.gameObject.SetActive(false);
 
             if (PhotonNetwork.InLobby)
             {
