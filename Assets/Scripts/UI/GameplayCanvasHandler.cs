@@ -37,6 +37,7 @@ public class GameplayCanvasHandler : MonoBehaviour
     public void ResumeGame()
     {
         pausePanel.SetActive(false);
+        timer.PauseTimer(false);
         //Time.timeScale = 1;
     }
     public void ReloadGame()
