@@ -11080,7 +11080,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   textType: 2
-  textColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 0}
+  textColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 0.5019608}
   _tmpText: {fileID: 0}
   localizationKey: MainMenu.FindRoom
   variableText: 
