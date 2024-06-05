@@ -2,7 +2,7 @@
 
 public class PawnMoveValidatorNetwork : MonoBehaviour
 {
-    public TileGetter tileGetter;
+    public TileGetterNetwork tileGetter;
     public GameObject pawn;
     public GameObject targetTile;
     public GameObject pawnToCapture;
@@ -12,7 +12,7 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
 
     private void Awake()
     {
-        tileGetter = GetComponent<TileGetter>();
+        tileGetter = GetComponent<TileGetterNetwork>();
     }
 
     public int validModeDirection;
@@ -40,7 +40,7 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
 
         validModeDirection = GetPawnRowMoveDirection();
         
-        if (!GameRuleManager.Instance.flyingKingMovement && IsPawnKing())
+        if (!GameRuleManagerNetwork.Instance.flyingKingMovement && IsPawnKing())
             return Mathf.Abs(positionDifferenceInIndex.Row) ==  Mathf.Abs(validModeDirection);
         
         if (!IsPawnKing())
@@ -54,7 +54,7 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
     {
         pawn = pawnToCheck;
         targetTile = targetTileToCheck;
-        targetTileIndex = targetTile.GetComponent<TileProperties>().GetTileIndex();
+        targetTileIndex = targetTile.GetComponent<TilePropertiesNetwork>().GetTileIndex();
         currentTileIndex = pawn.GetComponent<IPawnProperties>().GetTileIndex();
         positionDifferenceInIndex = targetTileIndex - currentTileIndex;
     }
@@ -100,7 +100,7 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
 
     private bool IsTileOccupied(TileIndex tileIndex)
     {
-        return tileGetter.GetTile(tileIndex).GetComponent<TileProperties>().IsOccupied();
+        return tileGetter.GetTile(tileIndex).GetComponent<TilePropertiesNetwork>().IsOccupied();
     }
 
     public bool IsCapturingMove(GameObject pawnToCheck, GameObject targetTileToCheck)
@@ -117,7 +117,7 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
 
     private bool IsCapturePositionChangeValid()
     {
-        if (GameRuleManager.Instance.captureBackwards)
+        if (GameRuleManagerNetwork.Instance.captureBackwards)
             return (!IsPawnKing() && Mathf.Abs(positionDifferenceInIndex.Row) == 2) || (IsPawnKing() && Mathf.Abs(positionDifferenceInIndex.Row) >= 2);
         
         if (IsPawnKing())
@@ -155,7 +155,7 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
     private GameObject GetPotentialPawnToCapture()
     {
         var moveDirectionInIndex = GetDiagonalMoveDirectionInIndex();
-        return tileGetter.GetTile(targetTileIndex - moveDirectionInIndex).GetComponent<TileProperties>().GetPawn();
+        return tileGetter.GetTile(targetTileIndex - moveDirectionInIndex).GetComponent<TilePropertiesNetwork>().GetPawn();
     }
 
     private bool IsPawnDifferentColorThanLastClickedPawn(GameObject pawnToCheck)

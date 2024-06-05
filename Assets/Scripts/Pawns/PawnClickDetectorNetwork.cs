@@ -1,9 +1,9 @@
 ﻿using UnityEngine;
 
-public class PawnClickDetector : MonoBehaviour
+public class PawnClickDetectorNetwork : MonoBehaviour
 {
     private void OnMouseDown()
     {
-        GetComponentInParent<TileClickDetector>().ChildPawnClicked();
+        GetComponentInParent<TileClickDetectorNetwork>().ChildPawnClicked();
     }
 }

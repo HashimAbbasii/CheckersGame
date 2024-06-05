@@ -3,7 +3,7 @@
 public class TileClickDetectorNetwork : MonoBehaviour
 {
     private TilePropertiesNetwork tileProperties;
-    private PawnMover pawnMover;
+    private PawnMoverNetwork pawnMover;
 
     private void Awake()
     {
@@ -12,7 +12,7 @@ public class TileClickDetectorNetwork : MonoBehaviour
 
     private void Start()
     {
-        pawnMover = GetComponentInParent<PawnMover>();
+        pawnMover = GetComponentInParent<PawnMoverNetwork>();
     }
 
     public void ChildPawnClicked()

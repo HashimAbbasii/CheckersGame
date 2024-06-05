@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class PawnClickDetectorNetwork : MonoBehaviour
+public class PawnClickDetector : MonoBehaviour
 {
     private void OnMouseDown()
     {

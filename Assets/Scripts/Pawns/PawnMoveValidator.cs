@@ -2,7 +2,7 @@
 
 public class PawnMoveValidator : MonoBehaviour
 {
-    public TileGetterNetwork tileGetter;
+    public TileGetter tileGetter;
     public GameObject pawn;
     public GameObject targetTile;
     public GameObject pawnToCapture;
@@ -12,7 +12,7 @@ public class PawnMoveValidator : MonoBehaviour
 
     private void Awake()
     {
-        tileGetter = GetComponent<TileGetterNetwork>();
+        tileGetter = GetComponent<TileGetter>();
     }
 
     public int validModeDirection;
@@ -54,7 +54,7 @@ public class PawnMoveValidator : MonoBehaviour
     {
         pawn = pawnToCheck;
         targetTile = targetTileToCheck;
-        targetTileIndex = targetTile.GetComponent<TilePropertiesNetwork>().GetTileIndex();
+        targetTileIndex = targetTile.GetComponent<TileProperties>().GetTileIndex();
         currentTileIndex = pawn.GetComponent<IPawnProperties>().GetTileIndex();
         positionDifferenceInIndex = targetTileIndex - currentTileIndex;
     }
@@ -100,7 +100,7 @@ public class PawnMoveValidator : MonoBehaviour
 
     private bool IsTileOccupied(TileIndex tileIndex)
     {
-        return tileGetter.GetTile(tileIndex).GetComponent<TilePropertiesNetwork>().IsOccupied();
+        return tileGetter.GetTile(tileIndex).GetComponent<TileProperties>().IsOccupied();
     }
 
     public bool IsCapturingMove(GameObject pawnToCheck, GameObject targetTileToCheck)
@@ -117,7 +117,7 @@ public class PawnMoveValidator : MonoBehaviour
 
     private bool IsCapturePositionChangeValid()
     {
-        if (GameRuleManagerNetwork.Instance.captureBackwards)
+        if (GameRuleManager.Instance.captureBackwards)
             return (!IsPawnKing() && Mathf.Abs(positionDifferenceInIndex.Row) == 2) || (IsPawnKing() && Mathf.Abs(positionDifferenceInIndex.Row) >= 2);
         
         if (IsPawnKing())
@@ -155,7 +155,7 @@ public class PawnMoveValidator : MonoBehaviour
     private GameObject GetPotentialPawnToCapture()
     {
         var moveDirectionInIndex = GetDiagonalMoveDirectionInIndex();
-        return tileGetter.GetTile(targetTileIndex - moveDirectionInIndex).GetComponent<TilePropertiesNetwork>().GetPawn();
+        return tileGetter.GetTile(targetTileIndex - moveDirectionInIndex).GetComponent<TileProperties>().GetPawn();
     }
 
     private bool IsPawnDifferentColorThanLastClickedPawn(GameObject pawnToCheck)
