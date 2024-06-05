@@ -1,0 +1,78 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine.SceneManagement;
+using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
+
+public class GameplayCanvasHandlerNetwork : MonoBehaviour
+{
+    public GameOverPanelNetwork GameOverPanel;
+    public GameOverPanelNetwork HumanVsHumanGameOverPanel;
+    public GameOverPanelNetwork YouWinPanel;
+    public GameObject pausePanel;
+    public TimerNetwork timer;
+
+    [Header("DifficultyLEvelText")]
+    public TextMeshProUGUI difficultyLevelYouWinPanel;
+    public TextMeshProUGUI difficultyLevelPausePanelPanel;
+    public TextMeshProUGUI difficultyLevelHvhPanel;
+    public TextMeshProUGUI difficultyLevelGameOverPanel;
+
+    public static GameplayCanvasHandlerNetwork Instance;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    public void pauseGame()
+    {
+        DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
+        pausePanel.SetActive(true);
+        timer.DisplayTimeInPanel();
+        timer.PauseTimer(true);
+        //Time.timeScale = 0;
+    }
+    public void ResumeGame()
+    {
+        pausePanel.SetActive(false);
+        //Time.timeScale = 1;
+    }
+    public void ReloadGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        Time.timeScale = 1;
+    }
+
+    public void DisplayDifficultyLevel(int diff)
+    {
+       // diff = ManagerHandler.Instance.dataManager.Difficulty;
+        switch (diff)
+        {
+            case 1:
+                difficultyLevelYouWinPanel.text = "Beginner";
+                difficultyLevelGameOverPanel.text = "Beginner";
+                difficultyLevelPausePanelPanel.text = "Beginner";
+                difficultyLevelHvhPanel.text = "Beginner";
+                break;
+            case 2:
+                difficultyLevelYouWinPanel.text = "Intermediate";
+                difficultyLevelGameOverPanel.text = "Intermediate";
+                difficultyLevelPausePanelPanel.text = "Intermediate";
+                difficultyLevelHvhPanel.text = "Intermediate";
+                break;
+            case 3:
+                difficultyLevelYouWinPanel.text = "Grandmaster";
+                difficultyLevelGameOverPanel.text = "Grandmaster";
+                difficultyLevelPausePanelPanel.text = "Grandmaster";
+                difficultyLevelHvhPanel.text = "Grandmaster";
+                break;
+        }
+        //difficultyLevelYouWinPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
+        //difficultyLevelGameOverPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
+        //difficultyLevelPausePanelPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
+        //difficultyLevelHvhPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
+
+    }
+}

@@ -8,27 +8,27 @@ using Random = UnityEngine.Random;
 public class TurnHandlerNetwork : MonoBehaviour
 {
     public PawnColor StartingPawnColor;
-    public TurnTextChanger TurnTextChanger;
-    public GameplayCanvasHandler gameplayCanvasHandler;
+    public TurnTextChangerNetwork TurnTextChanger;
+    public GameplayCanvasHandlerNetwork gameplayCanvasHandler;
     public AIPawnMover moveAi;
     private PawnColor turn;
     private int whitePawnCount;
     private int blackPawnCount;
     public bool isGameVsCPU;
-    public CPUPlayer cpuPlayer;
+    public CPUPlayerNetwork cpuPlayer;
     public GameObject boardPlayer;
     public GameObject starterTile;
     private AIPawnsGenerator pawnsGenerator;
     private AITilesGenerator tilesGenerate;
-    public PawnMover moves;
-    public TileGetter tileGetter;
-    public MoveChecker moveChecker;
-    private PawnMoveValidator moveValidator;
+    public PawnMoverNetwork moves;
+    public TileGetterNetwork tileGetter;
+    public MoveCheckerNetwork moveChecker;
+    private PawnMoveValidatorNetwork moveValidator;
 
     public List<GameObject> blackPawns = new();
     public List<GameObject> whitePawns = new();
     
-    [SerializeField] private Timer _timer; 
+    [SerializeField] private TimerNetwork _timer; 
     
     [field: SerializeField]
     public bool DoCountDown
@@ -43,19 +43,19 @@ public class TurnHandlerNetwork : MonoBehaviour
         turn = StartingPawnColor;
         
         isGameVsCPU = ManagerHandler.Instance.dataManager.vsAI;
-        BlackTime = GameRuleManager.Instance.gameTime;
-        WhiteTime = GameRuleManager.Instance.gameTime;
+        BlackTime = GameRuleManagerNetwork.Instance.gameTime;
+        WhiteTime = GameRuleManagerNetwork.Instance.gameTime;
         
-        moveChecker = GetComponent<MoveChecker>();
+        moveChecker = GetComponent<MoveCheckerNetwork>();
     }
 
     private void Start()
     {
 
         int boardSize = GetComponent<ITilesGenerator>().BoardSize;
-        int pawnRows = GetComponent<PawnsGenerator>().PawnRows;
+        int pawnRows = GetComponent<PawnsGeneratorNetwork>().PawnRows;
         whitePawnCount = blackPawnCount = Mathf.CeilToInt(boardSize * pawnRows / 2f);
-        cpuPlayer = GetComponent<CPUPlayer>();
+        cpuPlayer = GetComponent<CPUPlayerNetwork>();
     }
 
     public void SetTimerBool(bool toggle)

@@ -1,0 +1,353 @@
+﻿using System;
+using System.Collections;
+using UnityEngine;
+
+public class PawnMoverNetwork : MonoBehaviour
+{
+    public GameAudio GameAudio;
+    public float HorizontalMovementSmoothing;
+    public float VerticalMovementSmoothing;
+    public float PositionDifferenceTolerance;
+
+    public GameObject lastClickedTile;
+    public GameObject lastClickedPawn;
+    public PawnMoveValidatorNetwork pawnMoveValidator;
+    public MoveCheckerNetwork moveChecker;
+    public PromotionCheckerNetwork promotionChecker;
+    public TurnHandlerNetwork turnHandler;
+    public CPUPlayerNetwork cpuPlayer;
+    public bool isPawnMoving;
+    private bool isMoveMulticapturing;
+
+    private void Awake()
+    {
+        pawnMoveValidator = GetComponent<PawnMoveValidatorNetwork>();
+        moveChecker = GetComponent<MoveCheckerNetwork>();
+        promotionChecker = GetComponent<PromotionCheckerNetwork>();
+        turnHandler = GetComponent<TurnHandlerNetwork>();
+        cpuPlayer = GetComponent<CPUPlayerNetwork>();
+    }
+
+    public void PawnClicked(GameObject pawn)
+    {
+        turnHandler.SetTimerBool(true);
+        if (!CanPawnBeSelected(pawn))
+        {
+            return;
+
+        }
+        if (pawn != lastClickedPawn)
+        {
+            SelectPawn(pawn);
+
+        }
+        else
+        {
+            UnselectPawn();
+
+        }
+    }
+
+    
+    private bool CanPawnBeSelected(GameObject pawn)
+    {
+        PawnColor turn = turnHandler.GetTurn();
+        if (isPawnMoving || turn != GetPawnColor(pawn) || isMoveMulticapturing || !moveChecker.PawnHasAnyMove(pawn))
+        {
+            return false;
+        }
+        if (moveChecker.PawnsHaveCapturingMove(turn) &&!moveChecker.PawnHasCapturingMove(pawn))
+        {
+            return false;
+        }
+        return true;
+    }
+
+    private void SelectPawn(GameObject pawn)
+    {
+        if (lastClickedPawn != null)
+        {
+            UnselectPawn();
+        }
+        lastClickedPawn = pawn;
+        AddPawnSelection();
+        // GameAudio.PlayButtonClickSound();
+        ManagerHandler.Instance.audioManager.ButtonClicked();
+    }
+
+    private void AddPawnSelection()
+    {
+        lastClickedPawn.GetComponent<IPawnProperties>().AddPawnSelection();
+    }
+
+    private void UnselectPawn()
+    {
+        RemoveLastClickedPawnSelection();
+        lastClickedPawn = null;
+        //GameAudio.PlayButtonClickSound();
+        ManagerHandler.Instance.audioManager.ButtonClicked();
+    }
+
+    private void RemoveLastClickedPawnSelection()
+    {
+        lastClickedPawn.GetComponent<IPawnProperties>().RemovePawnSelection();
+    }
+
+    private PawnColor GetPawnColor(GameObject pawn)
+    {
+        return pawn.GetComponent<IPawnProperties>().PawnColor;
+    }
+
+    public void TileClicked(GameObject tile)
+    {
+        //TODO: Add available moves highlight.
+        if (!CanTileBeClicked())
+        {
+            ///////...........ITS Work only when u click on wrong Block.................//
+            return;
+        }
+        lastClickedTile = tile;
+
+        if (IsMoveNoncapturingAndValid())
+        {
+            MovePawn();
+
+        }
+        else if (IsMoveCapturingAndValid())
+        {
+            CapturePawn();
+        }
+    }
+
+    private bool CanTileBeClicked()
+    {
+        return !isPawnMoving && lastClickedPawn != null;
+    }
+
+    private bool IsMoveNoncapturingAndValid()
+    {
+        if (moveChecker.PawnHasCapturingMove(lastClickedPawn))
+        {
+            return false;
+        }
+        return pawnMoveValidator.IsValidMove(lastClickedPawn, lastClickedTile);
+    }
+
+    public void MovePawn()
+    {
+        SendMoveToCPU();
+        ChangeMovedPawnParent();
+        StartCoroutine(AnimatePawnMove());
+        RemoveLastClickedPawnSelection();
+    }
+
+    private void SendMoveToCPU()
+    {
+        if (!ShouldMoveBeSentToCPU())
+        {
+            return;
+        }
+        //....................KHA PAR JANA HAIN AUR KHA SY JANA HAIN.........................//
+        var fromIndex = lastClickedPawn.GetComponent<IPawnProperties>().GetTileIndex();
+        var toIndex = lastClickedTile.GetComponent<TilePropertiesNetwork>().GetTileIndex();
+        cpuPlayer.DoPlayerMove(new Move(fromIndex, toIndex));
+    }
+
+    private bool ShouldMoveBeSentToCPU()
+    {
+        return cpuPlayer != null && cpuPlayer.enabled && GetPawnColor(lastClickedPawn) == PawnColor.Black;
+    }
+
+    private void ChangeMovedPawnParent()
+    {
+        lastClickedPawn.transform.SetParent(lastClickedTile.transform);
+    }
+
+    private IEnumerator AnimatePawnMove()
+    {
+        isPawnMoving = true;
+        var targetPosition = lastClickedPawn.transform.parent.position;
+        yield return MoveHorizontal(targetPosition);
+        // promotionChecker.CheckPromotion(lastClickedPawn);
+        isPawnMoving = false;
+        PawnMoved(false);
+        // EndTurn();
+
+        //GameAudio.PlayPawnSound();
+        ManagerHandler.Instance.audioManager.PlayPawnSound();
+    }
+
+    private void EndTurn()
+    {
+        lastClickedPawn = null;
+        isMoveMulticapturing = false;
+        turnHandler.NextTurn();
+    }
+
+    private IEnumerator MoveHorizontal(Vector3 targetPosition)
+    {
+        var pawnTransform = lastClickedPawn.transform;
+        while (Vector3.Distance(pawnTransform.position, targetPosition) > PositionDifferenceTolerance)
+        {
+            pawnTransform.position = Vector3.Lerp(pawnTransform.position, targetPosition,
+                HorizontalMovementSmoothing * Time.deltaTime);
+            yield return null;
+        }
+    }
+
+    private bool IsMoveCapturingAndValid()
+    {
+        return pawnMoveValidator.IsCapturingMove(lastClickedPawn, lastClickedTile);
+    }
+
+    private void CapturePawn()
+    {
+        SendMoveToCPU();
+        ChangeMovedPawnParent();
+        StartCoroutine(AnimatePawnCapture());
+        RemoveLastClickedPawnSelection();
+    }
+
+    private IEnumerator AnimatePawnCapture()
+    {
+        isPawnMoving = true;
+        yield return DoCaptureMovement();
+        RemoveCapturedPawn();
+        yield return null; //Waiting additional frame for captured pawn destruction.
+        // promotionChecker.CheckPromotion(lastClickedPawn);
+        isPawnMoving = false;
+        PawnMoved(true);
+        // MulticaptureOrEndTurn();
+
+        // GameAudio.PlayPawnSound();
+        ManagerHandler.Instance.audioManager.PlayPawnSound();
+    }
+
+    private IEnumerator DoCaptureMovement()
+    {
+        var targetPosition = lastClickedPawn.transform.position + Vector3.up;
+        yield return MoveVertical(targetPosition);
+        targetPosition = lastClickedPawn.transform.parent.position + Vector3.up;
+        yield return MoveHorizontal(targetPosition);
+        targetPosition = lastClickedPawn.transform.position - Vector3.up;
+        yield return MoveVertical(targetPosition);
+    }
+
+    private IEnumerator MoveVertical(Vector3 targetPosition)
+    {
+        var pawnTransform = lastClickedPawn.transform;
+        while (Vector3.Distance(pawnTransform.position, targetPosition) > PositionDifferenceTolerance)
+        {
+            pawnTransform.position = Vector3.Lerp(pawnTransform.position, targetPosition,
+                VerticalMovementSmoothing * Time.deltaTime);
+            yield return null;
+        }
+    }
+
+    private void RemoveCapturedPawn()
+    {
+        GameObject pawnToCapture = pawnMoveValidator.GetPawnToCapture();
+        
+        switch (turnHandler.GetTurn())
+        {
+            case PawnColor.Black:
+                turnHandler.whitePawns.Remove(pawnToCapture);    
+                break;
+            
+            case PawnColor.White:
+                turnHandler.blackPawns.Remove(pawnToCapture);
+                break;
+        }
+        
+        turnHandler.DecrementPawnCount(pawnToCapture);
+        Destroy(pawnToCapture);
+    }
+
+    bool _hasPromoted = false;
+    
+    private void PawnMoved(bool isCapturing)
+    {
+        _hasPromoted = false;
+        
+        if (isCapturing)
+        {
+            if (GameRuleManager.Instance.doKingPromotionBetweenFlow)
+            {
+                _hasPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
+            }
+
+            if (GameRuleManager.Instance.breakFlowWhenPromoted)
+            {
+                if (_hasPromoted)
+                {
+                    EndTurn();
+                }
+                else
+                {
+                    var isPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
+                    if (isPromoted)
+                    {
+                        EndTurn();
+                    }
+                    else
+                    {
+                        MulticaptureOrEndTurn();
+                    }
+                }
+                
+            }
+            else
+            {
+                MyCheckMultiCaptureOrEndTurn();
+            }
+            
+        }
+        else
+        {
+            promotionChecker.CheckPromotion(lastClickedPawn);
+            EndTurn();
+        }
+    }
+    
+    private void MulticaptureOrEndTurn()
+    {
+        if (moveChecker.PawnHasCapturingMove(lastClickedPawn))
+        {
+            Multicapture();
+        }
+        else
+        {
+            EndTurn();
+        }
+    }
+
+    private void MyCheckMultiCaptureOrEndTurn()
+    {
+        if (moveChecker.PawnHasCapturingMove(lastClickedPawn))
+        {
+            Multicapture();
+        }
+        else
+        {
+            if (!_hasPromoted)
+                promotionChecker.CheckPromotion(lastClickedPawn);
+            EndTurn();
+        }
+    }
+    
+    private void Multicapture()
+    {
+        isMoveMulticapturing = true;
+        AddPawnSelection();
+        if (IsMoveByCPUAndMulticapturing())
+        {
+            cpuPlayer.DoCPUMove();
+
+        }
+    }
+
+    private bool IsMoveByCPUAndMulticapturing()
+    {
+        return cpuPlayer != null && cpuPlayer.enabled && GetPawnColor(lastClickedPawn) == PawnColor.White;
+    }
+}
