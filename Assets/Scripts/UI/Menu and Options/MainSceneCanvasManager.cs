@@ -11,6 +11,7 @@ using Assets.SimpleLocalization.Scripts;
 using System.Threading;
 using Photon.Pun;
 
+
 public class MainSceneCanvasManager : MonoBehaviour
 {
     public Animator TitleScreenAnimator;
@@ -211,7 +212,8 @@ public class MainSceneCanvasManager : MonoBehaviour
     
     public void Play()
     {
-        LoadScene();
+       StartCoroutine(LoadScene());
+        Debug.Log("Play Button");
         //TitleScreenAnimator.SetTrigger("PlayGame");
 
     }
@@ -233,9 +235,11 @@ public class MainSceneCanvasManager : MonoBehaviour
     private IEnumerator LoadScene()
     {
         yield return new WaitForSeconds(0.5f);
-
+        Debug.Log("Starting LoadScene coroutine");
         if (ManagerHandler.Instance.networkManager.isOnlineGame)
+
         {
+            Debug.Log("Online Mode");
             PhotonNetwork.LoadLevel(2);
         }
         else

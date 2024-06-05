@@ -73,6 +73,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     {
         Debug.Log(PhotonNetwork.LocalPlayer.NickName + " is connected to photon");
         MainSceneCanvasManager.Instance.onlineMode.gameObject.SetActive(false);
+        ManagerHandler.Instance.networkManager.isOnlineGame = true;
         //  ActiveMyPanel(LobbyPanel.name);
         MainSceneCanvasManager.Instance.ConnectingPanel.gameObject.SetActive(false);
         MainSceneCanvasManager.Instance.LobbyPanel.gameObject.SetActive(true);
