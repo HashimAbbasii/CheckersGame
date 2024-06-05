@@ -17314,6 +17314,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1007082655}
   - component: {fileID: 1007082656}
+  - component: {fileID: 1007082657}
   m_Layer: 5
   m_Name: RoomListPanel
   m_TagString: Untagged
@@ -17354,6 +17355,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1007082654}
   m_CullTransparentMesh: 0
+--- !u!114 &1007082657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1007082654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72179cb0731d42649947d8e3c6d7bef2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  searchInputField: {fileID: 847657480}
+  scrollContent: {fileID: 1288009063}
+  allRooms: []
 --- !u!1 &1010869193
 GameObject:
   m_ObjectHideFlags: 0
