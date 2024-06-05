@@ -9,6 +9,7 @@ using TMPro;
 using System.Security.Cryptography;
 using Assets.SimpleLocalization.Scripts;
 using System.Threading;
+using Photon.Pun;
 
 public class MainSceneCanvasManager : MonoBehaviour
 {
@@ -105,6 +106,7 @@ public class MainSceneCanvasManager : MonoBehaviour
     {
         ManagerHandler.Instance.audioManager.ButtonClicked();
         ManagerHandler.Instance.photonManager.OnClickRoomCreate();
+        ManagerHandler.Instance.networkManager.isOnlineGame = true;
     }
 
 
@@ -234,7 +236,7 @@ public class MainSceneCanvasManager : MonoBehaviour
 
         if (ManagerHandler.Instance.networkManager.isOnlineGame)
         {
-            SceneManager.LoadScene(ManagerHandler.Instance.dataManager.onlineScene, LoadSceneMode.Single);
+            PhotonNetwork.LoadLevel(2);
         }
         else
         {
