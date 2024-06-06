@@ -1053,7 +1053,7 @@ MonoBehaviour:
   textType: 2
   textColor: {r: 0, g: 0, b: 0, a: 1}
   _tmpText: {fileID: 0}
-  localizationKey: 
+  localizationKey: GamePlay.JusNumber
   variableText: 
 --- !u!114 &1686911020
 MonoBehaviour:
@@ -2827,7 +2827,7 @@ MonoBehaviour:
   textType: 2
   textColor: {r: 0, g: 0, b: 0, a: 1}
   _tmpText: {fileID: 0}
-  localizationKey: 
+  localizationKey: GamePlay.JusNumber
   variableText: 
 --- !u!114 &2117823643
 MonoBehaviour:

@@ -22,6 +22,22 @@ public class PawnProperties : MonoBehaviour, IPawnProperties
 
     public void PromoteToKing()
     {
+        //////////// ---------------- Promotion ---------------------- ///////////////////
+
+
+        if (PawnColor == PawnColor.Black)
+        {
+                PawnMover.Instance.playerScores[0].Promotion++;
+        }
+
+        else
+        {
+                PawnMover.Instance.playerScores[1].Promotion++;
+        }
+
+
+        //////////// ---------------- Promotion ---------------------- ///////////////////
+
         IsKing = true;
         CreatePromotionParticles();
         StartCoroutine(AddCrown());

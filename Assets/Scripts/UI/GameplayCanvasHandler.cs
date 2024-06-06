@@ -4,9 +4,32 @@ using UnityEngine.SceneManagement;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using Assets.SimpleLocalization.Scripts;
 
 public class GameplayCanvasHandler : MonoBehaviour
 {
+    [Header("ScoreTexts")]
+    public LocalizedTextTMP scoreTextPausePanel;
+    public LocalizedTextTMP scoreTextGameOverPanel;
+    public LocalizedTextTMP scoreTextYouWinPanel;
+
+    public LocalizedTextTMP scoreTextPlayer1PlayerVsPlayerPausePanel;
+    public LocalizedTextTMP scoreTextPlayer1VsPlayerGameOverPausePanel;
+    public LocalizedTextTMP scoreTextPlayer1VsPlayerYouWinPausePanel;
+
+    public LocalizedTextTMP scoreTextPlayer2PlayerVsPlayerPausePanel;
+    public LocalizedTextTMP scoreTextPlayer2VsPlayerGameOverPausePanel;
+    public LocalizedTextTMP scoreTextPlayer2VsPlayerYouWinPausePanel;
+
+
+    [Header("Points")]
+    public LocalizedTextTMP player0Points;
+    public LocalizedTextTMP player1Points;
+
+
+
+
+    [Header("Panels")]
     public GameOverPanel GameOverPanel;
     public GameOverPanel HumanVsHumanGameOverPanel;
     public GameOverPanel YouWinPanel;

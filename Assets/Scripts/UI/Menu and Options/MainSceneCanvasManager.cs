@@ -30,6 +30,9 @@ public class MainSceneCanvasManager : MonoBehaviour
     public GameObject ConnectingPanel;
     public GameObject CreateRoomPanel;
     public GameObject SelectRulePanel;
+    public GameObject SelectRulePanelOffline;
+    public GameObject difficultySelection;
+    public GameObject timerSelecPanelOffline;
     public GameObject TimeSelectPanels;
     public GameObject InsideRoom;
     public GameObject playButton;
@@ -257,6 +260,21 @@ public class MainSceneCanvasManager : MonoBehaviour
     {
         lobbyInputField.text = "";
         createRoomInputField.text = "";
+    }
+
+
+    public void ConfirmGameRules()
+    {
+        SelectRulePanelOffline.gameObject.SetActive(false);
+
+        if (ManagerHandler.Instance.dataManager.vsAI)
+        {
+            difficultySelection.gameObject.SetActive(true);
+        }
+        else
+        {
+            timerSelecPanelOffline.gameObject.SetActive(true);
+        }
     }
 }
 
