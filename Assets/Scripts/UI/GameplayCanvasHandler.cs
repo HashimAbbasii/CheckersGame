@@ -42,6 +42,13 @@ public class GameplayCanvasHandler : MonoBehaviour
     public LocalizedTextTMP difficultyLevelHvhPanel;
     public LocalizedTextTMP difficultyLevelGameOverPanel;
 
+    [Header("DifficultyGameObjects")]
+    public GameObject pausePanelDifficulty;
+    public GameObject youWinPnaelDifficulty;
+    public GameObject gameOverPnaelDifficulty;
+    public GameObject gameOverHvsHDifficulty;
+
+
     public static GameplayCanvasHandler Instance;
 
     private void Awake()
@@ -51,7 +58,19 @@ public class GameplayCanvasHandler : MonoBehaviour
 
     public void pauseGame()
     {
-        DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
+        if(ManagerHandler.Instance.dataManager.vsAI)
+        {
+            pausePanelDifficulty.gameObject.SetActive(true);
+        }
+        else
+        {
+            pausePanelDifficulty.gameObject.SetActive(false);
+        }
+        if(ManagerHandler.Instance.dataManager.vsAI)
+        {
+            DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
+        }
+        
         pausePanel.SetActive(true);
         timer.DisplayTimeInPanel();
         timer.PauseTimer(true);

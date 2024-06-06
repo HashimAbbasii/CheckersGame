@@ -210,7 +210,7 @@ public class TurnHandler : MonoBehaviour
         SetTimerBool(false);  
         _timer.PauseTimer(true);
         _timer.DisplayTimeInPanel();
-        gameplayCanvasHandler.DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
+       
         if (!ManagerHandler.Instance.dataManager.vsAI)
         {
             gameplayCanvasHandler.HumanVsHumanGameOverPanel.gameObject.SetActive(true);
@@ -218,12 +218,16 @@ public class TurnHandler : MonoBehaviour
 
             //GameOverPanel.SetWinnerText(winnerPawnColor);
         }
+
         else if (winnerPawnColor == PawnColor.Black)
         {
+            gameplayCanvasHandler.DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
             gameplayCanvasHandler.YouWinPanel.gameObject.SetActive(true);
         }
+
         else
         {
+            gameplayCanvasHandler.DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
             gameplayCanvasHandler.GameOverPanel.gameObject.SetActive(true);
         }
         

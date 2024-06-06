@@ -15,6 +15,22 @@ public class GameOverPanel : MonoBehaviour
         gameOverPanelAnimator = GetComponent<Animator>();
     }
 
+    private void Start()
+    {
+        if (ManagerHandler.Instance.dataManager.vsAI)
+        {
+            GameplayCanvasHandler.Instance.gameOverPnaelDifficulty.gameObject.SetActive(true);
+            GameplayCanvasHandler.Instance.youWinPnaelDifficulty.gameObject.SetActive(true);
+            GameplayCanvasHandler.Instance.gameOverHvsHDifficulty.gameObject.SetActive(true);
+        }
+        else
+        {
+            GameplayCanvasHandler.Instance.gameOverPnaelDifficulty.gameObject.SetActive(false);
+            GameplayCanvasHandler.Instance.youWinPnaelDifficulty.gameObject.SetActive(false);
+            GameplayCanvasHandler.Instance.gameOverHvsHDifficulty.gameObject.SetActive(false);
+        }
+    }
+
     public void SetWinnerText(PawnColor winnerPawnColor)
     {
         //Debug.Log("Winner pawn color: " + winnerPawnColor);
