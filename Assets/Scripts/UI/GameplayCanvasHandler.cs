@@ -37,10 +37,10 @@ public class GameplayCanvasHandler : MonoBehaviour
     public Timer timer;
 
     [Header("DifficultyLEvelText")]
-    public TextMeshProUGUI difficultyLevelYouWinPanel;
-    public TextMeshProUGUI difficultyLevelPausePanelPanel;
-    public TextMeshProUGUI difficultyLevelHvhPanel;
-    public TextMeshProUGUI difficultyLevelGameOverPanel;
+    public LocalizedTextTMP difficultyLevelYouWinPanel;
+    public LocalizedTextTMP difficultyLevelPausePanelPanel;
+    public LocalizedTextTMP difficultyLevelHvhPanel;
+    public LocalizedTextTMP difficultyLevelGameOverPanel;
 
     public static GameplayCanvasHandler Instance;
 
@@ -75,22 +75,43 @@ public class GameplayCanvasHandler : MonoBehaviour
         switch (diff)
         {
             case 1:
-                difficultyLevelYouWinPanel.text = "Beginner";
-                difficultyLevelGameOverPanel.text = "Beginner";
-                difficultyLevelPausePanelPanel.text = "Beginner";
-                difficultyLevelHvhPanel.text = "Beginner";
+                difficultyLevelYouWinPanel.LocalizationKey = "MainMenu.Beginner";
+                LanguageManager.OnVariableChanged();
+
+                difficultyLevelGameOverPanel.LocalizationKey = "MainMenu.Beginner";
+                LanguageManager.OnVariableChanged();
+
+                difficultyLevelPausePanelPanel.LocalizationKey = "MainMenu.Beginner";
+                LanguageManager.OnVariableChanged();
+
+                difficultyLevelHvhPanel.LocalizationKey = "MainMenu.Beginner";
+                LanguageManager.OnVariableChanged();
                 break;
             case 2:
-                difficultyLevelYouWinPanel.text = "Intermediate";
-                difficultyLevelGameOverPanel.text = "Intermediate";
-                difficultyLevelPausePanelPanel.text = "Intermediate";
-                difficultyLevelHvhPanel.text = "Intermediate";
+                difficultyLevelYouWinPanel.LocalizationKey = "MainMenu.Intermediate";
+                LanguageManager.OnVariableChanged();
+
+                difficultyLevelGameOverPanel.LocalizationKey = "MainMenu.Intermediate";
+                LanguageManager.OnVariableChanged();
+
+                difficultyLevelPausePanelPanel.LocalizationKey = "MainMenu.Intermediate";
+                LanguageManager.OnVariableChanged();
+
+                difficultyLevelHvhPanel.LocalizationKey = "MainMenu.Intermediate";
+                LanguageManager.OnVariableChanged();
                 break;
             case 3:
-                difficultyLevelYouWinPanel.text = "Grandmaster";
-                difficultyLevelGameOverPanel.text = "Grandmaster";
-                difficultyLevelPausePanelPanel.text = "Grandmaster";
-                difficultyLevelHvhPanel.text = "Grandmaster";
+                difficultyLevelYouWinPanel.LocalizationKey = "MainMenu.Grandmaster";
+                LanguageManager.OnVariableChanged();
+
+                difficultyLevelGameOverPanel.LocalizationKey = "MainMenu.Grandmaster";
+                LanguageManager.OnVariableChanged();
+
+                difficultyLevelPausePanelPanel.LocalizationKey = "MainMenu.Grandmaster";
+                LanguageManager.OnVariableChanged();
+
+                difficultyLevelHvhPanel.LocalizationKey = "MainMenu.Grandmaster";
+                LanguageManager.OnVariableChanged();
                 break;
         }
         //difficultyLevelYouWinPanel.text = ManagerHandler.Instance.dataManager.Difficulty.ToString();
