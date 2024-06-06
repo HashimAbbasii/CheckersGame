@@ -92,11 +92,24 @@ public class PawnMoverNetwork : MonoBehaviour
         //GameAudio.PlayButtonClickSound();
         ManagerHandler.Instance.audioManager.ButtonClicked();
     }
-
     private void RemoveLastClickedPawnSelection()
     {
         lastClickedPawn.GetComponent<IPawnProperties>().RemovePawnSelection();
     }
+
+    
+    private void RemoveSelection()
+    {
+        lastClickedPawn.GetComponent<IPawnProperties>().RemovePawnSelection();
+    }
+    //private void RemoveLastClickedPawnSelection()
+    //{
+    //    lastClickedPawn.GetComponent<IPawnProperties>().RemovePawnSelection();
+    //}
+
+
+
+
 
     private PawnColor GetPawnColor(GameObject pawn)
     {
@@ -144,12 +157,24 @@ public class PawnMoverNetwork : MonoBehaviour
     }
     public void MovePawn()
     {
+        photonView.RPC(nameof(MovePawn), RpcTarget.AllBuffered);
+    }
+    [PunRPC]
+    private void MovePawnRPC()
+    {
         SendMoveToCPU();
         ChangeMovedPawnParent();
-        StartCoroutine(AnimatePawnMove());
-        RemoveLastClickedPawnSelection();
+        StartPawnMoveAnimation();
+        RemoveSelection();
+        // StartCoroutine(AnimatePawnMove());
     }
-
+    public void StartPawnMoveAnimation()
+    {
+       // if (PhotonNetwork.IsMasterClient)
+        {
+            StartCoroutine(AnimatePawnMove());
+        }
+    }
     private void SendMoveToCPU()
     {
         if (!ShouldMoveBeSentToCPU())
@@ -172,6 +197,33 @@ public class PawnMoverNetwork : MonoBehaviour
         lastClickedPawn.transform.SetParent(lastClickedTile.transform);
     }
 
+
+    
+    private void ChangeParent()
+    {
+        //lastClickedPawn.transform.SetParent(lastClickedTile.transform);
+    }
+
+    //private IEnumerator AnimatePawnMove()
+    //{
+    //    isPawnMoving = true;
+    //    var targetPosition = lastClickedPawn.transform.parent.position;
+    //    yield return MoveHorizontal(targetPosition);
+    //    // promotionChecker.CheckPromotion(lastClickedPawn);
+    //    isPawnMoving = false;
+    //    PawnMoved(false);
+    //    // EndTurn();
+
+    //    //GameAudio.PlayPawnSound();
+    //    ManagerHandler.Instance.audioManager.PlayPawnSound();
+    //}
+
+   
+    private void RPC_StartPawnMoveAnimation()
+    {
+        StartCoroutine(AnimatePawnMove());
+    }
+
     private IEnumerator AnimatePawnMove()
     {
         isPawnMoving = true;
@@ -179,6 +231,7 @@ public class PawnMoverNetwork : MonoBehaviour
         yield return MoveHorizontal(targetPosition);
         // promotionChecker.CheckPromotion(lastClickedPawn);
         isPawnMoving = false;
+       
         PawnMoved(false);
         // EndTurn();
 
@@ -188,18 +241,17 @@ public class PawnMoverNetwork : MonoBehaviour
 
     private void EndTurn()
     {
-       // if (PhotonNetwork.IsMasterClient)
-        {
-            photonView.RPC("RPC_EndTurn", RpcTarget.All);
-        }
-    }
-    [PunRPC]
-    private void RPC_EndTurn()
-    {
         lastClickedPawn = null;
         isMoveMulticapturing = false;
         turnHandler.NextTurn();
     }
+    //[PunRPC]
+    //private void RPC_EndTurn()
+    //{
+    //    lastClickedPawn = null;
+    //    isMoveMulticapturing = false;
+    //    turnHandler.NextTurn();
+    //}
 
     private IEnumerator MoveHorizontal(Vector3 targetPosition)
     {
