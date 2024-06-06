@@ -26,6 +26,8 @@ public class DataManager : MonoBehaviour
     [field: SerializeField]
     public int PawnRows { get; private set; }
     public static DataManager Instance;
+    public string UserName;
+    public List<string> playerNames = new();
     
     private void Awake()
     {
@@ -34,7 +36,7 @@ public class DataManager : MonoBehaviour
         // BoardSize = 8;
         // PawnRows = 3;
     }
-
+    
     public void SetTimer(float value)
     {
         TimeLimit = value;

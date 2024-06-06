@@ -200,7 +200,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
             }
 
             playerListGameObject.Clear();
-            //MyGameManager.Instance.playerNames.Clear();
+            ManagerHandler.Instance.dataManager.playerNames.Clear();
             //Destroy(DestroyPurpose);
 
         }
@@ -313,6 +313,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
                 playerListItem.meIndicator.SetActive(false);
             }
             playerListGameObject.Add(p.ActorNumber, playerListItem.gameObject);
+            ManagerHandler.Instance.dataManager.playerNames.Add(playerListItem.playerNameText.text);
             StartCoroutine(RoomName());
 
         }
@@ -367,7 +368,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         }
         playerListGameObject.Add(newPlayer.ActorNumber, playerListItem.gameObject);
 
-        //MyGameManager.Instance.playerNames.Add(playerListItem.playerNameText.text);
+        ManagerHandler.Instance.dataManager.playerNames.Add(playerListItem.playerNameText.text);
 
         if (PhotonNetwork.IsMasterClient && PhotonNetwork.CurrentRoom.PlayerCount > 1)
         {

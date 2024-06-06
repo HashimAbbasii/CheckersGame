@@ -1,6 +1,8 @@
-﻿using System;
+﻿using Photon.Pun;
+using System;
 using System.Collections;
 using UnityEngine;
+
 
 public class PawnMoverNetwork : MonoBehaviour
 {
@@ -17,6 +19,7 @@ public class PawnMoverNetwork : MonoBehaviour
     public TurnHandlerNetwork turnHandler;
     public CPUPlayerNetwork cpuPlayer;
     public bool isPawnMoving;
+     private PhotonView photonView;
     private bool isMoveMulticapturing;
 
     private void Awake()
@@ -30,6 +33,8 @@ public class PawnMoverNetwork : MonoBehaviour
 
     public void PawnClicked(GameObject pawn)
     {
+        if ((int)(turnHandler.turn) != int.Parse(PhotonNetwork.NickName)) return;
+
         turnHandler.SetTimerBool(true);
         if (!CanPawnBeSelected(pawn))
         {
@@ -132,7 +137,11 @@ public class PawnMoverNetwork : MonoBehaviour
         }
         return pawnMoveValidator.IsValidMove(lastClickedPawn, lastClickedTile);
     }
+    private void Start()
+    {
+        photonView = GetComponent<PhotonView>();
 
+    }
     public void MovePawn()
     {
         SendMoveToCPU();
@@ -178,6 +187,14 @@ public class PawnMoverNetwork : MonoBehaviour
     }
 
     private void EndTurn()
+    {
+       // if (PhotonNetwork.IsMasterClient)
+        {
+            photonView.RPC("RPC_EndTurn", RpcTarget.All);
+        }
+    }
+    [PunRPC]
+    private void RPC_EndTurn()
     {
         lastClickedPawn = null;
         isMoveMulticapturing = false;

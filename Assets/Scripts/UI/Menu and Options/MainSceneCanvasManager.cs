@@ -242,6 +242,8 @@ public class MainSceneCanvasManager : MonoBehaviour
         if (ManagerHandler.Instance.networkManager.isOnlineGame)
 
         {
+            ManagerHandler.Instance.dataManager.UserName = ManagerHandler.Instance.photonManager.userNameText.text;
+            yield return new WaitForSecondsRealtime(0.5f);
             Debug.Log("Online Mode");
             PhotonNetwork.LoadLevel(2);
         }

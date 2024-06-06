@@ -11,7 +11,7 @@ public class TurnHandlerNetwork : MonoBehaviour
     public TurnTextChangerNetwork TurnTextChanger;
     public GameplayCanvasHandlerNetwork gameplayCanvasHandler;
     public AIPawnMover moveAi;
-    private PawnColor turn;
+    public PawnColor turn;
     private int whitePawnCount;
     private int blackPawnCount;
     public bool isGameVsCPU;
@@ -145,7 +145,8 @@ public class TurnHandlerNetwork : MonoBehaviour
     public void NextTurn()
     {
         turn = turn == PawnColor.Black ? PawnColor.White : PawnColor.Black;
-        TurnTextChanger.ChangeTurnText(turn);
+        //.............. Text changer..................//
+      //  TurnTextChanger.ChangeTurnText(turn);
         if (isGameVsCPU && turn == PawnColor.White)
         {
             cpuPlayer.DoCPUMove();
