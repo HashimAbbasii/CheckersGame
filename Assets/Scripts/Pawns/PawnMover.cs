@@ -1,9 +1,12 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PawnMover : MonoBehaviour
 {
+    public List<PlayerScore> playerScores = new();
+
     public GameAudio GameAudio;
     public float HorizontalMovementSmoothing;
     public float VerticalMovementSmoothing;
@@ -19,6 +22,8 @@ public class PawnMover : MonoBehaviour
     public bool isPawnMoving;
     private bool isMoveMulticapturing;
 
+    public static PawnMover Instance { get; set; }
+
     private void Awake()
     {
         pawnMoveValidator = GetComponent<PawnMoveValidator>();
@@ -26,6 +31,15 @@ public class PawnMover : MonoBehaviour
         promotionChecker = GetComponent<PromotionChecker>();
         turnHandler = GetComponent<TurnHandler>();
         cpuPlayer = GetComponent<CPUPlayer>();
+    }
+
+    private void Start()
+    {
+        for (var i = 0; i < 2; i++)
+        {
+            PlayerScore playerScore = new();
+            playerScores.Add(playerScore);
+        }
     }
 
     public void PawnClicked(GameObject pawn)
@@ -175,6 +189,8 @@ public class PawnMover : MonoBehaviour
 
         //GameAudio.PlayPawnSound();
         ManagerHandler.Instance.audioManager.PlayPawnSound();
+        PawnMover.Instance.playerScores[1].MovesByPawn++;
+
     }
 
     private void EndTurn()
@@ -350,4 +366,146 @@ public class PawnMover : MonoBehaviour
     {
         return cpuPlayer != null && cpuPlayer.enabled && GetPawnColor(lastClickedPawn) == PawnColor.White;
     }
+}
+
+
+
+[Serializable]
+public class PlayerScore
+{
+    #region Score
+
+    private int _score;
+    private int _movesByKing;
+    private int _movesByPawn;
+    private int _killsByKing;
+    private int _killsByPawn;
+    private int _promotion;
+    private int _time;
+
+    public int Score
+    {
+        get => _score;
+        set
+        {
+            _score = 200 * _killsByKing + 100 * _promotion + 100 * _killsByPawn + 50 * _movesByKing + 25 * _movesByPawn;
+
+            if (_score < 0) _score = 0;
+
+            if (PawnMover.Instance.turnHandler.GetTurn() == PawnColor.Black )
+            {
+
+                //GameController.Instance.scoreTextPausePanel.variableText = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+                //GameController.Instance.scoreTextgameOverPausePanel.variableText = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+                //GameController.Instance.scoreTextyouWinPausePanel.variableText = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+
+
+                ///////////////////////////////////////////////////////////////////////////////////////////////////
+                
+                //GameController.Instance.scoreTextPlayer1PlayerVsPlayerPausePanel.variableText = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+                //GameController.Instance.scoreTextPlayer1VsPlayerGameOverPausePanel.variableText = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+                //GameController.Instance.scoreTextPlayer1VsPlayerYouWinPausePanel.variableText = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+
+
+            }
+
+            else if (PawnMover.Instance.turnHandler.GetTurn() == PawnColor.White)
+            {
+                ///////////////////////////////////////////////////////////////////////////////////////////////////
+                
+                //GameController.Instance.scoreTextPlayer2PlayerVsPlayerPausePanel.variableText = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+                //GameController.Instance.scoreTextPlayer2VsPlayerGameOverPausePanel.variableText = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+                //GameController.Instance.scoreTextPlayer2VsPlayerYouWinPausePanel.variableText = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+            }
+
+
+
+
+
+            if (PawnMover.Instance.turnHandler.GetTurn() == PawnColor.Black )
+            {
+
+                //GameController.Instance.player0Points.variableText = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+            }
+
+            else
+            {
+                //GameController.Instance.player1Points.variableText = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+            }
+
+
+        }
+    }
+
+    public int MovesByKing
+    {
+        get => _movesByKing;
+        set
+        {
+            _movesByKing = value;
+            Score++;
+        }
+    }
+    public int MovesByPawn
+    {
+        get => _movesByPawn;
+        set
+        {
+            _movesByPawn = value;
+            Score++;
+        }
+    }
+
+    public int KillsByKing
+    {
+        get => _killsByKing;
+        set
+        {
+            _killsByKing = value;
+            Score++;
+        }
+    }
+    public int KillsByPawn
+    {
+        get => _killsByPawn;
+        set
+        {
+            _killsByPawn = value;
+            Score++;
+        }
+    }
+
+    public int Promotion
+    {
+        get => _promotion;
+        set
+        {
+            _promotion = value;
+            Score++;
+        }
+    }
+
+
+    public int TotalTime
+    {
+        get => _time;
+        set
+        {
+            _time = value;
+            Score++;
+        }
+    }
+
+    #endregion
 }
