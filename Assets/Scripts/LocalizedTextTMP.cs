@@ -38,9 +38,12 @@ namespace Assets.SimpleLocalization.Scripts
         }
 
         private void Awake()
-        {
+        {           
+            Debug.Log(_tmpText);
+
             if (_tmpText == null)
                 _tmpText = GetComponent<TMP_Text>();
+            Debug.Log(_tmpText);
         }
 
         public void Start()
@@ -88,7 +91,8 @@ namespace Assets.SimpleLocalization.Scripts
                         _tmpText.color = textColor;
                         Debug.Log("2");
                         break;
-                    case TextTypes.Normal:                        
+                    case TextTypes.Normal:
+                        Debug.Log(_tmpText);
                         _tmpText.font = ManagerHandler.Instance.gameManager.languageManager.normalFont;
                         _tmpText.fontMaterial = ManagerHandler.Instance.gameManager.languageManager.normalMaterial;
                         _tmpText.color = textColor;

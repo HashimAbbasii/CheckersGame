@@ -61,15 +61,14 @@ public class GameplayCanvasHandler : MonoBehaviour
         if(ManagerHandler.Instance.dataManager.vsAI)
         {
             pausePanelDifficulty.gameObject.SetActive(true);
+            DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
+
         }
         else
         {
             pausePanelDifficulty.gameObject.SetActive(false);
         }
-        if(ManagerHandler.Instance.dataManager.vsAI)
-        {
-            DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
-        }
+        
         
         pausePanel.SetActive(true);
         timer.DisplayTimeInPanel();
@@ -90,13 +89,18 @@ public class GameplayCanvasHandler : MonoBehaviour
 
     public void DisplayDifficultyLevel(int diff)
     {
-       // diff = ManagerHandler.Instance.dataManager.Difficulty;
+        // diff = ManagerHandler.Instance.dataManager.Difficulty;
+        Debug.Log($"DisplayDifficultyLevel called with diff: {diff}");
+        Debug.Log($"difficultyLevelYouWinPanel: {difficultyLevelYouWinPanel}");
+        Debug.Log($"difficultyLevelPausePanelPanel: {difficultyLevelPausePanelPanel}");
+        Debug.Log($"difficultyLevelHvhPanel: {difficultyLevelHvhPanel}");
+        Debug.Log($"difficultyLevelGameOverPanel: {difficultyLevelGameOverPanel}");
         switch (diff)
         {
             case 1:
                 difficultyLevelYouWinPanel.LocalizationKey = "MainMenu.Beginner";
                 LanguageManager.OnVariableChanged();
-
+                
                 difficultyLevelGameOverPanel.LocalizationKey = "MainMenu.Beginner";
                 LanguageManager.OnVariableChanged();
 
