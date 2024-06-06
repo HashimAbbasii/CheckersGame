@@ -72,6 +72,7 @@ public class PawnsGenerator : MonoBehaviour
     {
         Transform tileTransform = tileGetter.GetTile(columnIndex, rowIndex).transform;
         GameObject instantiatedPawn = Instantiate(Pawn, tileTransform.position, Pawn.transform.rotation, tileTransform);
+
         instantiatedPawn.GetComponent<Renderer>().material = pawnColor == PawnColor.Black ? WhiteMaterial : BlackMaterial;
         instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
         if (pawnColor == PawnColor.White)

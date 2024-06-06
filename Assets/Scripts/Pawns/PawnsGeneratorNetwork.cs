@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using Photon.Pun;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -71,7 +72,8 @@ public class PawnsGeneratorNetwork : MonoBehaviour
     private void GeneratePawn(int columnIndex, int rowIndex, PawnColor pawnColor)
     {
         Transform tileTransform = tileGetter.GetTile(columnIndex, rowIndex).transform;
-        GameObject instantiatedPawn = Instantiate(Pawn, tileTransform.position, Pawn.transform.rotation, tileTransform);
+        GameObject instantiatedPawn = PhotonNetwork.Instantiate(Pawn.name, tileTransform.position, Pawn.transform.rotation);
+        instantiatedPawn.transform.SetParent(tileTransform);
         instantiatedPawn.GetComponent<Renderer>().material = pawnColor == PawnColor.Black ? WhiteMaterial : BlackMaterial;
         instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
         if (pawnColor == PawnColor.White)
