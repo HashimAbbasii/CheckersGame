@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using Assets.SimpleLocalization.Scripts;
 
 public class Timer : MonoBehaviour
 {
@@ -15,10 +16,10 @@ public class Timer : MonoBehaviour
     private int hours;
 
     [Header("DisplayInPanels")]
-    public TextMeshProUGUI youWinPanelTimer;
-    public TextMeshProUGUI gameOverPanelTimer;
-    public TextMeshProUGUI hVHPanelTimer;
-    public TextMeshProUGUI pausePanelTimer;
+    public LocalizedTextTMP youWinPanelTimer;
+    public LocalizedTextTMP gameOverPanelTimer;
+    public LocalizedTextTMP hVHPanelTimer;
+    public LocalizedTextTMP pausePanelTimer;
     public bool TimerRunning { get; set; }
  
     private void Start()
@@ -45,13 +46,22 @@ public class Timer : MonoBehaviour
     {
         while (!TimerRunning)
         {
-            youWinPanelTimer.text = FormatTime(time);
-            gameOverPanelTimer.text = FormatTime(time);
-            hVHPanelTimer.text = FormatTime(time);
-           
+            string key = FormatTime(time);
+            youWinPanelTimer.LocalizationKey = key;
+            LanguageManager.OnVariableChanged();
+
+            gameOverPanelTimer.LocalizationKey = key;
+            LanguageManager.OnVariableChanged();
+
+            hVHPanelTimer.LocalizationKey = key;
+            LanguageManager.OnVariableChanged();
+
             yield return new WaitForSeconds(1f);
         }
-        pausePanelTimer.text = FormatTime(time);
+
+        string key2 = FormatTime(time);
+        pausePanelTimer.LocalizationKey = key2;
+        LanguageManager.OnVariableChanged();
     }
 
     private void UpdateTimer()
