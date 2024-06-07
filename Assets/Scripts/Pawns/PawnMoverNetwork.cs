@@ -401,12 +401,12 @@ public class PawnMoverNetwork : MonoBehaviour
         
         if (isCapturing)
         {
-            if (GameRuleManager.Instance.doKingPromotionBetweenFlow)
+            if (GameRuleManagerNetwork.Instance.doKingPromotionBetweenFlow)
             {
                 _hasPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
             }
 
-            if (GameRuleManager.Instance.breakFlowWhenPromoted)
+            if (GameRuleManagerNetwork.Instance.breakFlowWhenPromoted)
             {
                 if (_hasPromoted)
                 {
