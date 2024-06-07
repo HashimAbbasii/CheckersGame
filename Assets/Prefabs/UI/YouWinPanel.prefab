@@ -260,8 +260,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 22.61331, y: -4.221565}
-  m_SizeDelta: {x: 45.22662, y: 8.44313}
+  m_AnchoredPosition: {x: 22.61331, y: -6.8882318}
+  m_SizeDelta: {x: 45.22662, y: 13.7764635}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &3699408956056441577
 GameObject:
@@ -299,8 +299,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 22.61331, y: -21.107824}
-  m_SizeDelta: {x: 45.22662, y: 8.44313}
+  m_AnchoredPosition: {x: 22.61331, y: -18.441158}
+  m_SizeDelta: {x: 45.22662, y: 13.7764635}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4369499012390018659
 GameObject:
@@ -705,7 +705,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 0
-  m_Spacing: 0
+  m_Spacing: -8
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1
   m_ChildControlWidth: 1
@@ -788,8 +788,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 22.61331, y: -12.664694}
-  m_SizeDelta: {x: 45.22662, y: 8.44313}
+  m_AnchoredPosition: {x: 22.61331, y: -12.664696}
+  m_SizeDelta: {x: 45.22662, y: 13.7764635}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7134763204288413566
 GameObject:
@@ -1152,7 +1152,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 2
   textColor: {r: 0, g: 0, b: 0, a: 1}
-  _tmpText: {fileID: 0}
+  _tmpText: {fileID: 8580245027719318054}
   localizationKey: 
   variableText: 
 --- !u!114 &931243739
@@ -1170,7 +1170,7 @@ MonoBehaviour:
   text: 
   tashkeel: 1
   hinduNumbers: 1
-  showText: {fileID: 0}
+  showText: {fileID: 8580245027719318054}
 --- !u!1 &8580245027991119911
 GameObject:
   m_ObjectHideFlags: 0
@@ -1399,7 +1399,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 2
   textColor: {r: 0, g: 0, b: 0, a: 1}
-  _tmpText: {fileID: 0}
+  _tmpText: {fileID: 8580245028013127733}
   localizationKey: 
   variableText: 
 --- !u!114 &1662424661
@@ -1417,7 +1417,7 @@ MonoBehaviour:
   text: 
   tashkeel: 1
   hinduNumbers: 1
-  showText: {fileID: 0}
+  showText: {fileID: 8580245028013127733}
 --- !u!1 &8580245028056604742
 GameObject:
   m_ObjectHideFlags: 0

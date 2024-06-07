@@ -1807,7 +1807,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 2
   textColor: {r: 0, g: 0, b: 0, a: 1}
-  _tmpText: {fileID: 0}
+  _tmpText: {fileID: 7673479066550838810}
   localizationKey: 
   variableText: 
 --- !u!114 &2046452056
@@ -1825,7 +1825,7 @@ MonoBehaviour:
   text: 
   tashkeel: 1
   hinduNumbers: 1
-  showText: {fileID: 0}
+  showText: {fileID: 7673479066550838810}
 --- !u!1 &7673479067057843009
 GameObject:
   m_ObjectHideFlags: 0
@@ -2149,7 +2149,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 2
   textColor: {r: 0, g: 0, b: 0, a: 1}
-  _tmpText: {fileID: 0}
+  _tmpText: {fileID: 7673479067788164676}
   localizationKey: 
   variableText: 
 --- !u!114 &2046452058
@@ -2167,7 +2167,7 @@ MonoBehaviour:
   text: 
   tashkeel: 1
   hinduNumbers: 1
-  showText: {fileID: 0}
+  showText: {fileID: 7673479067788164676}
 --- !u!1 &7673479067890673547
 GameObject:
   m_ObjectHideFlags: 0

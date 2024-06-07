@@ -2,7 +2,7 @@ Key,English,Spanish,Russian,Ukrainian,French,Italian,Arabic,Portuguese,German
 MainMenu.OnlinePlay,Online Play,Juego en línea,Онлайн-игра,Онлайн гра,Jouer en ligne,Gioco in linea,اللعب على الانترنت,Jogo on-line,Online-Spiel
 MainMenu.OfflinePlay,Offline Play,Jugar sin conexión,Оффлайн игра,Відтворення в автономному режимі,Jouer hors ligne,Gioca offline,اللعب دون اتصال,Jogo off-line,Offline-Spiel
 OfflineMode.VsHuman,Vs Human,contra humano,против человека,Проти людини,Contre l'humain,Contro Umano,مقابل الإنسان,Contra Humano,Gegen Mensch
-OfflineMode.VsComputer,Vs Computer,contra computadora,против компьютера,Проти комп'ютера,Contre ordinateur,Contro il computer,مقابل الكمبيوتر,Contra o computador,Gegen Computer
+OfflineMode.VsComputer,Vs Computer,Contra la computadora,против компьютера,Проти комп'ютера,Contre ordinateur,Contro il computer,مقابل الكمبيوتر,Contra o computador,Gegen Computer
 OnlineMode.EnterName,Enter your Name,Introduzca su nombre,Введите ваше имя,Введіть ім'я,Entrez votre nom,Inserisci il tuo nome,أدخل أسمك,Digite seu nome,Gib deinen Namen ein
 OnlineMode.Login,Login,Acceso,Авторизоваться,Логін,Se connecter,Login,تسجيل الدخول,Conecte-se,Anmeldung
 MainMenu.PlayComputer,Play Computer,Jugar a la computadora,Играть в компьютер,Гратися на комп'ютері,Jouer à l'ordinateur,Giocare al computer,العب الكمبيوتر,Jogar computador,Computer spielen
@@ -25,7 +25,7 @@ MainMenu.RR,Russian Rules,reglas rusas,Русские правила,Росій�
 MainMenu.ER,English Rules,reglas inglesas,Английские правила,Правила англійської мови,Règles anglaises,Regole inglesi,قواعد اللغة الإنجليزية,Regras Inglesas,Englische Regeln
 MainMenu.BS,Board size:,Tamaño del tablero:,Размер платы:,Розмір плати:,Taille du tableau :,Dimensioni della scheda:,حجم اللوحة:,Tamanho da placa:,Brettgröße:
 MainMenu.8x8,8x8,8x8,8х8,8x8,8x8,8x8,8x8,8x8,8x8
-MainMenu.MC,Mandatory Captures:,Capturas obligatorias:,Обязательные захваты:,Обов'язкові знімки:,Captures obligatoires :,Catture obbligatorie:,الالتقاطات الإلزامية:,Capturas obrigatórias:,Obligatorische Erfassungen:
+MainMenu.MC,Mandatory Captures:,Capturas obligatorias:,Обязательные захваты:,Обов'язкові знімки:,Captures obligatoires :,Catture obbligatorie:,اللقطات الإلزامية:,Capturas obrigatórias:,Obligatorische Erfassungen:
 MainMenu.max,"Yes, max Pieces","Sí, máximo de piezas","Да, максимум штук","Так, максимум штук","Oui, nombre maximum de pièces","Sì, pezzi massimi",نعم، الحد الأقصى للقطع,"Sim, máximo de peças","Ja, max. Stück"
 MainMenu.AP,"Yes, any Pieces","Si, cualquier pieza","Да, любые штуки","Так, будь-які шматки","Oui, toutes les pièces","Sì, qualsiasi pezzo",نعم، أي قطعة,"Sim, qualquer peça","Ja, alle Stücke"
 MainMenu.FK,Flying Kings:,Reyes Voladores:,Летающие короли:,Літаючі королі:,Rois volants :,Re volanti:,ملوك الطيران:,Reis Voadores:,Fliegende Könige:
@@ -50,3 +50,5 @@ Game.P1,Player 1,Jugador 1,Игрок 1,Гравець 1,Joueur 1,Giocatore 1,ا
 Game.P2,Player 2,Jugador 2,Игрок 2,Гравець 2,Joueur 2,Giocatore 2,اللاعب 2,Jogador 2,Spieler 2
 Game.GO,Game Over,Juego terminado,Игра закончена,Гра завершена,Jeu terminé,Game Over,انتهت اللعبة,Game Over,Spiel vorbei
 Game.YW,You Win,Tú ganas,Ты победил,Ти виграв,Vous gagnez,Hai vinto,فزت,Você ganha,Du gewinnst
+Game.BW,BLACK WINS,EL NEGRO GANA,ЧЕРНЫЕ ПОБЕДЫ,ПЕРЕМОГА ЧОРНИХ,LES NOIRES GAGNENT,VINCE IL NERO,انتصارات سوداء,PRETO GANHA,SCHWARZ GEWINNT
+Game.WW,WHITE WINS,EL BLANCO GANA,БЕЛЫЕ ПОБЕДЫ,БІЛІ ПЕРЕМОГАЮТЬ,LES BLANCS GAGNENT,VINCE IL BIANCO,انتصارات بيضاء,BRANCO VITÓRIA,WEISS GEWINNT
