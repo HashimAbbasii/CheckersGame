@@ -19,7 +19,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1856664119196031411
 RectTransform:
   m_ObjectHideFlags: 0
@@ -37,7 +37,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 17.35, y: 3.32}
+  m_AnchoredPosition: {x: 17.93, y: 4.779998}
   m_SizeDelta: {x: 10.94377, y: 2.7679}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &4198809787701390270
@@ -210,7 +210,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 22.47906, y: -5.2840567}
+  m_AnchoredPosition: {x: 22.47906, y: -11.760981}
   m_SizeDelta: {x: 25.366, y: 4.79819}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1006615922750666627
@@ -678,7 +678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Board: {fileID: 0}
-  WinnerText: {fileID: 1006615922750666653}
+  WinnerText: {fileID: 1978761491}
   GameAudio: {fileID: 0}
 --- !u!1 &1643523820571162731
 GameObject:
@@ -1111,7 +1111,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 4
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -2218,7 +2218,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 2
   textColor: {r: 0, g: 0, b: 0, a: 1}
-  _tmpText: {fileID: 0}
+  _tmpText: {fileID: 1643523822000992754}
   localizationKey: 
   variableText: 
 --- !u!114 &1038161232
@@ -2236,7 +2236,7 @@ MonoBehaviour:
   text: 
   tashkeel: 1
   hinduNumbers: 1
-  showText: {fileID: 0}
+  showText: {fileID: 1643523822000992754}
 --- !u!1 &1643523822061668435
 GameObject:
   m_ObjectHideFlags: 0
@@ -2656,7 +2656,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 0.34, y: -0.19}
-  m_SizeDelta: {x: 10.94377, y: 2.7679}
+  m_SizeDelta: {x: 8.53922, y: 2.7679}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &1643523822460943057
 CanvasRenderer:
@@ -2941,7 +2941,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 2
   textColor: {r: 0, g: 0, b: 0, a: 1}
-  _tmpText: {fileID: 0}
+  _tmpText: {fileID: 1643523822495862432}
   localizationKey: 
   variableText: 
 --- !u!114 &1916051959
@@ -2959,7 +2959,7 @@ MonoBehaviour:
   text: 
   tashkeel: 1
   hinduNumbers: 1
-  showText: {fileID: 0}
+  showText: {fileID: 1643523822495862432}
 --- !u!1 &1643523822549754716
 GameObject:
   m_ObjectHideFlags: 0
@@ -3094,7 +3094,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &7756570226528319685
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3305,7 +3305,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
-  m_Spacing: 0
+  m_Spacing: -15
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1
   m_ChildControlWidth: 0
@@ -3366,7 +3366,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5270879902061585996
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3387,7 +3387,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 22.47906, y: -27.960905}
+  m_AnchoredPosition: {x: 22.47906, y: -22.960905}
   m_SizeDelta: {x: 25.366, y: 5.13777}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8992622698267399189
@@ -3426,7 +3426,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 22.47906, y: -16.537584}
+  m_AnchoredPosition: {x: 22.47906, y: -20.968357}
   m_SizeDelta: {x: 25.366, y: 6.16902}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &9202731212694434471
@@ -3448,7 +3448,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &38386702690171434
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3466,7 +3466,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 6.5699973, y: 3.320002}
+  m_AnchoredPosition: {x: 6.5699973, y: 4.78}
   m_SizeDelta: {x: 10.94377, y: 2.7679}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &8886820049646902791
@@ -3532,7 +3532,7 @@ MonoBehaviour:
   m_fontSizeMin: 1
   m_fontSizeMax: 18
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
