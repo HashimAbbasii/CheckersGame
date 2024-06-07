@@ -47,6 +47,8 @@ MonoBehaviour:
   - RemoveSelection
   - RPC_StartPawnMoveAnimation
   - MovePawnRPC
+  - RPC_SelectPawn
+  - RPC_TileClicked
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 1

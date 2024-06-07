@@ -147,6 +147,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 117518cadd6d30643b26e1726ab6189a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  photonView: {fileID: 554417065786602060}
 --- !u!1 &5838949615807897504
 GameObject:
   m_ObjectHideFlags: 0

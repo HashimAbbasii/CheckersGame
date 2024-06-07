@@ -74,14 +74,25 @@ public class TilesGeneratorNetwork : MonoBehaviour, ITilesGenerator
 
     private void CreateTile(int columnIndex, int rowIndex)
     {
-        
+        if (PhotonNetwork.IsMasterClient)
+        {
+            object[] data = new object[]
+            {
+                columnIndex,
+                rowIndex,
+
+            };
+
+
+
             var columnTransform = transform.GetChild(columnIndex);
-            GameObject instantiatedTile = Instantiate(Tile,
-                columnTransform.position + Vector3.forward * rowIndex, Tile.transform.rotation, columnTransform);
-        //    instantiatedTile.transform.SetParent(columnTransform);
+
+            GameObject instantiatedTile = PhotonNetwork.Instantiate(Tile.name,
+                columnTransform.position + Vector3.forward * rowIndex, Tile.transform.rotation, 0, data);
+            //    instantiatedTile.transform.SetParent(columnTransform);
 
 
-          instantiatedTile.name = "Tile" + rowIndex;
+            instantiatedTile.name = "Tile" + rowIndex;
             if ((columnIndex + rowIndex) % 2 != 0)
             {
                 instantiatedTile.GetComponent<Renderer>().material = WhiteMaterial;
@@ -94,5 +105,6 @@ public class TilesGeneratorNetwork : MonoBehaviour, ITilesGenerator
 
 
         }
+    }
     
 }

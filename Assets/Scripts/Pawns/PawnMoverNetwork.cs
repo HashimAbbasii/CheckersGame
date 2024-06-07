@@ -74,11 +74,50 @@ public class PawnMoverNetwork : MonoBehaviour
         {
             UnselectPawn();
         }
+
         lastClickedPawn = pawn;
         AddPawnSelection();
-        // GameAudio.PlayButtonClickSound();
+
+        // Call RPC to notify other clients about the pawn selection
+        photonView.RPC(nameof(RPC_SelectPawn), RpcTarget.Others, pawn.GetComponent<PhotonView>().ViewID);
+
+        // Play button click sound on the local client
         ManagerHandler.Instance.audioManager.ButtonClicked();
     }
+
+    [PunRPC]
+    private void RPC_SelectPawn(int pawnViewID)
+    {
+        GameObject pawn = PhotonView.Find(pawnViewID).gameObject;
+        if (pawn != null)
+        {
+            if (lastClickedPawn != null)
+            {
+                UnselectPawn();
+            }
+            lastClickedPawn = pawn;
+            AddPawnSelection();
+        }
+    }
+
+
+    //public void SelectPawn(GameObject pawn)
+    //{
+    //    if (lastClickedPawn != null)
+    //    {
+    //        UnselectPawn();
+    //    }
+
+    //    lastClickedPawn = pawn;
+    //    AddPawnSelection();
+
+    //    // Call RPC to notify other clients about the pawn selection
+    //    photonView.RPC("RPC_SelectPawn", RpcTarget.Others, pawn.GetComponent<PhotonView>().ViewID);
+
+    //    // Play button click sound on the local client
+    //    ManagerHandler.Instance.audioManager.ButtonClicked();
+    //}
+
 
     private void AddPawnSelection()
     {
@@ -118,24 +157,46 @@ public class PawnMoverNetwork : MonoBehaviour
 
     public void TileClicked(GameObject tile)
     {
-        //TODO: Add available moves highlight.
         if (!CanTileBeClicked())
         {
-            ///////...........ITS Work only when u click on wrong Block.................//
+            // It's only working when you click on the wrong block
             return;
         }
         lastClickedTile = tile;
 
+        // Call RPC to notify other clients about the tile click
+        photonView.RPC(nameof(RPC_TileClicked), RpcTarget.Others, tile.GetComponent<PhotonView>().ViewID);
+
         if (IsMoveNoncapturingAndValid())
         {
             MovePawn();
-
         }
         else if (IsMoveCapturingAndValid())
         {
             CapturePawn();
         }
     }
+
+
+    [PunRPC]
+    private void RPC_TileClicked(int tileViewID)
+    {
+        GameObject tile = PhotonView.Find(tileViewID).gameObject;
+        if (tile != null)
+        {
+            lastClickedTile = tile;
+
+            if (IsMoveNoncapturingAndValid())
+            {
+                MovePawn();
+            }
+            else if (IsMoveCapturingAndValid())
+            {
+                CapturePawn();
+            }
+        }
+    }
+
 
     private bool CanTileBeClicked()
     {
@@ -157,15 +218,15 @@ public class PawnMoverNetwork : MonoBehaviour
     }
     public void MovePawn()
     {
-        photonView.RPC(nameof(MovePawnRPC), RpcTarget.AllBuffered);
-    }
-    [PunRPC]
-    private void MovePawnRPC()
-    {
         //SendMoveToCPU();
         ChangeMovedPawnParent();
         StartPawnMoveAnimation();
         RemoveSelection();
+    }
+    [PunRPC]
+    private void MovePawnRPC()
+    {
+        
         // StartCoroutine(AnimatePawnMove());
     }
     public void StartPawnMoveAnimation()

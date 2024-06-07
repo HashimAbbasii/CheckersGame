@@ -12,7 +12,7 @@ public class TileClickDetectorNetwork : MonoBehaviour
 
     private void Start()
     {
-        pawnMover = GetComponentInParent<PawnMoverNetwork>();
+        pawnMover = GameRuleManagerNetwork.Instance.networkScriptHandler.pawnMoverNetwork;
     }
 
     public void ChildPawnClicked()

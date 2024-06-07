@@ -32,11 +32,27 @@ public class PawnPropertiesNetwork : MonoBehaviour, IPawnProperties
         //GetComponent<Renderer>().material = (PawnColor)photonView.InstantiationData[2] == PawnColor.Black ? new Material("White") : new Material("Black");
         //GetComponent<IPawnProperties>().PawnColor = (PawnColor)photonView.InstantiationData[2];
 
+        var tileTransform = GameRuleManagerNetwork.Instance.networkScriptHandler.tileGetterNetwork.GetTile((int)photonView.InstantiationData[0], (int)photonView.InstantiationData[1]).transform;
+
+        transform.SetParent(tileTransform);
+        transform.localPosition= Vector3.zero;
+        transform.localRotation= Quaternion.identity;
+
         GetComponent<Renderer>().material = (PawnColor)photonView.InstantiationData[2] == PawnColor.Black ? GameRuleManagerNetwork.Instance.networkScriptHandler.pawnsGeneratorNetwork.WhiteMaterial : GameRuleManagerNetwork.Instance.networkScriptHandler.pawnsGeneratorNetwork.BlackMaterial;
+
         GetComponent<IPawnProperties>().PawnColor = (PawnColor)photonView.InstantiationData[2];
 
-        var tileTransform = GameRuleManagerNetwork.Instance.networkScriptHandler.tileGetterNetwork.GetTile((int)photonView.InstantiationData[0], (int)photonView.InstantiationData[1]).transform;
-        transform.SetParent(tileTransform);
+        if ((PawnColor)photonView.InstantiationData[2] == PawnColor.White)
+        {
+            GameRuleManagerNetwork.Instance.networkScriptHandler.turnHandlerNetwork.whitePawns.Add(gameObject);
+            // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+        }
+        else
+        {
+            GameRuleManagerNetwork.Instance.networkScriptHandler.turnHandlerNetwork.blackPawns.Add(gameObject);
+            // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+        }
+
     }
 
     public TileIndex GetTileIndex()
