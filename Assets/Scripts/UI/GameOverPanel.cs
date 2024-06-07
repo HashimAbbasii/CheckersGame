@@ -1,11 +1,12 @@
-﻿using TMPro;
+﻿using Assets.SimpleLocalization.Scripts;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GameOverPanel : MonoBehaviour
 {
     public GameObject Board;
-    public TextMeshProUGUI WinnerText;
+    public LocalizedTextTMP WinnerText;
     public GameAudio GameAudio;
 
     private Animator gameOverPanelAnimator;
@@ -34,7 +35,21 @@ public class GameOverPanel : MonoBehaviour
     public void SetWinnerText(PawnColor winnerPawnColor)
     {
         //Debug.Log("Winner pawn color: " + winnerPawnColor);
-        WinnerText.text = winnerPawnColor.ToString().ToUpper() + " WINS";
+
+        string winner;
+
+        if (winnerPawnColor == PawnColor.Black)
+        {
+            // winner = winnerPawnColor.ToString().ToUpper() + " WINS";
+            winner = "BLACK WINS";
+        }
+        else
+        {
+            winner = "WHITE WINS";
+        }
+
+        WinnerText.LocalizationKey = winner;
+        LanguageManager.OnVariableChanged();
     }
 
     public void DisableBoard()
