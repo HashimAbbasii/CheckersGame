@@ -227,25 +227,30 @@ public class AlwaysOnCanvas : MonoBehaviour
 
     public void OnPointerDown()
     {
+        Debug.Log("OPD");
         ToggleBoolean();
         ToggleBoolFullScreen(isToggle);
     }
 
     public void ToggleBoolean()
     {
+        
         isToggle = !isToggle;
+        Debug.Log("TB" + isToggle);
     }
 
     public void ToggleBoolFullScreen(bool isToggle)
     {
-
+        Debug.Log("TBFS");
         if (isToggle)
         {
+            Debug.Log("True");
             ManagerHandler.Instance.fullScreenWebGLManager.EnterFullscreen();
             fullScreenBtn.image.sprite = OnFullScreenToggle;
         }
         else
         {
+            Debug.Log("false");
             ManagerHandler.Instance.fullScreenWebGLManager.ExitFullscreen();
             fullScreenBtn.image.sprite = OffFullScreenToggle;
         }
