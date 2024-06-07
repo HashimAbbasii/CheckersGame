@@ -44,12 +44,12 @@ public class PawnMoverNetwork : MonoBehaviour
         if (pawn != lastClickedPawn)
         {
             SelectPawn(pawn);
-
+            //RPC.SP
         }
         else
         {
             UnselectPawn();
-
+            //RPC.USP
         }
     }
 
@@ -157,12 +157,12 @@ public class PawnMoverNetwork : MonoBehaviour
     }
     public void MovePawn()
     {
-        photonView.RPC(nameof(MovePawn), RpcTarget.AllBuffered);
+        photonView.RPC(nameof(MovePawnRPC), RpcTarget.AllBuffered);
     }
     [PunRPC]
     private void MovePawnRPC()
     {
-        SendMoveToCPU();
+        //SendMoveToCPU();
         ChangeMovedPawnParent();
         StartPawnMoveAnimation();
         RemoveSelection();

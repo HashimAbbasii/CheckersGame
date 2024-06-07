@@ -1,8 +1,10 @@
 ﻿using System.Collections;
 using UnityEngine;
+using Photon.Pun;
 
 public class PawnPropertiesNetwork : MonoBehaviour, IPawnProperties
 {
+    public PhotonView photonView;
     public float CrownHeight;
     public float CrownAppearanceSmoothing;
     public float PositionDifferenceTolerance;
@@ -14,6 +16,28 @@ public class PawnPropertiesNetwork : MonoBehaviour, IPawnProperties
     public bool IsKing { get; set; }
 
     private GameObject activePawnSelection;
+
+    private void Awake()
+    {
+        photonView = GetComponent<PhotonView>();
+    }
+
+    private void Start()
+    {
+        //TileGetterNetwork t = new();
+
+        //var tileTransform = t.GetTile((int)photonView.InstantiationData[0], (int)photonView.InstantiationData[1]).transform;
+
+        //transform.SetParent(tileTransform);
+        //GetComponent<Renderer>().material = (PawnColor)photonView.InstantiationData[2] == PawnColor.Black ? new Material("White") : new Material("Black");
+        //GetComponent<IPawnProperties>().PawnColor = (PawnColor)photonView.InstantiationData[2];
+
+        GetComponent<Renderer>().material = (PawnColor)photonView.InstantiationData[2] == PawnColor.Black ? GameRuleManagerNetwork.Instance.networkScriptHandler.pawnsGeneratorNetwork.WhiteMaterial : GameRuleManagerNetwork.Instance.networkScriptHandler.pawnsGeneratorNetwork.BlackMaterial;
+        GetComponent<IPawnProperties>().PawnColor = (PawnColor)photonView.InstantiationData[2];
+
+        var tileTransform = GameRuleManagerNetwork.Instance.networkScriptHandler.tileGetterNetwork.GetTile((int)photonView.InstantiationData[0], (int)photonView.InstantiationData[1]).transform;
+        transform.SetParent(tileTransform);
+    }
 
     public TileIndex GetTileIndex()
     {

@@ -196,6 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fd857f5992fbf84d8fb8733bde47b42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  photonView: {fileID: 0}
   CrownHeight: 0.4
   CrownAppearanceSmoothing: 5
   PositionDifferenceTolerance: 0.01

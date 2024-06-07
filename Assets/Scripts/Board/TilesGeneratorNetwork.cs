@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using Photon.Pun;
+using System.Collections;
 using System.Collections.Generic;
 using System.Xml;
 using UnityEngine;
@@ -73,21 +74,25 @@ public class TilesGeneratorNetwork : MonoBehaviour, ITilesGenerator
 
     private void CreateTile(int columnIndex, int rowIndex)
     {
-        var columnTransform = transform.GetChild(columnIndex);
-        GameObject instantiatedTile = Instantiate(Tile,
-            columnTransform.position + Vector3.forward * rowIndex, Tile.transform.rotation,
-            columnTransform);
-        instantiatedTile.name = "Tile" + rowIndex;
-        if ((columnIndex + rowIndex) % 2 != 0)
-        {
-            instantiatedTile.GetComponent<Renderer>().material = WhiteMaterial;
-        }
-        else
-        {
-            instantiatedTile.GetComponent<Renderer>().material = BlackMaterial;
-           // blackTilesList.Add(instantiatedTile); // Add the black tile to the list
-        }
         
+            var columnTransform = transform.GetChild(columnIndex);
+            GameObject instantiatedTile = Instantiate(Tile,
+                columnTransform.position + Vector3.forward * rowIndex, Tile.transform.rotation, columnTransform);
+        //    instantiatedTile.transform.SetParent(columnTransform);
 
-    }
+
+          instantiatedTile.name = "Tile" + rowIndex;
+            if ((columnIndex + rowIndex) % 2 != 0)
+            {
+                instantiatedTile.GetComponent<Renderer>().material = WhiteMaterial;
+            }
+            else
+            {
+                instantiatedTile.GetComponent<Renderer>().material = BlackMaterial;
+                // blackTilesList.Add(instantiatedTile); // Add the black tile to the list
+            }
+
+
+        }
+    
 }

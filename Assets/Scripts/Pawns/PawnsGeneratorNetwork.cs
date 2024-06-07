@@ -21,8 +21,8 @@ public class PawnsGeneratorNetwork : MonoBehaviour
         boardSize = GetComponent<ITilesGenerator>().BoardSize;
         // if (PlayerPrefs.HasKey("PawnRows"))
         //     PawnRows = PlayerPrefs.GetInt("PawnRows");
-        
-        
+
+
         if (ManagerHandler.Instance.dataManager.PawnRows != 0)
             PawnRows = ManagerHandler.Instance.dataManager.PawnRows;
 
@@ -46,7 +46,7 @@ public class PawnsGeneratorNetwork : MonoBehaviour
         GenerateWhitePawns();
         GenerateBlackPawns();
         // blackPawnsArray = blackPawnsList.ToArray(); // Convert the list to an array
-       // StartCoroutine(BlackFetch());
+        // StartCoroutine(BlackFetch());
     }
 
     private void GenerateWhitePawns()
@@ -71,20 +71,29 @@ public class PawnsGeneratorNetwork : MonoBehaviour
 
     private void GeneratePawn(int columnIndex, int rowIndex, PawnColor pawnColor)
     {
-        Transform tileTransform = tileGetter.GetTile(columnIndex, rowIndex).transform;
-        GameObject instantiatedPawn = PhotonNetwork.Instantiate(Pawn.name, tileTransform.position, Pawn.transform.rotation);
-        instantiatedPawn.transform.SetParent(tileTransform);
-        instantiatedPawn.GetComponent<Renderer>().material = pawnColor == PawnColor.Black ? WhiteMaterial : BlackMaterial;
-        instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
-        if (pawnColor == PawnColor.White)
+        if (PhotonNetwork.IsMasterClient)
         {
-            turnHandler.whitePawns.Add(instantiatedPawn);
-           // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
-        }
-        else
-        {
-            turnHandler.blackPawns.Add(instantiatedPawn);
-           // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+            object[] data = new object[]
+            {
+                columnIndex,
+                rowIndex,
+                pawnColor
+            };
+            Transform tileTransform = tileGetter.GetTile(columnIndex, rowIndex).transform;
+            GameObject instantiatedPawn = PhotonNetwork.Instantiate(Pawn.name, tileTransform.position, Pawn.transform.rotation, 0, data);
+            instantiatedPawn.transform.SetParent(tileTransform);
+            instantiatedPawn.GetComponent<Renderer>().material = pawnColor == PawnColor.Black ? WhiteMaterial : BlackMaterial;
+            instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
+            if (pawnColor == PawnColor.White)
+            {
+                turnHandler.whitePawns.Add(instantiatedPawn);
+                // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+            }
+            else
+            {
+                turnHandler.blackPawns.Add(instantiatedPawn);
+                // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+            }
         }
     }
 }

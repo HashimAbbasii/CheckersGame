@@ -31,6 +31,7 @@ public class GameRuleManagerNetwork : MonoBehaviour
     public bool breakFlowWhenPromoted;
 
     public float gameTime;
+    public NetworkScriptHandler networkScriptHandler;
     
     private void MyAwake()
     {
