@@ -46,32 +46,42 @@ public class MoveCheckerNetwork : MonoBehaviour
     public bool PawnHasCapturingMove(GameObject pawn)
     {
         pawnToCheck = pawn;
+        Debug.Log("Object name"+pawn.gameObject.name);
         TileIndex checkingDirectionInIndex = new TileIndex(1, 1);
+
         if (HasCapturingMoveOnDiagonal(checkingDirectionInIndex))
         {
+            Debug.Log("has captured on diagonal");
             return true;
 
         }
         checkingDirectionInIndex = new TileIndex(-1, 1);
         if (HasCapturingMoveOnDiagonal(checkingDirectionInIndex))
         {
+            Debug.Log("has captured on diagonal 1");
             return true;
 
         }
+
         return false;
     }
 
     private bool HasCapturingMoveOnDiagonal(TileIndex checkingDirectionInIndex)
     {
-
+        var tileIndex=GetFirstTileIndexToCheck(checkingDirectionInIndex);
+        Debug.Log("tile Index"+ tileIndex);
       
         for (var tileIndexToCheck = GetFirstTileIndexToCheck(checkingDirectionInIndex);
             IsIndexValid(tileIndexToCheck);
             tileIndexToCheck += checkingDirectionInIndex)
         {
+            Debug.Log("Loop check");
             var tileToCheck = tileGetter.GetTile(tileIndexToCheck);
             if (pawnMoveValidator.IsCapturingMove(pawnToCheck, tileToCheck))
+            {
+                Debug.Log("FIRST TILE");
                 return true;
+            }
         }
 
         return false;
@@ -80,6 +90,7 @@ public class MoveCheckerNetwork : MonoBehaviour
     private TileIndex GetFirstTileIndexToCheck(TileIndex checkingDirectionInIndex)
     {
         var firstTileIndexToCheck = pawnToCheck.GetComponent<IPawnProperties>().GetTileIndex();
+
         while (IsIndexValid(firstTileIndexToCheck - checkingDirectionInIndex))
         {
             firstTileIndexToCheck -= checkingDirectionInIndex;
@@ -90,6 +101,10 @@ public class MoveCheckerNetwork : MonoBehaviour
 
     private bool IsIndexValid(TileIndex tileIndex)
     {
+        //Debug.Log(tileIndex.Column);
+        //Debug.Log(tileIndex.Row);
+        //Debug.Log(boardSize);
+
         return tileIndex.Column >= 0 && tileIndex.Column < boardSize && tileIndex.Row >= 0 && tileIndex.Row < boardSize;
     }
 

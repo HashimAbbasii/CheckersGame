@@ -49,6 +49,8 @@ MonoBehaviour:
   - MovePawnRPC
   - RPC_SelectPawn
   - RPC_TileClicked
+  - PawnClicked_Rpc
+  - RPC_UnselectPawn
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 1

@@ -49,12 +49,14 @@ public class MoveChecker : MonoBehaviour
         TileIndex checkingDirectionInIndex = new TileIndex(1, 1);
         if (HasCapturingMoveOnDiagonal(checkingDirectionInIndex))
         {
+            Debug.Log("has captured on diagonal");
             return true;
 
         }
         checkingDirectionInIndex = new TileIndex(-1, 1);
         if (HasCapturingMoveOnDiagonal(checkingDirectionInIndex))
         {
+            Debug.Log("has captured on diagonal 1");
             return true;
 
         }
@@ -69,9 +71,13 @@ public class MoveChecker : MonoBehaviour
             IsIndexValid(tileIndexToCheck);
             tileIndexToCheck += checkingDirectionInIndex)
         {
+            Debug.Log("Loop check");
             var tileToCheck = tileGetter.GetTile(tileIndexToCheck);
             if (pawnMoveValidator.IsCapturingMove(pawnToCheck, tileToCheck))
+            {
+                Debug.Log("FIRST TILE");
                 return true;
+            }
         }
 
         return false;

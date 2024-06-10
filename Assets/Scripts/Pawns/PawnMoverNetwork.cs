@@ -31,37 +31,66 @@ public class PawnMoverNetwork : MonoBehaviour
         cpuPlayer = GetComponent<CPUPlayerNetwork>();
     }
 
+
+
     public void PawnClicked(GameObject pawn)
     {
+        int pawnViewID = pawn.GetComponent<PhotonView>().ViewID;
         if ((int)(turnHandler.turn) != int.Parse(PhotonNetwork.NickName)) return;
+        photonView.RPC(nameof(PawnClicked_Rpc), RpcTarget.AllBuffered, pawnViewID);
+    }
+    [PunRPC]
+
+    public void PawnClicked_Rpc(int pawnViewID)
+    {
+        GameObject pawn = PhotonView.Find(pawnViewID).gameObject;
+        //if (pawn == null)
+        //{
+        //    Debug.Log("andhr nahi geya");
+        //    return;
+        //}
+        //else
+        //{
+
+        //    Debug.Log(pawn.gameObject.name);
+        //    return;
+        //}
+      
 
         turnHandler.SetTimerBool(true);
         if (!CanPawnBeSelected(pawn))
         {
+            Debug.Log("Can pawn Select");
             return;
 
         }
         if (pawn != lastClickedPawn)
         {
             SelectPawn(pawn);
+           // photonView.RPC(nameof(RPC_SelectPawn), RpcTarget.AllBuffered, pawnViewID);
             //RPC.SP
         }
         else
         {
             UnselectPawn();
             //RPC.USP
+            //photonView.RPC(nameof(RPC_UnselectPawn), RpcTarget.AllBuffered, pawnViewID);
         }
     }
+
 
     
     private bool CanPawnBeSelected(GameObject pawn)
     {
         PawnColor turn = turnHandler.GetTurn();
+
+        Debug.Log("moveChecker.PawnHasCapturingMove(pawn) " + moveChecker.PawnHasCapturingMove(pawn));
+
         if (isPawnMoving || turn != GetPawnColor(pawn) || isMoveMulticapturing || !moveChecker.PawnHasAnyMove(pawn))
         {
             return false;
         }
-        if (moveChecker.PawnsHaveCapturingMove(turn) &&!moveChecker.PawnHasCapturingMove(pawn))
+        if (moveChecker.PawnsHaveCapturingMove(turn) && !moveChecker.PawnHasCapturingMove(pawn))
         {
             return false;
         }
@@ -79,7 +108,7 @@ public class PawnMoverNetwork : MonoBehaviour
         AddPawnSelection();
 
         // Call RPC to notify other clients about the pawn selection
-        photonView.RPC(nameof(RPC_SelectPawn), RpcTarget.Others, pawn.GetComponent<PhotonView>().ViewID);
+        //photonView.RPC(nameof(RPC_SelectPawn), RpcTarget.Others, pawn.GetComponent<PhotonView>().ViewID);
 
         // Play button click sound on the local client
         ManagerHandler.Instance.audioManager.ButtonClicked();
@@ -99,6 +128,8 @@ public class PawnMoverNetwork : MonoBehaviour
             AddPawnSelection();
         }
     }
+    //[PunRPC]
+
 
 
     //public void SelectPawn(GameObject pawn)
@@ -136,15 +167,23 @@ public class PawnMoverNetwork : MonoBehaviour
         lastClickedPawn.GetComponent<IPawnProperties>().RemovePawnSelection();
     }
 
-    
-    private void RemoveSelection()
+    [PunRPC]
+    private void RPC_UnselectPawn(int pawnViewID)
     {
-        lastClickedPawn.GetComponent<IPawnProperties>().RemovePawnSelection();
+        GameObject pawn = PhotonView.Find(pawnViewID).gameObject;
+        RemoveLastClickedPawnSelection();
+        lastClickedPawn = null;
+        ManagerHandler.Instance.audioManager.ButtonClicked();
     }
-    //private void RemoveLastClickedPawnSelection()
+
+    //private void RemoveSelection()
     //{
     //    lastClickedPawn.GetComponent<IPawnProperties>().RemovePawnSelection();
     //}
+   //private void RemoveLastClickedPawnSelection()
+   // {
+   //    lastClickedPawn.GetComponent<IPawnProperties>().RemovePawnSelection();
+   // }
 
 
 
@@ -165,16 +204,16 @@ public class PawnMoverNetwork : MonoBehaviour
         lastClickedTile = tile;
 
         // Call RPC to notify other clients about the tile click
-        photonView.RPC(nameof(RPC_TileClicked), RpcTarget.Others, tile.GetComponent<PhotonView>().ViewID);
+        photonView.RPC(nameof(RPC_TileClicked), RpcTarget.AllBuffered, tile.GetComponent<PhotonView>().ViewID);
 
-        if (IsMoveNoncapturingAndValid())
-        {
-            MovePawn();
-        }
-        else if (IsMoveCapturingAndValid())
-        {
-            CapturePawn();
-        }
+        //if (IsMoveNoncapturingAndValid())
+        //{
+        //    MovePawn();
+        //}
+        //else if (IsMoveCapturingAndValid())
+        //{
+        //    CapturePawn();
+        //}
     }
 
 
@@ -221,7 +260,7 @@ public class PawnMoverNetwork : MonoBehaviour
         //SendMoveToCPU();
         ChangeMovedPawnParent();
         StartPawnMoveAnimation();
-        RemoveSelection();
+        RemoveLastClickedPawnSelection();
     }
     [PunRPC]
     private void MovePawnRPC()
@@ -332,7 +371,7 @@ public class PawnMoverNetwork : MonoBehaviour
 
     private void CapturePawn()
     {
-        SendMoveToCPU();
+       // SendMoveToCPU();
         ChangeMovedPawnParent();
         StartCoroutine(AnimatePawnCapture());
         RemoveLastClickedPawnSelection();
