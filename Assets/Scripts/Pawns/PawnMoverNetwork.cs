@@ -1,12 +1,14 @@
 ﻿using Photon.Pun;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 
 public class PawnMoverNetwork : MonoBehaviour
 {
     public GameAudio GameAudio;
+   // public List<PlayerScoreNetwork> playerScores = new();
     public float HorizontalMovementSmoothing;
     public float VerticalMovementSmoothing;
     public float PositionDifferenceTolerance;
@@ -21,9 +23,12 @@ public class PawnMoverNetwork : MonoBehaviour
     public bool isPawnMoving;
      private PhotonView photonView;
     private bool isMoveMulticapturing;
+    //public NetworkScore networkScore;
 
+    public static PawnMoverNetwork Instance { get; set; }
     private void Awake()
     {
+        Instance = this;
         pawnMoveValidator = GetComponent<PawnMoveValidatorNetwork>();
         moveChecker = GetComponent<MoveCheckerNetwork>();
         promotionChecker = GetComponent<PromotionCheckerNetwork>();
@@ -60,7 +65,7 @@ public class PawnMoverNetwork : MonoBehaviour
         turnHandler.SetTimerBool(true);
         if (!CanPawnBeSelected(pawn))
         {
-            Debug.Log("Can pawn Select");
+            Debug.Log("Can not select pawn");
             return;
 
         }
@@ -79,12 +84,22 @@ public class PawnMoverNetwork : MonoBehaviour
     }
 
 
-    
+    // public void Start()
+    //{
+    //    PlayerScore playerScore = new();
+    //}
     private bool CanPawnBeSelected(GameObject pawn)
     {
         PawnColor turn = turnHandler.GetTurn();
 
-        Debug.Log("moveChecker.PawnHasCapturingMove(pawn) " + moveChecker.PawnHasCapturingMove(pawn));
+
+        //Debug.Log("isPawnMoving " + isPawnMoving);
+        //Debug.Log("turn " + turn);
+        //Debug.Log("GetPawnColor(pawn) " + GetPawnColor(pawn));
+        //Debug.Log("isMoveMulticapturing " + isMoveMulticapturing);
+        //Debug.Log("moveChecker.PawnHasAnyMove(pawn) " + moveChecker.PawnHasAnyMove(pawn));
+        //Debug.Log("moveChecker.PawnsHaveCapturingMove(turn) " + moveChecker.PawnsHaveCapturingMove(turn));
+        //Debug.Log("moveChecker.PawnHasCapturingMove(pawn) " + moveChecker.PawnHasCapturingMove(pawn));
 
         if (isPawnMoving || turn != GetPawnColor(pawn) || isMoveMulticapturing || !moveChecker.PawnHasAnyMove(pawn))
         {
@@ -204,16 +219,16 @@ public class PawnMoverNetwork : MonoBehaviour
         lastClickedTile = tile;
 
         // Call RPC to notify other clients about the tile click
-        photonView.RPC(nameof(RPC_TileClicked), RpcTarget.AllBuffered, tile.GetComponent<PhotonView>().ViewID);
+        photonView.RPC(nameof(RPC_TileClicked), RpcTarget.Others, tile.GetComponent<PhotonView>().ViewID);
 
-        //if (IsMoveNoncapturingAndValid())
-        //{
-        //    MovePawn();
-        //}
-        //else if (IsMoveCapturingAndValid())
-        //{
-        //    CapturePawn();
-        //}
+        if (IsMoveNoncapturingAndValid())
+        {
+            MovePawn();
+        }
+        else if (IsMoveCapturingAndValid())
+        {
+            CapturePawn();
+        }
     }
 
 
@@ -253,6 +268,11 @@ public class PawnMoverNetwork : MonoBehaviour
     private void Start()
     {
         photonView = GetComponent<PhotonView>();
+        //for (var i = 0; i < 2; i++)
+        //{
+        //    //PlayerScoreNetwork playerScore = new();
+        //    //playerScores.Add(playerScore);
+        //}
 
     }
     public void MovePawn()
@@ -324,11 +344,97 @@ public class PawnMoverNetwork : MonoBehaviour
         StartCoroutine(AnimatePawnMove());
     }
 
+    //[PunRPC]
+
+    //public void MoveScoreUpdateRPCByKing(int playerViewID)
+    //{
+    //    PhotonView.Find(playerViewID).GetComponent<NetworkScore>().MovesByKing++;
+    //}
+    //[PunRPC]
+    //public void KillUpdateRPCByKing(int playerViewID)
+    //{
+    //    PhotonView.Find(playerViewID).GetComponent<NetworkScore>().KillsByKing++;
+    //}
+    //public void KillUpdateRPCByPawn(int playerViewID)
+    //{
+    //    PhotonView.Find(playerViewID).GetComponent<NetworkScore>().KillsByPawn++;
+    //}
+    //[PunRPC]
+    //public void MoveScoreUpdateRPC(int playerViewID)
+    //{
+    //    PhotonView.Find(playerViewID).GetComponent<NetworkScore>().MovesByPawn++;
+    //}
+
+
+
+
+
+
     private IEnumerator AnimatePawnMove()
     {
-        isPawnMoving = true;
+
+        var pawnProperties = lastClickedPawn.GetComponent<IPawnProperties>();
+
+        //NO RPC IN THIS PLACE
+
+        if (turnHandler.GetTurn() == PawnColor.Black)
+        {
+            if (pawnProperties.IsKing)
+            {
+                 NetworkGameManager.Instance.networkPlayers[0].MovesByKing++;
+
+            }
+            else
+            {
+                NetworkGameManager.Instance.networkPlayers[0].MovesByPawn++;
+            }
+        }
+        else
+        {
+            if(pawnProperties.IsKing)
+            {
+
+            NetworkGameManager.Instance.networkPlayers[1].MovesByKing++;
+            }
+            else
+            {
+                NetworkGameManager.Instance.networkPlayers[1].MovesByPawn++;
+            }
+        }
+
+            //if (turnHandler.GetTurn() == PawnColor.Black)
+            //{
+            //    if (pawnProperties.IsKing)
+            //    {
+            //        photonView.RPC(nameof(MoveScoreUpdateRPCByKing), RpcTarget.AllBuffered, NetworkGameManager.Instance.myNetworkPlayer.photonView.ViewID);
+            //        // PawnMoverNetwork.Instance.playerScores[0].MovesByKing++;
+            //    }
+            //    else
+            //    {
+            //        photonView.RPC(nameof(MoveScoreUpdateRPC), RpcTarget.AllBuffered, NetworkScore.Instance.photonView.ViewID);
+            //    }
+
+            //}
+            //else
+            //{
+            //    if (pawnProperties.IsKing)
+            //    {
+            //        photonView.RPC(nameof(MoveScoreUpdateRPCByKing), RpcTarget.AllBuffered, NetworkScore.Instance.photonView.ViewID);
+            //    }
+            //    else
+            //    {
+            //        photonView.RPC(nameof(MoveScoreUpdateRPC), RpcTarget.AllBuffered, NetworkScore.Instance.photonView.ViewID);
+            //    }
+
+            //}
+
+
+            isPawnMoving = true;
         var targetPosition = lastClickedPawn.transform.parent.position;
         yield return MoveHorizontal(targetPosition);
+
+
+
         // promotionChecker.CheckPromotion(lastClickedPawn);
         isPawnMoving = false;
        
@@ -337,6 +443,13 @@ public class PawnMoverNetwork : MonoBehaviour
 
         //GameAudio.PlayPawnSound();
         ManagerHandler.Instance.audioManager.PlayPawnSound();
+    }
+
+    [PunRPC]
+    public void MovesByPawn(int playerViewID)
+    {
+        //PlayerScoreNetwork.Instance.MovesByPawn++;
+       // PhotonView.Find(playerViewID).GetComponent<PlayerScoreNetwork>().MovesByPawn++;
     }
 
     private void EndTurn()
@@ -379,6 +492,43 @@ public class PawnMoverNetwork : MonoBehaviour
 
     private IEnumerator AnimatePawnCapture()
     {
+
+
+        var pawnProperties = lastClickedPawn.GetComponent<IPawnProperties>();
+
+
+        if (turnHandler.GetTurn() == PawnColor.Black)
+        {
+           if (pawnProperties.IsKing)
+          {
+                  NetworkGameManager.Instance.networkPlayers[0].KillsByKing++;
+                //
+                //      photonView.RPC(nameof(KillUpdateRPCByKing), RpcTarget.AllBuffered, NetworkScore.Instance.photonView.ViewID);
+            }
+            else
+           {
+                NetworkGameManager.Instance.networkPlayers[0].KillsByPawn++;
+                //       photonView.RPC(nameof(KillUpdateRPCByPawn), RpcTarget.AllBuffered, NetworkScore.Instance.photonView.ViewID);
+            }
+
+        }
+        else
+        {
+            if (pawnProperties.IsKing)
+           {
+                NetworkGameManager.Instance.networkPlayers[1].KillsByKing++;
+                //        photonView.RPC(nameof(KillUpdateRPCByKing), RpcTarget.AllBuffered, NetworkScore.Instance.photonView.ViewID);
+            }
+            else
+            {
+                NetworkGameManager.Instance.networkPlayers[1].KillsByPawn++;
+                //        photonView.RPC(nameof(KillUpdateRPCByPawn), RpcTarget.AllBuffered, NetworkScore.Instance.photonView.ViewID);
+            }
+
+        }
+
+
+
         isPawnMoving = true;
         yield return DoCaptureMovement();
         RemoveCapturedPawn();
@@ -520,3 +670,169 @@ public class PawnMoverNetwork : MonoBehaviour
         return cpuPlayer != null && cpuPlayer.enabled && GetPawnColor(lastClickedPawn) == PawnColor.White;
     }
 }
+
+
+//[Serializable]
+//public class PlayerScoreNetwork:MonoBehaviour
+//{
+//    public PhotonView photonView;
+//    #region Score
+
+//    private int _score;
+//    private int _movesByKing;
+//    private int _movesByPawn;
+//    private int _killsByKing;
+//    private int _killsByPawn;
+//    private int _promotion;
+//    private int _time;
+//    public static PlayerScoreNetwork Instance;
+//    private void Awake()
+//    {
+//        Instance = this;
+//    }
+
+//    private void Start()
+//    {
+//        photonView=GetComponent<PhotonView>();
+//    }
+//    public int Score
+//    {
+//        get => _score;
+//        set
+//        {
+//            _score = 200 * _killsByKing + 100 * _promotion + 100 * _killsByPawn + 50 * _movesByKing + 25 * _movesByPawn;
+
+//            if (_score < 0) _score = 0;
+
+//            if (PawnMoverNetwork.Instance.turnHandler.GetTurn() == PawnColor.Black)
+//            {
+
+//                GameplayCanvasHandlerNetwork.Instance.scoreTextPausePanel.variableText = _score.ToString();
+//                LanguageManager.OnVariableChanged();
+//                GameplayCanvasHandlerNetwork.Instance.scoreTextGameOverPanel.variableText = _score.ToString();
+//                LanguageManager.OnVariableChanged();
+//                GameplayCanvasHandlerNetwork.Instance.scoreTextYouWinPanel.variableText = _score.ToString();
+//                LanguageManager.OnVariableChanged();
+
+
+//                ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+//                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer1PlayerVsPlayerPausePanel.variableText = _score.ToString();
+//                LanguageManager.OnVariableChanged();
+//                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer1VsPlayerGameOverPausePanel.variableText = _score.ToString();
+//                LanguageManager.OnVariableChanged();
+//                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer1VsPlayerYouWinPausePanel.variableText = _score.ToString();
+//                LanguageManager.OnVariableChanged();
+
+
+//            }
+
+//            else if (PawnMoverNetwork.Instance.turnHandler.GetTurn() == PawnColor.White)
+//            {
+//                ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+//                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2PlayerVsPlayerPausePanel.variableText = _score.ToString();
+//                LanguageManager.OnVariableChanged();
+//                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2VsPlayerGameOverPausePanel.variableText = _score.ToString();
+//                LanguageManager.OnVariableChanged();
+//                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2VsPlayerYouWinPausePanel.variableText = _score.ToString();
+//                LanguageManager.OnVariableChanged();
+//            }
+
+
+
+
+
+//            if (PawnMoverNetwork.Instance.turnHandler.GetTurn() == PawnColor.Black)
+//            {
+//                photonView.RPC(nameof(ScoreUpdate), RpcTarget.AllBuffered);
+//                GameplayCanvasHandlerNetwork.Instance.player0Points.variableText = _score.ToString();
+//                LanguageManager.OnVariableChanged();
+//            }
+
+//            else
+//            {
+//                photonView.RPC(nameof(ScoreUpdate1), RpcTarget.AllBuffered);
+//                GameplayCanvasHandlerNetwork.Instance.player1Points.variableText = _score.ToString();
+//                LanguageManager.OnVariableChanged();
+//            }
+
+
+//        }
+//    }
+
+//    [PunRPC]
+//    public void ScoreUpdate()
+//    {
+//        GameplayCanvasHandlerNetwork.Instance.player0Points.variableText = PawnMoverNetwork.Instance.playerScores[0].Score.ToString();
+//        LanguageManager.OnVariableChanged();
+//    }
+//    [PunRPC]
+
+//    public void ScoreUpdate1()
+//    {
+//        GameplayCanvasHandlerNetwork.Instance.player1Points.variableText = PawnMoverNetwork.Instance.playerScores[1].Score.ToString();
+//        LanguageManager.OnVariableChanged();
+//    }
+//    public int MovesByKing
+//    {
+//        get => _movesByKing;
+//        set
+//        {
+//            _movesByKing = value;
+//            Score++;
+//        }
+//    }
+//    public int MovesByPawn
+//    {
+//        get => _movesByPawn;
+//        set
+//        {
+//            _movesByPawn = value;
+//            Score++;
+//        }
+//    }
+
+//    public int KillsByKing
+//    {
+//        get => _killsByKing;
+//        set
+//        {
+//            _killsByKing = value;
+//            Score++;
+//        }
+//    }
+//    public int KillsByPawn
+//    {
+//        get => _killsByPawn;
+//        set
+//        {
+//            _killsByPawn = value;
+//            Score++;
+//        }
+//    }
+
+//    public int Promotion
+//    {
+//        get => _promotion;
+//        set
+//        {
+//            _promotion = value;
+//            Score++;
+//        }
+//    }
+
+
+//    public int TotalTime
+//    {
+//        get => _time;
+//        set
+//        {
+//            _time = value;
+//            Score++;
+//        }
+//    }
+
+//    #endregion
+//}
+

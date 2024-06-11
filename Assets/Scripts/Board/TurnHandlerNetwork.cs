@@ -146,7 +146,7 @@ public class TurnHandlerNetwork : MonoBehaviour
     {
         turn = turn == PawnColor.Black ? PawnColor.White : PawnColor.Black;
         //.............. Text changer..................//
-      //  TurnTextChanger.ChangeTurnText(turn);
+       TurnTextChanger.ChangeTurnText(turn);
         if (isGameVsCPU && turn == PawnColor.White)
         {
             cpuPlayer.DoCPUMove();

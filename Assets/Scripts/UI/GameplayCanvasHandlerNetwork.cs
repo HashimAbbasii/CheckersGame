@@ -4,9 +4,28 @@ using UnityEngine.SceneManagement;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using Assets.SimpleLocalization.Scripts;
 
 public class GameplayCanvasHandlerNetwork : MonoBehaviour
 {
+    [Header("ScoreTexts")]
+    public LocalizedTextTMP scoreTextPausePanel;
+    public LocalizedTextTMP scoreTextGameOverPanel;
+    public LocalizedTextTMP scoreTextYouWinPanel;
+
+    public LocalizedTextTMP scoreTextPlayer1PlayerVsPlayerPausePanel;
+    public LocalizedTextTMP scoreTextPlayer1VsPlayerGameOverPausePanel;
+    public LocalizedTextTMP scoreTextPlayer1VsPlayerYouWinPausePanel;
+
+    public LocalizedTextTMP scoreTextPlayer2PlayerVsPlayerPausePanel;
+    public LocalizedTextTMP scoreTextPlayer2VsPlayerGameOverPausePanel;
+    public LocalizedTextTMP scoreTextPlayer2VsPlayerYouWinPausePanel;
+
+    [Header("Points")]
+    public LocalizedTextTMP player0Points;
+    public LocalizedTextTMP player1Points;
+
+
     public GameOverPanelNetwork GameOverPanel;
     public GameOverPanelNetwork HumanVsHumanGameOverPanel;
     public GameOverPanelNetwork YouWinPanel;
@@ -18,6 +37,13 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
     public TextMeshProUGUI difficultyLevelPausePanelPanel;
     public TextMeshProUGUI difficultyLevelHvhPanel;
     public TextMeshProUGUI difficultyLevelGameOverPanel;
+
+    [Header("DifficultyGameObjects")]
+    public GameObject pausePanelDifficulty;
+    public GameObject youWinPnaelDifficulty;
+    public GameObject gameOverPnaelDifficulty;
+    public GameObject gameOverHvsHDifficulty;
+
 
     public static GameplayCanvasHandlerNetwork Instance;
 

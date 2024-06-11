@@ -55,7 +55,7 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
         pawn = pawnToCheck;
         targetTile = targetTileToCheck;
         targetTileIndex = targetTile.GetComponent<TilePropertiesNetwork>().GetTileIndex();
-        currentTileIndex = pawn.GetComponent<IPawnProperties>().GetTileIndex();
+        currentTileIndex = pawn.GetComponent<PawnPropertiesNetwork>().GetTileIndex();
         positionDifferenceInIndex = targetTileIndex - currentTileIndex;
     }
 
@@ -66,12 +66,12 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
 
     private bool IsPawnKing()
     {
-        return pawn.GetComponent<IPawnProperties>().IsKing;
+        return pawn.GetComponent<PawnPropertiesNetwork>().IsKing;
     }
 
     private int GetPawnRowMoveDirection()
     {
-        var pawnProperties = pawn.GetComponent<IPawnProperties>();
+        var pawnProperties = pawn.GetComponent<PawnPropertiesNetwork>();
         return pawnProperties.PawnColor == PawnColor.Black ? 1 : -1;
     }
 
@@ -103,15 +103,31 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
         return tileGetter.GetTile(tileIndex).GetComponent<TilePropertiesNetwork>().IsOccupied();
     }
 
-    public bool IsCapturingMove(GameObject pawnToCheck, GameObject targetTileToCheck)
-    {
+    public bool IsCapturingMove(GameObject pawnToCheck, GameObject targetTileToCheck, bool isMyCheck = false)
+    {        
+
         SetValues(pawnToCheck, targetTileToCheck);
+
+        if (isMyCheck)
+        {
+            Debug.Log("Pawn = " + pawnToCheck.GetComponent<PawnPropertiesNetwork>().photonView);
+            Debug.Log("Is not diagonal move = " + !IsMoveDiagonal() + " (F)");
+            Debug.Log("IsTileOccupied = " + IsTileOccupied(targetTileIndex) + " (F)");
+            
+        }
+        
+
         if (!IsMoveDiagonal() || IsTileOccupied(targetTileIndex))
         {
-            // YEAH TAAB CHALY GHA JAAB DIAGONAL MOVE NAHI KAR SAKTA AND TILE OCCUPIED HOON.........//
-            // Debug.Log("YEAH TAAB CHALY GHA JAAB DIAGONAL MOVE NAHI KAR SAKTA AND TILE OCCUPIED HOON");
-            return false;
+             return false;
         }
+
+        if (isMyCheck)
+        {
+            Debug.Log("IsCapturePositionChangeValid = " + IsCapturePositionChangeValid() + " (T)");
+            Debug.Log("IsOpponentsPawnOnOneBeforeTargetTile = " + IsOpponentsPawnOnOneBeforeTargetTile(IsCapturePositionChangeValid(), true) + " (T)");
+        }
+
         return IsCapturePositionChangeValid() && IsOpponentsPawnOnOneBeforeTargetTile();
     }
 
@@ -123,20 +139,32 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
         if (IsPawnKing())
             return Mathf.Abs(positionDifferenceInIndex.Row) == 2;
 
-        if (pawn.GetComponent<IPawnProperties>().PawnColor == PawnColor.Black)
+        if (pawn.GetComponent<PawnPropertiesNetwork>().PawnColor == PawnColor.Black)
             return positionDifferenceInIndex.Row == 2;
         
         return positionDifferenceInIndex.Row == -2;
 
     }
 
-    private bool IsOpponentsPawnOnOneBeforeTargetTile()
+    private bool IsOpponentsPawnOnOneBeforeTargetTile(bool a = false, bool b = false)
     {
         if (!IsPawnOnOneBeforeTargetTile())
+        {
+            if (a == b)
+            {
+                Debug.Log("Exits Here");
+            }
             return false;
+        }
         var potentialPawnToCapture = GetPotentialPawnToCapture();
         if (!IsPawnDifferentColorThanLastClickedPawn(potentialPawnToCapture))
+        {
+            if (a == b)
+            {
+                Debug.Log("Exits There");
+            }
             return false;
+        }
         pawnToCapture = potentialPawnToCapture;
         return true;
     }
@@ -160,8 +188,8 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
 
     private bool IsPawnDifferentColorThanLastClickedPawn(GameObject pawnToCheck)
     {
-        return pawnToCheck.GetComponent<IPawnProperties>().PawnColor !=
-               pawn.GetComponent<IPawnProperties>().PawnColor;
+        return pawnToCheck.GetComponent<PawnPropertiesNetwork>().PawnColor !=
+               pawn.GetComponent<PawnPropertiesNetwork>().PawnColor;
     }
 
     public GameObject GetPawnToCapture()

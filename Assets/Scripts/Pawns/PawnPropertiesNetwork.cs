@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 using Photon.Pun;
+using System;
 
 public class PawnPropertiesNetwork : MonoBehaviour, IPawnProperties
 {
@@ -62,6 +63,18 @@ public class PawnPropertiesNetwork : MonoBehaviour, IPawnProperties
 
     public void PromoteToKing()
     {
+
+        if (PawnColor == PawnColor.Black)
+        {
+              NetworkGameManager.Instance.networkPlayers[0].Promotion++;
+        }
+
+        else
+        {
+            NetworkGameManager.Instance.networkPlayers[1].Promotion++;
+            //PawnMoverNetwork.Instance.playerScores[1].Promotion++;
+        }
+
         IsKing = true;
         CreatePromotionParticles();
         StartCoroutine(AddCrown());
@@ -107,3 +120,6 @@ public class PawnPropertiesNetwork : MonoBehaviour, IPawnProperties
             Destroy(activePawnSelection);
     }
 }
+
+
+

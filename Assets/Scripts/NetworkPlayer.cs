@@ -27,10 +27,155 @@ public class NetworkPlayer : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
+
+    #region Score
+
+    private int _score;
+    private int _movesByKing;
+    private int _movesByPawn;
+    private int _killsByKing;
+    private int _killsByPawn;
+    private int _promotion;
+    private int _time;
+
+    public int Score
     {
-        
+        get => _score;
+        set
+        {
+            _score = 200 * _killsByKing + 100 * _promotion + 100 * _killsByPawn + 50 * _movesByKing + 25 * _movesByPawn;
+
+            if (_score < 0) _score = 0;
+
+            if (PawnMoverNetwork.Instance.turnHandler.GetTurn() == PawnColor.Black)
+            {
+
+                GameplayCanvasHandlerNetwork.Instance.scoreTextPausePanel.variableText = _score.ToString();
+                LanguageManager.OnVariableChanged();
+                GameplayCanvasHandlerNetwork.Instance.scoreTextGameOverPanel.variableText = _score.ToString();
+                LanguageManager.OnVariableChanged();
+                GameplayCanvasHandlerNetwork.Instance.scoreTextYouWinPanel.variableText = _score.ToString();
+                LanguageManager.OnVariableChanged();
+
+
+                ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer1PlayerVsPlayerPausePanel.variableText = _score.ToString();
+                LanguageManager.OnVariableChanged();
+                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer1VsPlayerGameOverPausePanel.variableText = _score.ToString();
+                LanguageManager.OnVariableChanged();
+                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer1VsPlayerYouWinPausePanel.variableText = _score.ToString();
+                LanguageManager.OnVariableChanged();
+
+
+            }
+
+            else if (PawnMoverNetwork.Instance.turnHandler.GetTurn() == PawnColor.White)
+            {
+                ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2PlayerVsPlayerPausePanel.variableText = _score.ToString();
+                LanguageManager.OnVariableChanged();
+                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2VsPlayerGameOverPausePanel.variableText = _score.ToString();
+                LanguageManager.OnVariableChanged();
+                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2VsPlayerYouWinPausePanel.variableText = _score.ToString();
+                LanguageManager.OnVariableChanged();
+            }
+
+
+
+
+
+            if (PawnMoverNetwork.Instance.turnHandler.GetTurn() == PawnColor.Black)
+            {
+                photonView.RPC(nameof(ScoreUpdate), RpcTarget.AllBuffered);
+                //  GameplayCanvasHandlerNetwork.Instance.player0Points.variableText = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+            }
+
+            else
+            {
+                photonView.RPC(nameof(ScoreUpdate1), RpcTarget.AllBuffered);
+                //GameplayCanvasHandlerNetwork.Instance.player1Points.variableText = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+            }
+
+
+        }
     }
-   
+
+    [PunRPC]
+    public void ScoreUpdate()
+    {
+        //GameplayCanvasHandlerNetwork.Instance.player0Points.variableText = networkPlayers[0].Score.ToString();
+        //LanguageManager.OnVariableChanged();
+    }
+    [PunRPC]
+
+    public void ScoreUpdate1()
+    {
+        //GameplayCanvasHandlerNetwork.Instance.player1Points.variableText = networkPlayers[1].Score.ToString();
+        //LanguageManager.OnVariableChanged();
+    }
+    public int MovesByKing
+    {
+        get => _movesByKing;
+        set
+        {
+            _movesByKing = value;
+            Score++;
+        }
+    }
+    public int MovesByPawn
+    {
+        get => _movesByPawn;
+        set
+        {
+            _movesByPawn = value;
+            Score++;
+        }
+    }
+
+    public int KillsByKing
+    {
+        get => _killsByKing;
+        set
+        {
+            _killsByKing = value;
+            Score++;
+        }
+    }
+    public int KillsByPawn
+    {
+        get => _killsByPawn;
+        set
+        {
+            _killsByPawn = value;
+            Score++;
+        }
+    }
+
+    public int Promotion
+    {
+        get => _promotion;
+        set
+        {
+            _promotion = value;
+            Score++;
+        }
+    }
+
+
+    public int TotalTime
+    {
+        get => _time;
+        set
+        {
+            _time = value;
+            Score++;
+        }
+    }
+
+    #endregion
+
 }

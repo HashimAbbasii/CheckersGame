@@ -13,6 +13,7 @@ public class TilesGeneratorNetwork : MonoBehaviour, ITilesGenerator
     public GameObject[] blackTilesArray;
     private List<GameObject> blackTilesList = new List<GameObject>();
     public List<GameObject> newList = new List<GameObject>();
+    
     int[] indicesToFetch = { 8, 9, 10, 11 };
 
     private void Start()

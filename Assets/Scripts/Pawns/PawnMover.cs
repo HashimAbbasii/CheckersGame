@@ -70,6 +70,15 @@ public class PawnMover : MonoBehaviour
     private bool CanPawnBeSelected(GameObject pawn)
     {
         PawnColor turn = turnHandler.GetTurn();
+
+        //Debug.Log("isPawnMoving " + isPawnMoving);
+        //Debug.Log("turn " + turn);
+        //Debug.Log("GetPawnColor(pawn) " + GetPawnColor(pawn));
+        //Debug.Log("isMoveMulticapturing " + isMoveMulticapturing);
+        //Debug.Log("moveChecker.PawnHasAnyMove(pawn) " + moveChecker.PawnHasAnyMove(pawn));
+        //Debug.Log("moveChecker.PawnsHaveCapturingMove(turn) " + moveChecker.PawnsHaveCapturingMove(turn));
+        //Debug.Log("moveChecker.PawnHasCapturingMove(pawn) " + moveChecker.PawnHasCapturingMove(pawn));
+
         if (isPawnMoving || turn != GetPawnColor(pawn) || isMoveMulticapturing || !moveChecker.PawnHasAnyMove(pawn))
         {
             return false;

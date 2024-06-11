@@ -31,34 +31,36 @@ public class MoveCheckerNetwork : MonoBehaviour
 
     public bool PawnsHaveCapturingMove(PawnColor pawnsColor)
     {
-        var pawnsToCheck = pawnsColor == PawnColor.Black ? whitePawns : blackPawns;
+        var pawnsToCheck = pawnsColor == PawnColor.Black ? GameRuleManagerNetwork.Instance.networkScriptHandler.turnHandlerNetwork.whitePawns : GameRuleManagerNetwork.Instance.networkScriptHandler.turnHandlerNetwork.blackPawns;
+
         foreach (var pawn in pawnsToCheck)
         {
             if (pawn == null || !pawn.activeInHierarchy)
                 continue;
-            if (PawnHasCapturingMove(pawn))
+            if (PawnHasCapturingMove(pawn, true))
                 return true;
         }
 
         return false;
     }
 
-    public bool PawnHasCapturingMove(GameObject pawn)
+    public bool PawnHasCapturingMove(GameObject pawn, bool fromLoop = false)
     {
+       
         pawnToCheck = pawn;
-        Debug.Log("Object name"+pawn.gameObject.name);
         TileIndex checkingDirectionInIndex = new TileIndex(1, 1);
 
-        if (HasCapturingMoveOnDiagonal(checkingDirectionInIndex))
+        if (HasCapturingMoveOnDiagonal(checkingDirectionInIndex, fromLoop))
         {
-            Debug.Log("has captured on diagonal");
+            //Debug.Log("has captured on diagonal 0");
             return true;
 
         }
+
         checkingDirectionInIndex = new TileIndex(-1, 1);
-        if (HasCapturingMoveOnDiagonal(checkingDirectionInIndex))
+        if (HasCapturingMoveOnDiagonal(checkingDirectionInIndex, fromLoop))
         {
-            Debug.Log("has captured on diagonal 1");
+            //Debug.Log("has captured on diagonal 1");
             return true;
 
         }
@@ -66,20 +68,18 @@ public class MoveCheckerNetwork : MonoBehaviour
         return false;
     }
 
-    private bool HasCapturingMoveOnDiagonal(TileIndex checkingDirectionInIndex)
+    private bool HasCapturingMoveOnDiagonal(TileIndex checkingDirectionInIndex, bool fromLoop = false)
     {
-        var tileIndex=GetFirstTileIndexToCheck(checkingDirectionInIndex);
-        Debug.Log("tile Index"+ tileIndex);
-      
+        var tileIndex = GetFirstTileIndexToCheck(checkingDirectionInIndex);
+
         for (var tileIndexToCheck = GetFirstTileIndexToCheck(checkingDirectionInIndex);
             IsIndexValid(tileIndexToCheck);
             tileIndexToCheck += checkingDirectionInIndex)
         {
-            Debug.Log("Loop check");
             var tileToCheck = tileGetter.GetTile(tileIndexToCheck);
-            if (pawnMoveValidator.IsCapturingMove(pawnToCheck, tileToCheck))
+
+            if (pawnMoveValidator.IsCapturingMove(pawnToCheck, tileToCheck, true))
             {
-                Debug.Log("FIRST TILE");
                 return true;
             }
         }
