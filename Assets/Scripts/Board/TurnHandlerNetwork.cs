@@ -120,8 +120,8 @@ public class TurnHandlerNetwork : MonoBehaviour
         if (timer < 0) timer = 0; // Clamp timer to zero\
         int minutes = Mathf.FloorToInt(timer / 60);
         int seconds = Mathf.FloorToInt(timer % 60);
-        Debug.Log(minutes);
-        Debug.Log(seconds);
+        //Debug.Log(minutes);
+        //Debug.Log(seconds);
         timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
     }
 

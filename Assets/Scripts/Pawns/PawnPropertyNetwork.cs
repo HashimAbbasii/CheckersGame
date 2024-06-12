@@ -19,7 +19,7 @@ public class PawnPropertyNetwork : MonoBehaviourPunCallbacks, IPawnProperties
 
     public TileIndex GetTileIndex()
     {
-        return GetComponentInParent<TileProperties>().GetTileIndex();
+        return GetComponentInParent<TilePropertiesNetwork>().GetTileIndex();
     }
 
     public void PromoteToKing()

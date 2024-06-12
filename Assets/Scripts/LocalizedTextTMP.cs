@@ -64,7 +64,7 @@ namespace Assets.SimpleLocalization.Scripts
         {
             if  (ManagerHandler.Instance.gameManager.languageManager.LanguageEnum == LanguageEnumerated.Arabic)
             {
-                Debug.Log("Arabic");
+                //Debug.Log("Arabic");
                 if (TryGetComponent<FixLocalizedText>(out var flt))
                 {
                     _tmpText.font = ManagerHandler.Instance.gameManager.languageManager.arabicFont;
@@ -83,16 +83,16 @@ namespace Assets.SimpleLocalization.Scripts
                         _tmpText.font = ManagerHandler.Instance.gameManager.languageManager.headingFont;
                         _tmpText.fontMaterial = ManagerHandler.Instance.gameManager.languageManager.headingMaterial;
                         _tmpText.color = textColor;
-                        Debug.Log("1");
+                        //Debug.Log("1");
                         break;
                     case TextTypes.Button:
                         _tmpText.font = ManagerHandler.Instance.gameManager.languageManager.buttonFont;
                         _tmpText.fontMaterial = ManagerHandler.Instance.gameManager.languageManager.buttonMaterial;
                         _tmpText.color = textColor;
-                        Debug.Log("2");
+                        //Debug.Log("2");
                         break;
                     case TextTypes.Normal:
-                        Debug.Log(_tmpText);
+                        //Debug.Log(_tmpText);
                         _tmpText.font = ManagerHandler.Instance.gameManager.languageManager.normalFont;
                         _tmpText.fontMaterial = ManagerHandler.Instance.gameManager.languageManager.normalMaterial;
                         _tmpText.color = textColor;

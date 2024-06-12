@@ -55,7 +55,7 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
         pawn = pawnToCheck;
         targetTile = targetTileToCheck;
         targetTileIndex = targetTile.GetComponent<TilePropertiesNetwork>().GetTileIndex();
-        currentTileIndex = pawn.GetComponent<PawnPropertiesNetwork>().GetTileIndex();
+        currentTileIndex = pawn.GetComponent<IPawnProperties>().GetTileIndex();
         positionDifferenceInIndex = targetTileIndex - currentTileIndex;
     }
 
@@ -66,12 +66,12 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
 
     private bool IsPawnKing()
     {
-        return pawn.GetComponent<PawnPropertiesNetwork>().IsKing;
+        return pawn.GetComponent<IPawnProperties>().IsKing;
     }
 
     private int GetPawnRowMoveDirection()
     {
-        var pawnProperties = pawn.GetComponent<PawnPropertiesNetwork>();
+        var pawnProperties = pawn.GetComponent<IPawnProperties>();
         return pawnProperties.PawnColor == PawnColor.Black ? 1 : -1;
     }
 
@@ -110,9 +110,9 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
 
         if (isMyCheck)
         {
-            Debug.Log("Pawn = " + pawnToCheck.GetComponent<PawnPropertiesNetwork>().photonView);
-            Debug.Log("Is not diagonal move = " + !IsMoveDiagonal() + " (F)");
-            Debug.Log("IsTileOccupied = " + IsTileOccupied(targetTileIndex) + " (F)");
+            //Debug.Log("Pawn = " + pawnToCheck.GetComponent<PawnPropertiesNetwork>().photonView);
+            //Debug.Log("Is not diagonal move = " + !IsMoveDiagonal() + " (F)");
+            //Debug.Log("IsTileOccupied = " + IsTileOccupied(targetTileIndex) + " (F)");
             
         }
         
@@ -124,8 +124,8 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
 
         if (isMyCheck)
         {
-            Debug.Log("IsCapturePositionChangeValid = " + IsCapturePositionChangeValid() + " (T)");
-            Debug.Log("IsOpponentsPawnOnOneBeforeTargetTile = " + IsOpponentsPawnOnOneBeforeTargetTile(IsCapturePositionChangeValid(), true) + " (T)");
+            //Debug.Log("IsCapturePositionChangeValid = " + IsCapturePositionChangeValid() + " (T)");
+            //Debug.Log("IsOpponentsPawnOnOneBeforeTargetTile = " + IsOpponentsPawnOnOneBeforeTargetTile(IsCapturePositionChangeValid(), true) + " (T)");
         }
 
         return IsCapturePositionChangeValid() && IsOpponentsPawnOnOneBeforeTargetTile();
@@ -139,7 +139,7 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
         if (IsPawnKing())
             return Mathf.Abs(positionDifferenceInIndex.Row) == 2;
 
-        if (pawn.GetComponent<PawnPropertiesNetwork>().PawnColor == PawnColor.Black)
+        if (pawn.GetComponent<IPawnProperties>().PawnColor == PawnColor.Black)
             return positionDifferenceInIndex.Row == 2;
         
         return positionDifferenceInIndex.Row == -2;
@@ -152,7 +152,7 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
         {
             if (a == b)
             {
-                Debug.Log("Exits Here");
+                //Debug.Log("Exits Here");
             }
             return false;
         }
@@ -161,7 +161,7 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
         {
             if (a == b)
             {
-                Debug.Log("Exits There");
+                //Debug.Log("Exits There");
             }
             return false;
         }
@@ -188,8 +188,8 @@ public class PawnMoveValidatorNetwork : MonoBehaviour
 
     private bool IsPawnDifferentColorThanLastClickedPawn(GameObject pawnToCheck)
     {
-        return pawnToCheck.GetComponent<PawnPropertiesNetwork>().PawnColor !=
-               pawn.GetComponent<PawnPropertiesNetwork>().PawnColor;
+        return pawnToCheck.GetComponent<IPawnProperties>().PawnColor !=
+               pawn.GetComponent<IPawnProperties>().PawnColor;
     }
 
     public GameObject GetPawnToCapture()
