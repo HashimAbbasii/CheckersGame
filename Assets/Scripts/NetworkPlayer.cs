@@ -88,14 +88,19 @@ public class NetworkPlayer : MonoBehaviour
 
             if (PawnMoverNetwork.Instance.turnHandler.GetTurn() == PawnColor.Black)
             {
-                photonView.RPC(nameof(ScoreUpdate), RpcTarget.AllBuffered);
+                //photonView.RPC(nameof(ScoreUpdate), RpcTarget.AllBuffered);
                 //  GameplayCanvasHandlerNetwork.Instance.player0Points.variableText = _score.ToString();
-                //LanguageManager.OnVariableChanged();
+                Debug.Log("Score" + _score);
+               NetworkGameManager.Instance.player0text.text=_score.ToString();
+                LanguageManager.OnVariableChanged();
             }
 
             else
             {
-                photonView.RPC(nameof(ScoreUpdate1), RpcTarget.AllBuffered);
+                Debug.Log("Score1" + _score);
+                //photonView.RPC(nameof(ScoreUpdate1), RpcTarget.AllBuffered);
+                NetworkGameManager.Instance.player1text.text = _score.ToString();
+                LanguageManager.OnVariableChanged();
                 //GameplayCanvasHandlerNetwork.Instance.player1Points.variableText = _score.ToString();
                 //LanguageManager.OnVariableChanged();
             }

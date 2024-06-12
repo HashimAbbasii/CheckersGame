@@ -3809,6 +3809,9 @@ MonoBehaviour:
   RoomList: {fileID: 1007082654}
   lobbyInputField: {fileID: 118109450}
   createRoomInputField: {fileID: 1621508266}
+  userName: {fileID: 118109450}
+  InputLogin: {fileID: 1992971097}
+  CreateRoomButton: {fileID: 547533666}
   fullScreenWebGLManager: {fileID: 193921762}
 --- !u!114 &193921762
 MonoBehaviour:
@@ -25972,7 +25975,7 @@ MonoBehaviour:
   gameRules: 0
   menuScene:
     m_SceneAsset: {fileID: 102900000, guid: f9410eb253452294ba2376414eb5f175, type: 3}
-    m_SceneName: Menu
+    m_SceneName: mENU
   offlineScene:
     m_SceneAsset: {fileID: 102900000, guid: 04cbaba045a594849a999417d1805e2b, type: 3}
     m_SceneName: OfflineGameplay
@@ -32424,7 +32427,7 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
-          m_FloatArgument: 15
+          m_FloatArgument: 45
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2

@@ -8,6 +8,8 @@ using Photon.Pun.Demo.PunBasics;
 
 public class NetworkGameManager : MonoBehaviour
 {
+    public TextMeshProUGUI player0text;
+    public TextMeshProUGUI player1text;
     private PhotonView photonView;
     [SerializeField] private GameObject playerPrefab;
     public NetworkPlayer myNetworkPlayer;

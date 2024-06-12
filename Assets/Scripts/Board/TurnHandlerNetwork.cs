@@ -2,11 +2,16 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using DG.Tweening;
+using UnityEngine.UIElements;
 
 public class TurnHandlerNetwork : MonoBehaviour
 {
+    public TextMeshProUGUI blackTimerText;
+    public TextMeshProUGUI whiteTimerText;
     public PawnColor StartingPawnColor;
     public TurnTextChangerNetwork TurnTextChanger;
     public GameplayCanvasHandlerNetwork gameplayCanvasHandler;
@@ -40,6 +45,7 @@ public class TurnHandlerNetwork : MonoBehaviour
     
     private void Awake()
     {
+        //Debug.Log("black time"+blackTime)
         turn = StartingPawnColor;
         
         isGameVsCPU = ManagerHandler.Instance.dataManager.vsAI;
@@ -71,14 +77,25 @@ public class TurnHandlerNetwork : MonoBehaviour
 
     private void TimerDown()
     {
+        //if (turn == PawnColor.Black)
+        //{
+        //    blackTimerText.transform.DOScale(Vector3.zero, 0.5f);
+        //    whiteTimerText.transform.DOScale(Vector3.one, 0.5f); 
+        //}
+        //else
+        //{
+        //    whiteTimerText.transform.DOScale(Vector3.zero, 0.5f);
+        //    blackTimerText.transform.DOScale(Vector3.one, 0.5f);// Scale to 1
+        //}
         // if (WhiteTime < -1 || BlackTime < -1) return;
-        
+
         switch (turn)
         {
             case PawnColor.Black:
             {
                 BlackTime -= Time.deltaTime;
-                if (BlackTime is <= 0 and > -1)
+                    UpdateTimerUI(blackTimerText, BlackTime);
+                    if (BlackTime is <= 0 and > -1)
                 {
                     EndGame(PawnColor.White);
                 }
@@ -88,7 +105,8 @@ public class TurnHandlerNetwork : MonoBehaviour
             case PawnColor.White:
             {
                 WhiteTime -= Time.deltaTime;
-                if (WhiteTime is <= 0 and > -1)
+                UpdateTimerUI(whiteTimerText, WhiteTime);
+                    if (WhiteTime is <= 0 and > -1)
                 {
                     EndGame(PawnColor.Black);
                 }
@@ -97,7 +115,16 @@ public class TurnHandlerNetwork : MonoBehaviour
             }
         }
     }
-    
+    private void UpdateTimerUI(TextMeshProUGUI timerText, float timer)
+    {
+        if (timer < 0) timer = 0; // Clamp timer to zero\
+        int minutes = Mathf.FloorToInt(timer / 60);
+        int seconds = Mathf.FloorToInt(timer % 60);
+        Debug.Log(minutes);
+        Debug.Log(seconds);
+        timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+    }
+
     IEnumerator IsGameVsCpu()
     {
         yield return new WaitForSecondsRealtime(1.5f);

@@ -10,6 +10,7 @@ using System.Security.Cryptography;
 using Assets.SimpleLocalization.Scripts;
 using System.Threading;
 using Photon.Pun;
+using WebSocketSharp;
 
 
 public class MainSceneCanvasManager : MonoBehaviour
@@ -43,6 +44,11 @@ public class MainSceneCanvasManager : MonoBehaviour
    [Header("OnlinePlayInputFields")]
     public InputField lobbyInputField;
     public InputField createRoomInputField;
+
+    [Header("Input Field")]
+    public InputField userName;
+    public Button InputLogin;
+    public Button CreateRoomButton;
     
 
 
@@ -62,14 +68,33 @@ public class MainSceneCanvasManager : MonoBehaviour
     }
 
 #endif
-   
+
 
     // public void Play(bool vsCPU)
     // {
     //     TitleScreenAnimator.SetTrigger("PlayGame");
     //     PlayerPrefs.SetInt("VsCPU", vsCPU ? 1 : 0);
     // }
-
+    private void Update()
+    {
+        if (string.IsNullOrEmpty(userName.text))
+        {
+            InputLogin.interactable = false;
+        }
+        else
+        {
+            InputLogin.interactable = true;
+        }
+        if (string.IsNullOrEmpty(createRoomInputField.text))
+        {
+            CreateRoomButton.interactable = false;
+        }
+        else
+        {
+            CreateRoomButton.interactable = true;
+        }
+    }
+    
     public void RoomListButtonClick()
     {
         ManagerHandler.Instance.audioManager.ButtonClicked();
@@ -164,6 +189,8 @@ public class MainSceneCanvasManager : MonoBehaviour
 #endif
 
         SetAI(false);
+        InputLogin.interactable = false;
+        CreateRoomButton.interactable = false;
 
     }
 
