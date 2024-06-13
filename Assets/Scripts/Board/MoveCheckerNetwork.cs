@@ -31,7 +31,7 @@ public class MoveCheckerNetwork : MonoBehaviour
 
     public bool PawnsHaveCapturingMove(PawnColor pawnsColor)
     {
-        var pawnsToCheck = pawnsColor == PawnColor.Black ? GameRuleManagerNetwork.Instance.networkScriptHandler.turnHandlerNetwork.whitePawns : GameRuleManagerNetwork.Instance.networkScriptHandler.turnHandlerNetwork.blackPawns;
+        var pawnsToCheck = pawnsColor == PawnColor.Black ? GameRuleManagerNetwork.Instance.networkScriptHandler.turnHandlerNetwork.blackPawns : GameRuleManagerNetwork.Instance.networkScriptHandler.turnHandlerNetwork.whitePawns;
 
         foreach (var pawn in pawnsToCheck)
         {

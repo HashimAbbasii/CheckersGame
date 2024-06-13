@@ -71,11 +71,11 @@ public class MoveChecker : MonoBehaviour
             IsIndexValid(tileIndexToCheck);
             tileIndexToCheck += checkingDirectionInIndex)
         {
-            Debug.Log("Loop check");
+           // Debug.Log("Loop check");
             var tileToCheck = tileGetter.GetTile(tileIndexToCheck);
             if (pawnMoveValidator.IsCapturingMove(pawnToCheck, tileToCheck))
             {
-                Debug.Log("FIRST TILE");
+               // Debug.Log("FIRST TILE");
                 return true;
             }
         }

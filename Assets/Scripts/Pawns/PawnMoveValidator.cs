@@ -93,8 +93,29 @@ public class PawnMoveValidator : MonoBehaviour
     
     private TileIndex GetDiagonalMoveDirectionInIndex()
     {
+       
         diagonalMoveDirectionInIndex = new TileIndex(positionDifferenceInIndex.Column / Mathf.Abs(positionDifferenceInIndex.Column), positionDifferenceInIndex.Row / Mathf.Abs(positionDifferenceInIndex.Row));
-        
+
+        //.....................Debug Purpose.......................//
+
+        Debug.Log("positionDifferenceInIndex.Column: " + positionDifferenceInIndex.Column);
+        Debug.Log("positionDifferenceInIndex.Row: " + positionDifferenceInIndex.Row);
+
+        // Step 2: Calculate the values
+        int columnDirection = positionDifferenceInIndex.Column / Mathf.Abs(positionDifferenceInIndex.Column);
+        int rowDirection = positionDifferenceInIndex.Row / Mathf.Abs(positionDifferenceInIndex.Row);
+
+        // Log the calculated values
+        Debug.Log("columnDirection: " + columnDirection);
+        Debug.Log("rowDirection: " + rowDirection);
+
+        // Step 3: Assign and log the final value
+        diagonalMoveDirectionInIndex = new TileIndex(columnDirection, rowDirection);
+        Debug.Log("diagonalMoveDirectionInIndex: (" + diagonalMoveDirectionInIndex.Column + ", " + diagonalMoveDirectionInIndex.Row + ")");
+
+
+
+
         return diagonalMoveDirectionInIndex;
     }
 
@@ -137,6 +158,7 @@ public class PawnMoveValidator : MonoBehaviour
         var potentialPawnToCapture = GetPotentialPawnToCapture();
         if (!IsPawnDifferentColorThanLastClickedPawn(potentialPawnToCapture))
             return false;
+        Debug.Log("Potential pawn to capture " + potentialPawnToCapture);
         pawnToCapture = potentialPawnToCapture;
         return true;
     }
