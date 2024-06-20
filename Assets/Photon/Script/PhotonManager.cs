@@ -297,7 +297,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
 
         foreach (Player p in PhotonNetwork.PlayerList)
         {
-            var playerListItem = Instantiate(playerListItemPrefab, playerListItemParent.transform);
+            var playerListItem = Instantiate(MainSceneCanvasManager.Instance.playerListItemPrefab, MainSceneCanvasManager.Instance. playerListItemParent.transform);
             playerListItem.transform.localPosition = Vector3.zero;
             RectTransform rectTransform = playerListItem.GetComponent<RectTransform>();
             rectTransform.position = Vector2.zero;
@@ -339,7 +339,8 @@ public class PhotonManager : MonoBehaviourPunCallbacks
             var rif = PhotonNetwork.CurrentRoom.Name.Split("|");
             string referenceTextassgn = rif[0];
             // string referenceTextassgn = PhotonNetwork.CurrentRoom.Name;
-            referenceText.text = "" + referenceTextassgn;
+            MainSceneCanvasManager.Instance.refernceText.text = "" + referenceTextassgn;
+            MainSceneCanvasManager.Instance.MainMenu.gameObject.SetActive(false);
         }
         else
         {

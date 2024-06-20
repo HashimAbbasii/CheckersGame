@@ -3807,6 +3807,11 @@ MonoBehaviour:
   InsideRoom: {fileID: 924914238}
   playButton: {fileID: 984073635}
   RoomList: {fileID: 1007082654}
+  MainMenu: {fileID: 549003083}
+  refernceText: {fileID: 670460198}
+  playerListItemPrefab: {fileID: 3546963946586361549, guid: 6ae31aa2794f7b4459d963a006afd3b1,
+    type: 3}
+  playerListItemParent: {fileID: 2139017027}
   lobbyInputField: {fileID: 118109450}
   createRoomInputField: {fileID: 1621508266}
   userName: {fileID: 118109450}

@@ -18,10 +18,11 @@ public class RoomEntry : MonoBehaviour
     {
         joinRoomButton.onClick.AddListener(() =>
         {
-            MainSceneCanvasManager.Instance.RoomList.gameObject.SetActive(false);
+            MainSceneCanvasManager.Instance.MainMenu.gameObject.SetActive(false);
 
             if (PhotonNetwork.InLobby)
             {
+                Debug.Log("Leave Lobby");
                 PhotonNetwork.LeaveLobby();
             }
 

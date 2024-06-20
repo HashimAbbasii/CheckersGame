@@ -38,10 +38,18 @@ public class MainSceneCanvasManager : MonoBehaviour
     public GameObject InsideRoom;
     public GameObject playButton;
     public GameObject RoomList;
+    public GameObject MainMenu;
+
+    [Header("Refernce Text")]
+    public TextMeshProUGUI refernceText;
+
+    [Header("Photon Manager Instance")]
+    public PlayerEntry playerListItemPrefab;
+    public RectTransform playerListItemParent;
 
 
 
-   [Header("OnlinePlayInputFields")]
+    [Header("OnlinePlayInputFields")]
     public InputField lobbyInputField;
     public InputField createRoomInputField;
 
