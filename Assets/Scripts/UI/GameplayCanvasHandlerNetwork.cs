@@ -29,6 +29,8 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
     public GameOverPanelNetwork GameOverPanel;
     public GameOverPanelNetwork HumanVsHumanGameOverPanel;
     public GameOverPanelNetwork YouWinPanel;
+    public GameObject GameOver;
+    public GameObject YouWin;
     public GameObject pausePanel;
     public TimerNetwork timer;
 

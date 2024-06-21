@@ -152,7 +152,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     public void OnLoginClick()
     {
 
-        PhotonNetwork.LocalPlayer.NickName = userNameText.text;
+        PhotonNetwork.LocalPlayer.NickName = MainSceneCanvasManager.Instance.lobbyInputField.text;
         PhotonNetwork.ConnectUsingSettings();
         //ActiveMyPanel(ConnectingPanel.name);
         MainSceneCanvasManager.Instance.ConnectingPanel.gameObject.SetActive(true);
@@ -244,7 +244,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     public void OnClickRoomCreate()
     {
        
-        string roomName = roomNameText.text;
+        string roomName = MainSceneCanvasManager.Instance.createRoomInputField.text;
         if (!string.IsNullOrEmpty(roomName))
         {
             loginButton.interactable = true;

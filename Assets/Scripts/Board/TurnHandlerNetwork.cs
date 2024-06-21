@@ -7,9 +7,11 @@ using UnityEngine;
 using Random = UnityEngine.Random;
 using DG.Tweening;
 using UnityEngine.UIElements;
+using Photon.Pun;
 
 public class TurnHandlerNetwork : MonoBehaviour
 {
+    public PhotonView photonView;
     public TextMeshProUGUI blackTimerText;
     public TextMeshProUGUI whiteTimerText;
     public PawnColor StartingPawnColor;
@@ -241,20 +243,57 @@ public class TurnHandlerNetwork : MonoBehaviour
         gameplayCanvasHandler.DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
         if (!ManagerHandler.Instance.dataManager.vsAI)
         {
-            gameplayCanvasHandler.HumanVsHumanGameOverPanel.gameObject.SetActive(true);
-            gameplayCanvasHandler.GameOverPanel.SetWinnerText(winnerPawnColor);
+          //  gameplayCanvasHandler.HumanVsHumanGameOverPanel.gameObject.SetActive(true);
+           // gameplayCanvasHandler.GameOverPanel.SetWinnerText(winnerPawnColor);
 
             //GameOverPanel.SetWinnerText(winnerPawnColor);
         }
-        else if (winnerPawnColor == PawnColor.Black)
+        if (winnerPawnColor == PawnColor.Black)
         {
-            gameplayCanvasHandler.YouWinPanel.gameObject.SetActive(true);
+            // Show win panel for Black player and game over panel for White player
+            photonView.RPC(nameof(ShowWinPanelBlack), RpcTarget.AllBuffered, (int)winnerPawnColor);
         }
         else
         {
-            gameplayCanvasHandler.GameOverPanel.gameObject.SetActive(true);
+            // Show game over panel for Black player and win panel for White player
+            photonView.RPC(nameof(ShowWinPanelWhite), RpcTarget.AllBuffered, (int)winnerPawnColor);
         }
-        
+
+    }
+
+
+    [PunRPC]
+    public void ShowWinPanelBlack(int isWinner)
+    {
+        var _isWinner = (PawnColor)isWinner;
+        // Check the local player color and show the appropriate panels
+        if (_isWinner == PawnColor.Black)
+        {
+            Debug.Log("Black Turn");
+            gameplayCanvasHandler.YouWin.gameObject.SetActive(true);
+        }
+        else
+        {
+            Debug.Log("Game Over");
+            gameplayCanvasHandler.GameOver.gameObject.SetActive(true);
+        }
+    }
+
+    [PunRPC]
+    public void ShowWinPanelWhite(int isWinner)
+    {
+        // Check the local player color and show the appropriate panels
+        var _isWinner = (PawnColor)isWinner;
+        if (_isWinner == PawnColor.White)
+        {
+            Debug.Log("White Turn");
+            gameplayCanvasHandler.YouWin.gameObject.SetActive(true);
+        }
+        else
+        {
+            Debug.Log("Game Over");
+            gameplayCanvasHandler.GameOver.gameObject.SetActive(true);
+        }
     }
 
     public void Forfeit()
