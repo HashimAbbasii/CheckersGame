@@ -11,8 +11,8 @@ using UnityEngine.SocialPlatforms.Impl;
 public class NetworkPlayer : MonoBehaviour
 {
     public PhotonView photonView;
-    public TextMeshProUGUI player0Text;
-    public TextMeshProUGUI player1Text;
+  //  public TextMeshProUGUI player0Text;
+   // public TextMeshProUGUI player1Text;
 
     public string playerName;
     // Start is called before the first frame update
@@ -78,6 +78,11 @@ public class NetworkPlayer : MonoBehaviour
                 LanguageManager.OnVariableChanged();
                 GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer1VsPlayerYouWinPausePanel.variableText = _score.ToString();
                 LanguageManager.OnVariableChanged();
+                Debug.Log("Score" + _score);
+                //NetworkGameManager.Instance.player0text.text = _score.ToString();
+                photonView.RPC(nameof(UpdatePlayerScore), RpcTarget.AllBuffered);
+                LanguageManager.OnVariableChanged();
+                //  player0Text.text= _score.ToString();
 
 
             }
@@ -91,6 +96,7 @@ public class NetworkPlayer : MonoBehaviour
                 GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2VsPlayerGameOverPausePanel.variableText = _score.ToString();
                 LanguageManager.OnVariableChanged();
                 GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2VsPlayerYouWinPausePanel.variableText = _score.ToString();
+                photonView.RPC(nameof(UpdatePlayerScore1), RpcTarget.AllBuffered);
                 LanguageManager.OnVariableChanged();
             }
 
@@ -100,24 +106,24 @@ public class NetworkPlayer : MonoBehaviour
 
             if (PawnMoverNetwork.Instance.turnHandler.GetTurn() == PawnColor.Black)
             {
-                //photonView.RPC(nameof(ScoreUpdate), RpcTarget.AllBuffered);
-                //  GameplayCanvasHandlerNetwork.Instance.player0Points.variableText = _score.ToString();
-                Debug.Log("Score" + _score);
-                NetworkGameManager.Instance.player0text.text=_score.ToString();
-                LanguageManager.OnVariableChanged();
-                //  player0Text.text= _score.ToString();
-                photonView.RPC(nameof(UpdatePlayerScore), RpcTarget.All);
+                ////photonView.RPC(nameof(ScoreUpdate), RpcTarget.AllBuffered);
+                ////  GameplayCanvasHandlerNetwork.Instance.player0Points.variableText = _score.ToString();
+                //Debug.Log("Score" + _score);
+                //NetworkGameManager.Instance.player0text.text=_score.ToString();
+                //LanguageManager.OnVariableChanged();
+                ////  player0Text.text= _score.ToString();
+                //photonView.RPC(nameof(UpdatePlayerScore), RpcTarget.All);
 
             }
 
             else
             {
-                Debug.Log("Score1" + _score);
-                //photonView.RPC(nameof(ScoreUpdate1), RpcTarget.AllBuffered);
-                NetworkGameManager.Instance.player1text.text = _score.ToString();
-                LanguageManager.OnVariableChanged();
-                //player1Text.text = _score.ToString();
-                photonView.RPC(nameof(UpdatePlayerScore1), RpcTarget.All);
+                //Debug.Log("Score1" + _score);
+                ////photonView.RPC(nameof(ScoreUpdate1), RpcTarget.AllBuffered);
+                //NetworkGameManager.Instance.player1text.text = _score.ToString();
+                //LanguageManager.OnVariableChanged();
+                ////player1Text.text = _score.ToString();
+                //photonView.RPC(nameof(UpdatePlayerScore1), RpcTarget.AllBuffered);
                 //NetworkGameManager.Instance.playerScore[1].text= _score.ToString();
                 //GameplayCanvasHandlerNetwork.Instance.player1Points.variableText = _score.ToString();
                 //LanguageManager.OnVariableChanged();

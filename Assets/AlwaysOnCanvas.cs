@@ -260,6 +260,10 @@ public class AlwaysOnCanvas : MonoBehaviour
     {
         GameplayCanvasHandler.Instance.pauseGame();
     }
+    public void ActivePausePanelNetwork()
+    {
+        GameplayCanvasHandlerNetwork.Instance.pauseGame();
+    }
 
     #endregion
 
