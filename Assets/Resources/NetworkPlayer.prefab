@@ -68,4 +68,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   photonView: {fileID: -80824949140756860}
+  player0Text: {fileID: 0}
+  player1Text: {fileID: 0}
   playerName: 

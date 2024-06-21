@@ -382,6 +382,7 @@ public class PawnMoverNetwork : MonoBehaviour
             if (pawnProperties.IsKing)
             {
                  NetworkGameManager.Instance.networkPlayers[0].MovesByKing++;
+                 //int check = NetworkGameManager.Instance.networkPlayers[0].MovesByKing++;
 
             }
             else

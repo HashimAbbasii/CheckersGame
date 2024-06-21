@@ -2,11 +2,13 @@ using Photon.Pun;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Photon.Pun;
+//using Photon.Pun;
 using TMPro;
 using Photon.Pun.Demo.PunBasics;
+using Photon.Realtime;
+using UnityEngine.SceneManagement;
 
-public class NetworkGameManager : MonoBehaviour
+public class NetworkGameManager : MonoBehaviourPunCallbacks
 {
     public TextMeshProUGUI player0text;
     public TextMeshProUGUI player1text;
@@ -18,6 +20,8 @@ public class NetworkGameManager : MonoBehaviour
     public TextMeshProUGUI player0Name;
     public TextMeshProUGUI player1Name;
     public static NetworkGameManager Instance;
+
+    public TextMeshProUGUI[] playerScore;
     // Start is called before the first frame update
 
 
@@ -85,5 +89,17 @@ public class NetworkGameManager : MonoBehaviour
             CheckHierarchyForPhotonScripts(child);
         }
     }
+    public override void OnDisconnected(DisconnectCause cause)
+    {
+        Debug.Log("Disconnected from server for reason: " + cause.ToString());
+        // Load the main menu scene
+        SceneManager.LoadScene(0);
+    }
+    public override void OnJoinRoomFailed(short returnCode, string message)
+    {
+        Debug.Log("Failed to join room: " + message);
+        SceneManager.LoadScene(0);
+    }
+  
 
 }
