@@ -12,8 +12,8 @@ public class TurnHandler : MonoBehaviour
     public GameplayCanvasHandler gameplayCanvasHandler;
     public AIPawnMover moveAi;
     private PawnColor turn;
-    private int whitePawnCount;
-    private int blackPawnCount;
+    public int whitePawnCount;
+    public int blackPawnCount;
     public bool isGameVsCPU;
     public CPUPlayer cpuPlayer;
     public GameObject boardPlayer;
@@ -27,9 +27,9 @@ public class TurnHandler : MonoBehaviour
 
     public List<GameObject> blackPawns = new();
     public List<GameObject> whitePawns = new();
-    
-    [SerializeField] private Timer _timer; 
-    
+
+    [SerializeField] private Timer _timer;
+
     [field: SerializeField]
     public bool DoCountDown
     { get; private set; }
@@ -37,15 +37,15 @@ public class TurnHandler : MonoBehaviour
     public float BlackTime { get; set; }
     [field: SerializeField]
     public float WhiteTime { get; set; }
-    
+
     private void Awake()
     {
         turn = StartingPawnColor;
-        
+
         isGameVsCPU = ManagerHandler.Instance.dataManager.vsAI;
         BlackTime = GameRuleManager.Instance.gameTime;
         WhiteTime = GameRuleManager.Instance.gameTime;
-        
+
         moveChecker = GetComponent<MoveChecker>();
     }
 
@@ -63,7 +63,7 @@ public class TurnHandler : MonoBehaviour
         DoCountDown = toggle;
         _timer.TimerRunning = toggle;
     }
-    
+
     private void Update()
     {
         if (DoCountDown) TimerDown();
@@ -72,32 +72,32 @@ public class TurnHandler : MonoBehaviour
     private void TimerDown()
     {
         // if (WhiteTime < -1 || BlackTime < -1) return;
-        
+
         switch (turn)
         {
             case PawnColor.Black:
-            {
-                BlackTime -= Time.deltaTime;
-                if (BlackTime is <= 0 and > -1)
                 {
-                    EndGame(PawnColor.White);
-                }
+                    BlackTime -= Time.deltaTime;
+                    if (BlackTime is <= 0 and > -1)
+                    {
+                        EndGame(PawnColor.White);
+                    }
 
-                break;
-            }
+                    break;
+                }
             case PawnColor.White:
-            {
-                WhiteTime -= Time.deltaTime;
-                if (WhiteTime is <= 0 and > -1)
                 {
-                    EndGame(PawnColor.Black);
-                }
+                    WhiteTime -= Time.deltaTime;
+                    if (WhiteTime is <= 0 and > -1)
+                    {
+                        EndGame(PawnColor.Black);
+                    }
 
-                break;
-            }
+                    break;
+                }
         }
     }
-    
+
     IEnumerator IsGameVsCpu()
     {
         yield return new WaitForSecondsRealtime(1.5f);
@@ -111,9 +111,9 @@ public class TurnHandler : MonoBehaviour
     {
         yield return new WaitForSeconds(1);
         pawnsGenerator = boardPlayer.GetComponent<AIPawnsGenerator>();
-        tilesGenerate=boardPlayer.GetComponent<AITilesGenerator>();
+        tilesGenerate = boardPlayer.GetComponent<AITilesGenerator>();
         int randomIndex = Random.Range(0, pawnsGenerator.pawnSelected.Count);
-        moveAi.lastSelectedPawn= pawnsGenerator.pawnSelected[randomIndex];
+        moveAi.lastSelectedPawn = pawnsGenerator.pawnSelected[randomIndex];
         moveValidator.pawn = pawnsGenerator.pawnSelected[randomIndex];
         moveValidator.pawnToCapture = pawnsGenerator.pawnSelected[randomIndex];
 
@@ -162,26 +162,26 @@ public class TurnHandler : MonoBehaviour
         // }
     }
 
-    
+
     private void CheckForfeit()
     {
         bool hasAnyMoves = false;
-        
+
         switch (turn)
         {
             case PawnColor.Black:
                 hasAnyMoves = blackPawns.Any(t => moveChecker.PawnHasAnyMove(t));
                 if (!hasAnyMoves) EndGame(PawnColor.White);
                 break;
-            
+
             case PawnColor.White:
                 hasAnyMoves = whitePawns.Any(t => moveChecker.PawnHasAnyMove(t));
                 if (!hasAnyMoves) EndGame(PawnColor.Black);
                 break;
-            
+
         }
     }
-    
+
     public PawnColor GetTurn()
     {
         return turn;
@@ -207,10 +207,10 @@ public class TurnHandler : MonoBehaviour
 
     private void EndGame(PawnColor winnerPawnColor)
     {
-        SetTimerBool(false);  
+        SetTimerBool(false);
         _timer.PauseTimer(true);
         _timer.DisplayTimeInPanel();
-       
+
         if (!ManagerHandler.Instance.dataManager.vsAI)
         {
             gameplayCanvasHandler.HumanVsHumanGameOverPanel.gameObject.SetActive(true);
@@ -230,7 +230,7 @@ public class TurnHandler : MonoBehaviour
             gameplayCanvasHandler.DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
             gameplayCanvasHandler.GameOverPanel.gameObject.SetActive(true);
         }
-        
+
     }
 
     public void Forfeit()
@@ -241,3 +241,9 @@ public class TurnHandler : MonoBehaviour
             EndGame(PawnColor.Black);
     }
 }
+
+
+
+//........................Testing Purpose.........................//
+
+

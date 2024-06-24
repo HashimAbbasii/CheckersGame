@@ -42,7 +42,7 @@ public class NetworkPlayer : MonoBehaviour
 
     #region Score
 
-    private int _score;
+    public int _score;
     private int _movesByKing;
     private int _movesByPawn;
     private int _killsByKing;
@@ -59,14 +59,25 @@ public class NetworkPlayer : MonoBehaviour
 
             if (_score < 0) _score = 0;
 
+            if (PawnMoverNetwork.Instance.turnHandler.GetTurn()==PawnColor.Black)
+            {
+
+                photonView.RPC(nameof(UpdatePlayerScore), RpcTarget.AllBuffered);
+            }
+            if (PawnMoverNetwork.Instance.turnHandler.GetTurn() == PawnColor.White)
+            {
+
+               photonView.RPC(nameof(UpdatePlayerScore1), RpcTarget.AllBuffered);
+            }
+
             if (PawnMoverNetwork.Instance.turnHandler.GetTurn() == PawnColor.Black)
             {
 
-                GameplayCanvasHandlerNetwork.Instance.scoreTextPausePanel.variableText = _score.ToString();
+                GameplayCanvasHandlerNetwork.Instance.scoreTextPausePanel.variableText = NetworkGameManager.Instance.playerScore[0].text;
                 LanguageManager.OnVariableChanged();
-                GameplayCanvasHandlerNetwork.Instance.scoreTextGameOverPanel.variableText = _score.ToString();
+                GameplayCanvasHandlerNetwork.Instance.scoreTextGameOverPanel.variableText = NetworkGameManager.Instance.playerScore[0].text;
                 LanguageManager.OnVariableChanged();
-                GameplayCanvasHandlerNetwork.Instance.scoreTextYouWinPanel.variableText = _score.ToString();
+                GameplayCanvasHandlerNetwork.Instance.scoreTextYouWinPanel.variableText = NetworkGameManager.Instance.playerScore[0].text;
                 LanguageManager.OnVariableChanged();
 
 
@@ -80,23 +91,23 @@ public class NetworkPlayer : MonoBehaviour
                 LanguageManager.OnVariableChanged();
                 Debug.Log("Score" + _score);
                 //NetworkGameManager.Instance.player0text.text = _score.ToString();
-                photonView.RPC(nameof(UpdatePlayerScore), RpcTarget.AllBuffered);
+              //  photonView.RPC(nameof(UpdatePlayerScore), RpcTarget.AllBuffered);
                 LanguageManager.OnVariableChanged();
                 //  player0Text.text= _score.ToString();
 
 
             }
 
-            else if (PawnMoverNetwork.Instance.turnHandler.GetTurn() == PawnColor.White)
+            if (PawnMoverNetwork.Instance.turnHandler.GetTurn() == PawnColor.White)
             {
                 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2PlayerVsPlayerPausePanel.variableText = _score.ToString();
+                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2PlayerVsPlayerPausePanel.variableText = NetworkGameManager.Instance.playerScore[1].text;
                 LanguageManager.OnVariableChanged();
-                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2VsPlayerGameOverPausePanel.variableText = _score.ToString();
+                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2VsPlayerGameOverPausePanel.variableText = NetworkGameManager.Instance.playerScore[1].text;
                 LanguageManager.OnVariableChanged();
-                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2VsPlayerYouWinPausePanel.variableText = _score.ToString();
-                photonView.RPC(nameof(UpdatePlayerScore1), RpcTarget.AllBuffered);
+                GameplayCanvasHandlerNetwork.Instance.scoreTextPlayer2VsPlayerYouWinPausePanel.variableText = NetworkGameManager.Instance.playerScore[1].text;
+             //   photonView.RPC(nameof(UpdatePlayerScore1), RpcTarget.AllBuffered);
                 LanguageManager.OnVariableChanged();
             }
 

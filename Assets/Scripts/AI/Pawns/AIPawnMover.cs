@@ -93,6 +93,11 @@ public class AIPawnMover : MonoBehaviour
 
     private void ChangePawnParent()
     {
+        if (lastSelectedPawn == null || lastSelectedTile == null)
+        {
+            Debug.LogError("ChangePawnParent: lastSelectedPawn or lastSelectedTile is null.");
+            return;
+        }
         lastSelectedPawn.transform.SetParent(lastSelectedTile.transform);
         lastSelectedPawn.transform.position = lastSelectedPawn.transform.parent.position;
     }

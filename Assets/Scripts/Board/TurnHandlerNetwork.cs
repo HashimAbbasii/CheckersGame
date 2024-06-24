@@ -32,6 +32,10 @@ public class TurnHandlerNetwork : MonoBehaviour
     public MoveCheckerNetwork moveChecker;
     private PawnMoveValidatorNetwork moveValidator;
 
+    [Header("TextMeshProForPanel")]
+    public TextMeshProUGUI gameWinnerScore;
+    public TextMeshProUGUI gameLose;
+
     public List<GameObject> blackPawns = new();
     public List<GameObject> whitePawns = new();
     
@@ -55,6 +59,7 @@ public class TurnHandlerNetwork : MonoBehaviour
         WhiteTime = GameRuleManagerNetwork.Instance.gameTime;
         
         moveChecker = GetComponent<MoveCheckerNetwork>();
+       // Debug.Log("PhotonNetwork"+int.Parse(PhotonNetwork.NickName));
     }
 
     private void Start()
@@ -248,53 +253,87 @@ public class TurnHandlerNetwork : MonoBehaviour
 
             //GameOverPanel.SetWinnerText(winnerPawnColor);
         }
-        if (winnerPawnColor == PawnColor.Black)
+        if ((int)(PawnColor.Black) == int.Parse(PhotonNetwork.NickName))
         {
             // Show win panel for Black player and game over panel for White player
-            photonView.RPC(nameof(ShowWinPanelBlack), RpcTarget.AllBuffered, (int)winnerPawnColor);
+            Debug.Log("BlackWins");
+            photonView.RPC(nameof(ShowEndGamePanel), RpcTarget.AllBuffered, (int)winnerPawnColor);
         }
         else
         {
+            Debug.Log("Else part run karna hain");
             // Show game over panel for Black player and win panel for White player
-            photonView.RPC(nameof(ShowWinPanelWhite), RpcTarget.AllBuffered, (int)winnerPawnColor);
+            photonView.RPC(nameof(ShowEndGamePanel), RpcTarget.AllBuffered, (int)winnerPawnColor);
         }
 
     }
 
 
     [PunRPC]
-    public void ShowWinPanelBlack(int isWinner)
+    public void ShowEndGamePanel(int winnerPawnColor)
     {
-        var _isWinner = (PawnColor)isWinner;
-        // Check the local player color and show the appropriate panels
-        if (_isWinner == PawnColor.Black)
+        
+        var winnerColor = (PawnColor)winnerPawnColor;
+
+        var localPlayerColor = PawnMoverNetwork.Instance.turnHandler.GetTurn();
+        Debug.Log("Winner Color: " + winnerColor);
+        Debug.Log("Local Player Color: " + localPlayerColor);
+
+        if ( (int)winnerColor== int.Parse(PhotonNetwork.NickName))
         {
-            Debug.Log("Black Turn");
+            Debug.Log("You Win Panel for: " + localPlayerColor);
             gameplayCanvasHandler.YouWin.gameObject.SetActive(true);
+            if ((int)winnerColor == 0)
+            {
+                gameWinnerScore.text = NetworkGameManager.Instance.playerScore[0].text;
+            }
+            else
+            {
+                gameWinnerScore.text = NetworkGameManager.Instance.playerScore[1].text;
+
+            }
         }
         else
         {
-            Debug.Log("Game Over");
+            Debug.Log("Game Over Panel for: " + localPlayerColor);
+            if ((int)winnerColor == 0)
+            {
+                gameLose.text = NetworkGameManager.Instance.playerScore[0].text;
+            }
+            else
+            {
+                gameLose.text = NetworkGameManager.Instance.playerScore[1].text;
+
+            }
             gameplayCanvasHandler.GameOver.gameObject.SetActive(true);
         }
     }
 
-    [PunRPC]
-    public void ShowWinPanelWhite(int isWinner)
+    //........................Show Panel For White...............................//
+
+
+    public void ShowEndGamePane1(int winnerPawnColor)
     {
-        // Check the local player color and show the appropriate panels
-        var _isWinner = (PawnColor)isWinner;
-        if (_isWinner == PawnColor.White)
+
+        var winnerColor = (PawnColor)winnerPawnColor;
+
+        var localPlayerColor = PawnMoverNetwork.Instance.turnHandler.GetTurn();
+        Debug.Log("Winner Color: " + winnerColor);
+        Debug.Log("Local Player Color: " + localPlayerColor);
+
+        if (localPlayerColor == winnerColor)
         {
-            Debug.Log("White Turn");
+            Debug.Log("You Win Panel for: " + localPlayerColor);
             gameplayCanvasHandler.YouWin.gameObject.SetActive(true);
         }
         else
         {
-            Debug.Log("Game Over");
+            Debug.Log("Game Over Panel for: " + localPlayerColor);
             gameplayCanvasHandler.GameOver.gameObject.SetActive(true);
         }
     }
+
+
 
     public void Forfeit()
     {

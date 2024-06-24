@@ -13,8 +13,8 @@ public class MoveTreeBuilder : MonoBehaviour
     public TreeNode<Move> moveTree;
     private LinkedList<GameObject> whitePawns = new LinkedList<GameObject>();
     private LinkedList<GameObject> blackPawns = new LinkedList<GameObject>();
-    private int whitePawnsCount;
-    private int blackPawnsCount;
+    public int whitePawnsCount;
+    public int blackPawnsCount;
 
     private void Awake()
     {
