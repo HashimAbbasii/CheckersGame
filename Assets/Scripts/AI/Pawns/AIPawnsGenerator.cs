@@ -10,7 +10,7 @@ public class AIPawnsGenerator : MonoBehaviour
 
     private TileGetter tileGetter;
     private int boardSize;
-    private List<GameObject> blackPawnsList = new List<GameObject>();
+    public List<GameObject> blackPawnsList = new List<GameObject>();
     public List<GameObject> pawnSelected = new List<GameObject>();
 
     private void Awake()
@@ -42,6 +42,7 @@ public class AIPawnsGenerator : MonoBehaviour
         GenerateBlackPawns();
         blackPawnsArray = blackPawnsList.ToArray(); // Convert the list to an array
         StartCoroutine(BlackFetch());
+        
     }
 
     private void GenerateWhitePawns()

@@ -56,7 +56,15 @@ public class TurnHandler : MonoBehaviour
         int pawnRows = GetComponent<PawnsGenerator>().PawnRows;
         whitePawnCount = blackPawnCount = Mathf.CeilToInt(boardSize * pawnRows / 2f);
         cpuPlayer = GetComponent<CPUPlayer>();
+
+        StartCoroutine(IsGameVsCpu());
     }
+
+    //[ContextMenu("Test")]
+    //public void Test()
+    //{
+    //    StartCoroutine(IsGameVsCpu());
+    //}
 
     public void SetTimerBool(bool toggle)
     {
@@ -103,7 +111,7 @@ public class TurnHandler : MonoBehaviour
         yield return new WaitForSecondsRealtime(1.5f);
         if (isGameVsCPU && turn == PawnColor.White)
         {
-            moveAi.MovePawn();
+            //moveAi.MovePawn();
             cpuPlayer.DoCPUMove();
         }
     }

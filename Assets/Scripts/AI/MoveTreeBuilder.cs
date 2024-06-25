@@ -231,8 +231,8 @@ public class MoveTreeBuilder : MonoBehaviour
 
     private Move ChooseOptimalCPUMove()
     {
-        var minimalScore = moveTree.Children.Min(move => move.Value.Score);
-        var moveWithMinimalScore = moveTree.Children.First(move => move.Value.Score == minimalScore);
+        var minimalScore = moveTree.Children.Min(t => t.Value.Score);
+        var moveWithMinimalScore = moveTree.Children.First(t => t.Value.Score == minimalScore);
         return moveWithMinimalScore.Value;
     }
 }

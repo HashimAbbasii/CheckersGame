@@ -22,31 +22,45 @@ public class PawnMover : MonoBehaviour
     public bool isPawnMoving;
     private bool isMoveMulticapturing;
     public GameObject FirstClickTile;
-    private GameObject FirstClickPawn;
-
+    public GameObject FirstClickPawn;
+    public AIPawnMover AIMOVE;
+    public AIPawnsGenerator AIPawnsGenerator;
 
     public static PawnMover Instance { get; set; }
 
     private void Awake()
     {
         Instance = this;
-
+        AIPawnsGenerator=AIPawnsGenerator.GetComponent<AIPawnsGenerator>();
         pawnMoveValidator = GetComponent<PawnMoveValidator>();
         moveChecker = GetComponent<MoveChecker>();
         promotionChecker = GetComponent<PromotionChecker>();
         turnHandler = GetComponent<TurnHandler>();
         cpuPlayer = GetComponent<CPUPlayer>();
+      
+
+
+
     }
 
     private void Start()
     {
+        //AIPawnMover.
         for (var i = 0; i < 2; i++)
         {
             PlayerScore playerScore = new();
             playerScores.Add(playerScore);
         }
-    }
 
+       // StartCoroutine(delayPawn());
+       // IntialMovePawn();
+    }
+    IEnumerator delayPawn()
+    {
+        yield return new WaitForSecondsRealtime(1f);
+        FirstClickPawn = AIPawnsGenerator.pawnSelected[0];
+        IntialMovePawn();
+    }
     public void PawnClicked(GameObject pawn)
     {
         Debug.Log("PAwnClicked");
@@ -126,6 +140,10 @@ public class PawnMover : MonoBehaviour
     {
         lastClickedPawn.GetComponent<IPawnProperties>().RemovePawnSelection();
     }
+    private void RemoveLastClickedPawnSelectionIntial()
+    {
+        FirstClickPawn.GetComponent<IPawnProperties>().RemovePawnSelection();
+    }
 
     private PawnColor GetPawnColor(GameObject pawn)
     {
@@ -175,9 +193,21 @@ public class PawnMover : MonoBehaviour
         RemoveLastClickedPawnSelection();
     }
 
+    public void IntialMovePawn()
+    {
+        SendMoveToCpuIntial();
+        ChangeMovedPawnParentIntial();
+        StartCoroutine(AnimatePawnMoveIntial());
+        RemoveLastClickedPawnSelectionIntial();
+    }
+
     public void IntialAssignment()
     {
+        if (IsMoveNoncapturingAndValid())
+        {
+            MovePawn();
 
+        }
     }
     private void SendMoveToCPU()
     {
@@ -192,7 +222,7 @@ public class PawnMover : MonoBehaviour
     }
     private void SendMoveToCpuIntial()
     {
-        if (!ShouldMoveBeSentToCPU())
+        if (!ShouldMoveBeSentToCPUIntial())
         {
             return;
         }
@@ -205,10 +235,18 @@ public class PawnMover : MonoBehaviour
     {
         return cpuPlayer != null && cpuPlayer.enabled && GetPawnColor(lastClickedPawn) == PawnColor.Black;
     }
+    private bool ShouldMoveBeSentToCPUIntial()
+    {
+        return cpuPlayer != null && cpuPlayer.enabled && GetPawnColor(FirstClickPawn) == PawnColor.Black;
+    }
 
     private void ChangeMovedPawnParent()
     {
         lastClickedPawn.transform.SetParent(lastClickedTile.transform);
+    }
+    private void ChangeMovedPawnParentIntial()
+    {
+        lastClickedPawn.transform.SetParent(FirstClickTile.transform);
     }
 
     private IEnumerator AnimatePawnMove()
@@ -244,6 +282,14 @@ public class PawnMover : MonoBehaviour
 
         }
 
+
+
+
+
+
+
+
+
      
         //////////// ---------------- Move ---------------------- ///////////////////
 
@@ -267,6 +313,72 @@ public class PawnMover : MonoBehaviour
 
     }
 
+
+
+
+    private IEnumerator AnimatePawnMoveIntial()
+    {
+
+        //////////// ---------------- Move ---------------------- ///////////////////
+
+        var pawnProperties = FirstClickPawn.GetComponent<IPawnProperties>();
+
+
+        if (turnHandler.GetTurn() == PawnColor.Black)
+        {
+            if (pawnProperties.IsKing)
+            {
+                PawnMover.Instance.playerScores[0].MovesByKing++;
+            }
+            else
+            {
+                PawnMover.Instance.playerScores[0].MovesByPawn++;
+            }
+
+        }
+        else
+        {
+            if (pawnProperties.IsKing)
+            {
+                PawnMover.Instance.playerScores[1].MovesByKing++;
+            }
+            else
+            {
+                PawnMover.Instance.playerScores[1].MovesByPawn++;
+            }
+
+        }
+
+
+
+
+
+
+
+        //////////// ---------------- Move ---------------------- ///////////////////
+
+
+        isPawnMoving = true;
+        var targetPosition = FirstClickPawn.transform.parent.position;
+        yield return MoveHorizontalIntial(targetPosition);
+        // promotionChecker.CheckPromotion(lastClickedPawn);
+        isPawnMoving = false;
+        PawnMoved(false);
+        // EndTurn();
+
+        //GameAudio.PlayPawnSound();
+        ManagerHandler.Instance.audioManager.PlayPawnSound();
+
+
+
+
+
+
+
+    }
+
+
+
     private void EndTurn()
     {
         lastClickedPawn = null;
@@ -284,6 +396,18 @@ public class PawnMover : MonoBehaviour
             yield return null;
         }
     }
+
+    private IEnumerator MoveHorizontalIntial(Vector3 targetPosition)
+    {
+        var pawnTransform = FirstClickPawn.transform;
+        while (Vector3.Distance(pawnTransform.position, targetPosition) > PositionDifferenceTolerance)
+        {
+            pawnTransform.position = Vector3.Lerp(pawnTransform.position, targetPosition,
+                HorizontalMovementSmoothing * Time.deltaTime);
+            yield return null;
+        }
+    }
+
 
     private bool IsMoveCapturingAndValid()
     {

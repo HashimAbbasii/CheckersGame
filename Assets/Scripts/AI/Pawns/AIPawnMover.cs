@@ -101,7 +101,24 @@ public class AIPawnMover : MonoBehaviour
         lastSelectedPawn.transform.SetParent(lastSelectedTile.transform);
         lastSelectedPawn.transform.position = lastSelectedPawn.transform.parent.position;
     }
+    public void SetparentForBegginer()
+    {
+        var Aiboard=GetComponent<TileGetter>();
+        //var fromTileIndex = new TileIndex(5, 5);
+        
+        //var toTileIndex = new TileIndex(4, 4);
+        //var fromTileClickDetector = tileGetter.GetTile(fromTileIndex).GetComponent<TileClickDetector>();
+        //var toTileClickDetector = tileGetter.GetTile(toTileIndex).GetComponent<TileClickDetector>();
+       // var aiPawn = fromTileIndex.GetComponentInChildren<AIPawnProperties>();
+   //    aiPawn.gameObject.transform.SetParent(toTileIndex.transform);
 
+        var fromTileIndexs=Aiboard.GetTile(5, 5);
+        var toTileIndexs = Aiboard. GetTile(4, 4);
+        var aiPawns = fromTileIndexs.GetComponentInChildren<AIPawnProperties>();
+        aiPawns.gameObject.transform.SetParent(toTileIndexs.transform);
+
+
+    }
     private void DeactivateAndAddCapturedPawn()
     {
         GameObject capturedPawn = pawnMoveValidator.GetPawnToCapture();
