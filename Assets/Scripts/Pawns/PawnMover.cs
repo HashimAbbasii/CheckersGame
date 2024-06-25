@@ -21,6 +21,9 @@ public class PawnMover : MonoBehaviour
     public CPUPlayer cpuPlayer;
     public bool isPawnMoving;
     private bool isMoveMulticapturing;
+    public GameObject FirstClickTile;
+    private GameObject FirstClickPawn;
+
 
     public static PawnMover Instance { get; set; }
 
@@ -172,6 +175,10 @@ public class PawnMover : MonoBehaviour
         RemoveLastClickedPawnSelection();
     }
 
+    public void IntialAssignment()
+    {
+
+    }
     private void SendMoveToCPU()
     {
         if (!ShouldMoveBeSentToCPU())
@@ -183,7 +190,17 @@ public class PawnMover : MonoBehaviour
         var toIndex = lastClickedTile.GetComponent<TileProperties>().GetTileIndex();
         cpuPlayer.DoPlayerMove(new Move(fromIndex, toIndex));
     }
-
+    private void SendMoveToCpuIntial()
+    {
+        if (!ShouldMoveBeSentToCPU())
+        {
+            return;
+        }
+        //....................KHA PAR JANA HAIN AUR KHA SY JANA HAIN.........................//
+        var fromIndex = FirstClickPawn.GetComponent<IPawnProperties>().GetTileIndex();
+        var toIndex = FirstClickTile.GetComponent<TileProperties>().GetTileIndex();
+        cpuPlayer.DoPlayerMove(new Move(fromIndex, toIndex));
+    }
     private bool ShouldMoveBeSentToCPU()
     {
         return cpuPlayer != null && cpuPlayer.enabled && GetPawnColor(lastClickedPawn) == PawnColor.Black;
