@@ -10,7 +10,7 @@ using System.Security.Cryptography;
 using Assets.SimpleLocalization.Scripts;
 using System.Threading;
 using Photon.Pun;
-using WebSocketSharp;
+//using WebSocketSharp;
 
 
 public class MainSceneCanvasManager : MonoBehaviour
@@ -247,7 +247,15 @@ public class MainSceneCanvasManager : MonoBehaviour
     {
         ManagerHandler.Instance.dataManager.SetAI(value);
     }
-    
+    public void BoolSetForHuman()
+    {
+        AlwaysOnCanvas.Instance.HumanMode=true;
+    }
+    public void BoolSetForAi()
+    {
+        AlwaysOnCanvas.Instance.AiMode = true;
+    }
+
     public void Play()
     {
        StartCoroutine(LoadScene());

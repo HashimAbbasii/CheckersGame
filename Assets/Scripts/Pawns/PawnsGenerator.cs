@@ -72,18 +72,78 @@ public class PawnsGenerator : MonoBehaviour
     {
         Transform tileTransform = tileGetter.GetTile(columnIndex, rowIndex).transform;
         GameObject instantiatedPawn = Instantiate(Pawn, tileTransform.position, Pawn.transform.rotation, tileTransform);
-
-        instantiatedPawn.GetComponent<Renderer>().material = pawnColor == PawnColor.Black ? WhiteMaterial : BlackMaterial;
-        instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
-        if (pawnColor == PawnColor.White)
+        if (AlwaysOnCanvas.Instance.AiMode==true)
         {
-            turnHandler.whitePawns.Add(instantiatedPawn);
-           // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+
+        
+        switch (DataManager.Instance.currentMode)
+        {
+
+
+
+            case GameMode.BlackMode:
+                instantiatedPawn.GetComponent<Renderer>().material = pawnColor == PawnColor.Black ? WhiteMaterial : BlackMaterial;
+                instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
+                if (pawnColor == PawnColor.White)
+                {
+                    turnHandler.whitePawns.Add(instantiatedPawn);
+                    // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+                }
+                else
+                {
+                    turnHandler.blackPawns.Add(instantiatedPawn);
+                    // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+                }
+                break;
+
+            case GameMode.WhiteMode:
+                instantiatedPawn.GetComponent<Renderer>().material = pawnColor == PawnColor.Black ? BlackMaterial : WhiteMaterial;
+                instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
+                if (pawnColor == PawnColor.White)
+                {
+                    turnHandler.whitePawns.Add(instantiatedPawn);
+                    // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+                }
+                else
+                {
+                    turnHandler.blackPawns.Add(instantiatedPawn);
+                    // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+                }
+                break;
+            case GameMode.RandomMode:
+
+                instantiatedPawn.GetComponent<Renderer>().material = pawnColor == PawnColor.Black ? BlackMaterial : WhiteMaterial;
+                instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
+                if (pawnColor == PawnColor.White)
+                {
+                    turnHandler.whitePawns.Add(instantiatedPawn);
+                    // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+                }
+                else
+                {
+                    turnHandler.blackPawns.Add(instantiatedPawn);
+                    // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+                }
+
+                break;
+
         }
+    }
         else
         {
-            turnHandler.blackPawns.Add(instantiatedPawn);
-           // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+
+            instantiatedPawn.GetComponent<Renderer>().material = pawnColor == PawnColor.Black ? BlackMaterial : WhiteMaterial;
+            instantiatedPawn.GetComponent<IPawnProperties>().PawnColor = pawnColor;
+            if (pawnColor == PawnColor.White)
+            {
+                turnHandler.whitePawns.Add(instantiatedPawn);
+                // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+            }
+            else
+            {
+                turnHandler.blackPawns.Add(instantiatedPawn);
+                // blackPawnsList.Add(instantiatedPawn); // Add the black pawn to the list
+            }
         }
     }
 }

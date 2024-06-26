@@ -40,7 +40,20 @@ public class TurnHandler : MonoBehaviour
 
     private void Awake()
     {
-        turn = StartingPawnColor;
+
+        if (DataManager.Instance.currentMode == GameMode.WhiteMode)
+        {
+
+          turn = PawnColor.White;
+
+        }
+
+        else if (DataManager.Instance.currentMode == GameMode.WhiteMode)
+        {
+
+            turn = PawnColor.Black;
+
+        }
 
         isGameVsCPU = ManagerHandler.Instance.dataManager.vsAI;
         BlackTime = GameRuleManager.Instance.gameTime;

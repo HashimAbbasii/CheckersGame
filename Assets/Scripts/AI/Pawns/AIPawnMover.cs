@@ -10,6 +10,7 @@ public class AIPawnMover : MonoBehaviour
     public PromotionChecker promotionChecker;
     public TileGetter tileGetter;
     public bool isMoveMulticapturing;
+    public CPUPlayer cpuPlayer;
 
     private void Awake()
     {
@@ -111,9 +112,9 @@ public class AIPawnMover : MonoBehaviour
         //var toTileClickDetector = tileGetter.GetTile(toTileIndex).GetComponent<TileClickDetector>();
        // var aiPawn = fromTileIndex.GetComponentInChildren<AIPawnProperties>();
    //    aiPawn.gameObject.transform.SetParent(toTileIndex.transform);
-
-        var fromTileIndexs=Aiboard.GetTile(5, 5);
-        var toTileIndexs = Aiboard. GetTile(4, 4);
+        
+        var fromTileIndexs=Aiboard.GetTile(cpuPlayer.tileReferenceSave);
+        var toTileIndexs = Aiboard. GetTile(cpuPlayer.tileToReferenceSave);
         var aiPawns = fromTileIndexs.GetComponentInChildren<AIPawnProperties>();
         aiPawns.gameObject.transform.SetParent(toTileIndexs.transform);
 

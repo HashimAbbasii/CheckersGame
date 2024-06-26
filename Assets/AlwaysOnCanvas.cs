@@ -40,6 +40,11 @@ public class AlwaysOnCanvas : MonoBehaviour
     public Button infoBtn;
     public Button pauseBtn;
 
+    [Header("Bool For Ai and Human")]
+
+    public bool HumanMode=false;
+    public bool AiMode=false;
+
 
     private void Awake()
     {
