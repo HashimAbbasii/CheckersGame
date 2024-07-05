@@ -343,7 +343,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     }
     IEnumerator RoomName()
     {
-        yield return new WaitForSecondsRealtime(1.5f);
+        yield return null;
         if (PhotonNetwork.InRoom)
         {
             var rif = PhotonNetwork.CurrentRoom.Name.Split("|");
