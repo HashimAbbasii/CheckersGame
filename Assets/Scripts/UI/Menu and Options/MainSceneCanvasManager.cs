@@ -102,7 +102,23 @@ public class MainSceneCanvasManager : MonoBehaviour
             CreateRoomButton.interactable = true;
         }
     }
-    
+    public void BackFromPlayerList()
+    {
+        ManagerHandler.Instance.photonManager.BackFromPlayerList();
+    }
+    //public void BackFromRoomList()
+    //{
+    //    PhotonManager.BackFromRoomList();
+    //}
+    public void BackFromRoomList()
+    {
+        if (PhotonNetwork.InLobby)
+        {
+            PhotonNetwork.LeaveLobby();
+
+        }
+        //ActiveMyPanel(LobbyPanel.name);
+    }
     public void RoomListButtonClick()
     {
         ManagerHandler.Instance.audioManager.ButtonClicked();

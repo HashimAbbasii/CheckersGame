@@ -50,6 +50,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     public GameObject PlayButton;
     public TextMeshProUGUI referenceText;
     public Button loginButton;
+   // public static PhotonManager Instance;
 
     //public DateTime startingTime;
     public bool multiPlayerMode = false;
@@ -148,6 +149,11 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     //    ActiveMyPanel(Roomlist.name);
     //}
     #region UiMethod
+
+    public void Awake()
+    {
+        
+    }
 
     public void OnLoginClick()
     {
@@ -314,6 +320,10 @@ public class PhotonManager : MonoBehaviourPunCallbacks
             }
             playerListGameObject.Add(p.ActorNumber, playerListItem.gameObject);
             ManagerHandler.Instance.dataManager.playerNames.Add(playerListItem.playerNameText.text);
+            MainSceneCanvasManager.Instance.MainMenu.gameObject.SetActive(false);
+            MainSceneCanvasManager.Instance.RoomList.gameObject.SetActive(false);
+
+
             StartCoroutine(RoomName());
 
         }
