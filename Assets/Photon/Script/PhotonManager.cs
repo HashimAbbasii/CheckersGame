@@ -81,11 +81,18 @@ public class PhotonManager : MonoBehaviourPunCallbacks
 
 
     }
+
+    public override void OnDisconnected(DisconnectCause cause)
+    {
+        Debug.LogError("Disconnected from Photon: " + cause);
+        MainSceneCanvasManager.Instance.ConnectingPanel.gameObject.SetActive(false);
+    }
+
     public GameObject onlinePanel;
 
     public void GameRuleSelection()
     {
-        referenceMode = ManagerHandler.Instance.dataManager.gameRules.ToString();
+        MainSceneCanvasManager.Instance.referenceMode = ManagerHandler.Instance.dataManager.gameRules.ToString();
     }
 
     public override void OnRoomListUpdate(List<RoomInfo> roomList)
@@ -162,7 +169,10 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         PhotonNetwork.ConnectUsingSettings();
         //ActiveMyPanel(ConnectingPanel.name);
         MainSceneCanvasManager.Instance.ConnectingPanel.gameObject.SetActive(true);
-        roomNameText.text = "";
+        //Debug.Log(roomNameText);
+        //Debug.Log(roomNameText.text);
+        //roomNameText.text = "";
+        MainSceneCanvasManager.Instance.roomNameText.text = " ";
         //TNVirtualKeyboard.instance.words = "";
 
 
@@ -253,8 +263,9 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         string roomName = MainSceneCanvasManager.Instance.createRoomInputField.text;
         if (!string.IsNullOrEmpty(roomName))
         {
-            loginButton.interactable = true;
-            roomName = roomName + "|" + Random.Range(100000, 1000000) + "|" + userNameText.text + "|" + referenceTime + "|" + referenceMode;
+            MainSceneCanvasManager.Instance.CreateRoomButton.interactable = true;
+            roomName = roomName + "|" + Random.Range(100000, 1000000) + "|" + MainSceneCanvasManager.Instance.userName.text + "|" +MainSceneCanvasManager.Instance.referenceTime + "|" + MainSceneCanvasManager.Instance.referenceMode;
+            Debug.Log(roomName + "is ");
             //roomNameText.text=roomName;
         }
         else
@@ -271,6 +282,10 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     {
         //base.OnCreatedRoom();
         Debug.Log(PhotonNetwork.CurrentRoom.Name + "is created !");
+    }
+    public override void OnJoinRoomFailed(short returnCode, string message)
+    {
+        Debug.LogError("Failed to join room: " + message);
     }
     public GameObject DestroyPurpose;
     public override void OnJoinedRoom()

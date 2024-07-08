@@ -57,8 +57,11 @@ public class MainSceneCanvasManager : MonoBehaviour
     public InputField userName;
     public Button InputLogin;
     public Button CreateRoomButton;
-    
+    public InputField roomNameText;
 
+    [Header("Timer")]
+    public string referenceMode;
+    public string referenceTime;
 
     public FullscreenWebGLManager fullScreenWebGLManager;
 
@@ -221,6 +224,7 @@ public class MainSceneCanvasManager : MonoBehaviour
     public void SelectGameMode(bool online)
     {
         ManagerHandler.Instance.networkManager.isOnlineGame = online;
+        ManagerHandler.Instance.dataManager.playerNames.Clear();
     }
 
     public void SelectTimeLimit(float value)
@@ -301,7 +305,7 @@ public class MainSceneCanvasManager : MonoBehaviour
         if (ManagerHandler.Instance.networkManager.isOnlineGame)
 
         {
-            ManagerHandler.Instance.dataManager.UserName = ManagerHandler.Instance.photonManager.userNameText.text;
+            ManagerHandler.Instance.dataManager.UserName = MainSceneCanvasManager.Instance.userName.text;
             yield return new WaitForSecondsRealtime(0.5f);
             Debug.Log("Online Mode");
             PhotonNetwork.LoadLevel(2);

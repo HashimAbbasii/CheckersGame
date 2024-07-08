@@ -8,7 +8,7 @@ public class GameTimeSelectorOnline : MonoBehaviour
     {
         MainSceneCanvasManager.Instance.SelectTimeLimit(value);
 
-        ManagerHandler.Instance.photonManager.referenceTime = value.ToString();
+        MainSceneCanvasManager.Instance.referenceTime= value.ToString();
 
         //Create Room
 

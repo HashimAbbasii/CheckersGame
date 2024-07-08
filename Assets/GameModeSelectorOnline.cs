@@ -9,7 +9,7 @@ public class GameModeSelectorOnline : GameModeSelector
 {
     public void PhotonGameRuleSet()
     {
-        ManagerHandler.Instance.photonManager.referenceMode = ManagerHandler.Instance.dataManager.gameRules.ToString();
+       MainSceneCanvasManager.Instance.referenceMode = ManagerHandler.Instance.dataManager.gameRules.ToString();
     }
 
 }

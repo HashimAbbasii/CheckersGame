@@ -8,8 +8,9 @@ using Random = UnityEngine.Random;
 using DG.Tweening;
 using UnityEngine.UIElements;
 using Photon.Pun;
+using Photon.Realtime;
 
-public class TurnHandlerNetwork : MonoBehaviour
+public class TurnHandlerNetwork : MonoBehaviourPunCallbacks
 {
     public PhotonView photonView;
     public TextMeshProUGUI blackTimerText;
@@ -31,6 +32,7 @@ public class TurnHandlerNetwork : MonoBehaviour
     public TileGetterNetwork tileGetter;
     public MoveCheckerNetwork moveChecker;
     private PawnMoveValidatorNetwork moveValidator;
+    public GameObject winnerPanel;
 
     [Header("TextMeshProForPanel")]
     public TextMeshProUGUI gameWinnerScore;
@@ -62,6 +64,10 @@ public class TurnHandlerNetwork : MonoBehaviour
        // Debug.Log("PhotonNetwork"+int.Parse(PhotonNetwork.NickName));
     }
 
+    //............       Load Scene..................//
+
+  
+
     private void Start()
     {
 
@@ -70,13 +76,29 @@ public class TurnHandlerNetwork : MonoBehaviour
         whitePawnCount = blackPawnCount = Mathf.CeilToInt(boardSize * pawnRows / 2f);
         cpuPlayer = GetComponent<CPUPlayerNetwork>();
     }
-
+    public override void OnPlayerLeftRoom(Player otherPlayer)
+    {
+        Debug.Log(otherPlayer.NickName + " has left the room.");
+        ShowWinnerPanel();
+    }
+    public override void OnDisconnected(DisconnectCause cause)
+    {
+        Debug.Log("Disconnected from Photon due to: " + cause.ToString());
+        // Handle disconnection on this side if needed
+    }
     public void SetTimerBool(bool toggle)
     {
         DoCountDown = toggle;
         _timer.TimerRunning = toggle;
     }
-    
+    //................Winner Panel..............................//
+    private void ShowWinnerPanel()
+    {
+        // Activate the winner panel
+        winnerPanel.SetActive(true);
+    }
+
+    //..............Winner Panel..............//
     private void Update()
     {
         if (DoCountDown) TimerDown();

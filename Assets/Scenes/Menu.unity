@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.37311953, g: 0.38074014, b: 0.3587274, a: 1}
+  m_IndirectSpecularColor: {r: 0.44569314, g: 0.49539763, b: 0.5742314, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -3818,6 +3818,9 @@ MonoBehaviour:
   userName: {fileID: 118109450}
   InputLogin: {fileID: 1992971097}
   CreateRoomButton: {fileID: 547533666}
+  roomNameText: {fileID: 1621508266}
+  referenceMode: 
+  referenceTime: 
   fullScreenWebGLManager: {fileID: 193921762}
 --- !u!114 &193921762
 MonoBehaviour:

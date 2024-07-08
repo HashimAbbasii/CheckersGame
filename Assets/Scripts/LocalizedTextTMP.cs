@@ -39,11 +39,11 @@ namespace Assets.SimpleLocalization.Scripts
 
         private void Awake()
         {           
-            Debug.Log(_tmpText);
+            //Debug.Log(_tmpText);
 
             if (_tmpText == null)
                 _tmpText = GetComponent<TMP_Text>();
-            Debug.Log(_tmpText);
+            //Debug.Log(_tmpText);
         }
 
         public void Start()
