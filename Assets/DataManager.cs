@@ -38,6 +38,7 @@ public class DataManager : MonoBehaviour
     public static DataManager Instance;
     public string UserName;
     public List<string> playerNames = new();
+    public GameObject TutorialPanel;
     
     private void Awake()
     {
@@ -45,6 +46,10 @@ public class DataManager : MonoBehaviour
         // Difficulty = 1;
         // BoardSize = 8;
         // PawnRows = 3;
+    }
+    public void TutorialPanelOn()
+    {
+        TutorialPanel.gameObject.SetActive(true);
     }
     private void Start()
     {

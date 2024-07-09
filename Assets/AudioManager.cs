@@ -5,6 +5,7 @@ using UnityEngine.Audio;
 
 public class AudioManager : MonoBehaviour
 {
+    public static AudioManager Instance;
     public int Volume { get; set; }
 
     public AudioSource vfxAudioSource;
@@ -13,7 +14,9 @@ public class AudioManager : MonoBehaviour
 
     private void Awake()
     {
+        Instance = this;
         Volume = 75;
+
     }
    
 
@@ -56,7 +59,13 @@ public class AudioManager : MonoBehaviour
         musicAudioSource.PlayOneShot(gameWin);
     }
 
+    public void StartGame()
+    {
+        //LobbyManager.Instance.StartGame();
+        PlayMenuMusic();
 
+
+    }
     public void GameLost()
     {
         musicAudioSource.PlayOneShot(gameLose);

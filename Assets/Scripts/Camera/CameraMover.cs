@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Runtime.CompilerServices;
+using UnityEngine;
 
 public class CameraMover : MonoBehaviour
 {
@@ -16,14 +17,31 @@ public class CameraMover : MonoBehaviour
     private float maxOffset;
     private float localOffeset;
     private Vector3 localRotation;
+    private AudioSource audioSource;
+    private bool isPlaying = true;
 
     private void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         var tilesGenerator = Board.GetComponent<ITilesGenerator>();
         boardSize = tilesGenerator.BoardSize;
         SetInitialPosition();
         SetInitialRotation();
     }
+
+    public void ToggleAudio()
+    {
+        if (isPlaying)
+        {
+            audioSource.Pause(); // Pause the audio
+        }
+        else
+        {
+            audioSource.Play(); // Play the audio
+        }
+        isPlaying = !isPlaying; // Toggle the state
+    }
+
 
     private void SetInitialPosition()
     {
@@ -48,6 +66,8 @@ public class CameraMover : MonoBehaviour
         ChangePosition();
         ChangeRotation();
     }
+
+
 
     private void GetMouseInput()
     {

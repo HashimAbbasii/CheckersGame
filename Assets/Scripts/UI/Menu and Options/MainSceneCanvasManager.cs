@@ -295,8 +295,20 @@ public class MainSceneCanvasManager : MonoBehaviour
 
         StartCoroutine(LoadScene());
     }
-    
-    
+
+    public void GameStart()
+    {
+        AudioManager.Instance.PlayGameMusic();
+    }
+    //public void PlayGameMusic()
+    //{
+    //    if (musicAudioSource.isPlaying)
+    //        musicAudioSource.Stop();
+    //    musicAudioSource.clip = gameMusic;
+
+    //    musicAudioSource.loop = true;
+    //    musicAudioSource.Play();
+    //}
 
     private IEnumerator LoadScene()
     {
