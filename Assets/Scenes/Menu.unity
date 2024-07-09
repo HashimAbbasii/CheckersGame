@@ -225,6 +225,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &29193069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -787,6 +788,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &56549799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -958,6 +960,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &66173914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2053,6 +2056,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &113764977
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2557,6 +2561,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &124044238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3247,6 +3252,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &168973557
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4220,6 +4226,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &203178180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4698,6 +4705,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &231411110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5287,6 +5295,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &264025982
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6401,6 +6410,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &343105367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7082,6 +7092,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &393471099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7738,6 +7749,8 @@ MonoBehaviour:
     m_Options:
     - m_Text: English
       m_Image: {fileID: 21300000, guid: ad2ddef0b3718cb418bddd2e17eb78cd, type: 3}
+    - m_Text: Spanish
+      m_Image: {fileID: 21300000, guid: 47b3a22552556344b87c011a80398880, type: 3}
     - m_Text: Russian
       m_Image: {fileID: 21300000, guid: e7598fe88263e41499881fab5346de2e, type: 3}
     - m_Text: Ukraine
@@ -7746,8 +7759,6 @@ MonoBehaviour:
       m_Image: {fileID: 21300000, guid: 0fd356f13410aee4e968faf6f180589b, type: 3}
     - m_Text: Italian
       m_Image: {fileID: 21300000, guid: 1ab8dd8ebca8c8a438e4f287c263a710, type: 3}
-    - m_Text: Spanish
-      m_Image: {fileID: 21300000, guid: 47b3a22552556344b87c011a80398880, type: 3}
     - m_Text: Arabic
       m_Image: {fileID: 21300000, guid: 8eea90c05f81d004daf2d2523b1d6421, type: 3}
     - m_Text: Port
@@ -8777,6 +8788,8 @@ GameObject:
   - component: {fileID: 511349942}
   - component: {fileID: 511349944}
   - component: {fileID: 511349943}
+  - component: {fileID: 511349945}
+  - component: {fileID: 511349946}
   m_Layer: 5
   m_Name: Placeholder
   m_TagString: Untagged
@@ -8846,6 +8859,40 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 511349941}
   m_CullTransparentMesh: 1
+--- !u!114 &511349945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511349941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2404a37f3bd75444aa4ad05d0f228347, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textType: 0
+  textColor: {r: 0.2264151, g: 0.2264151, b: 0.2264151, a: 0.70980394}
+  _text: {fileID: 511349943}
+  localizationKey: OnlineMode.EnterName
+  variableText: 
+--- !u!114 &511349946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511349941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb143822aea216459ea5fe2ae945a76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  text: 
+  tashkeel: 1
+  hinduNumbers: 1
+  showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!1 &514567832
 GameObject:
   m_ObjectHideFlags: 0
@@ -9614,6 +9661,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &551977488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10075,6 +10123,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &589529714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10958,6 +11007,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &633489584
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11247,6 +11297,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &641110202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11320,6 +11371,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &647316883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11664,6 +11716,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &670460201
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11737,6 +11790,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &671656001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12951,6 +13005,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &762107488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15347,6 +15402,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 869033214}
+  showTextLegacy: {fileID: 0}
 --- !u!222 &869033216
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -15468,6 +15524,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &879644839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15639,6 +15696,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &887489998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17170,6 +17228,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &974984940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17667,6 +17726,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 1010869197}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1010869196
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17838,6 +17898,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1012513068
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18792,6 +18853,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1100757923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19395,6 +19457,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1125306661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19890,6 +19953,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1176936232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20062,6 +20126,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 1178889564}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1178889563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20426,6 +20491,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1186327223
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20890,6 +20956,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1214664054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21061,6 +21128,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 1215346258}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1215346257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22455,6 +22523,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1301943624
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23252,6 +23321,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1352927889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23759,6 +23829,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1369106947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24116,6 +24187,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1417309315
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24420,6 +24492,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1434582451
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25958,6 +26031,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1525622462
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27188,6 +27262,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1627100619
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27359,6 +27434,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1629677440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28032,6 +28108,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1669538823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29183,6 +29260,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1756898737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29563,6 +29641,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1768449824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29734,6 +29813,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1769314090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30179,6 +30259,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 1799782436}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1799782435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30350,6 +30431,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1804358486
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30889,6 +30971,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1821110969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31274,6 +31357,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1840844553
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31597,6 +31681,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1851434202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33195,6 +33280,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1925098741
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33807,6 +33893,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1946492757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34924,6 +35011,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &2005103979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38191,6 +38279,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628934196879137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38362,6 +38451,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 1078628934220620287}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628934220620289
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38533,6 +38623,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628934266854433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38811,6 +38902,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628934349468911
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39020,6 +39112,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628934413757209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39191,6 +39284,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628934544649449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39400,6 +39494,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628934595046985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39572,6 +39667,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628934602738273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39888,6 +39984,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628934750632189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40059,6 +40156,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628934767769385
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40230,6 +40328,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628934783255265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40401,6 +40500,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628934841877133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40572,6 +40672,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628934863520885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40781,6 +40882,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628935204725389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41066,6 +41168,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628935397458041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41237,6 +41340,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628935414697861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41562,6 +41666,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628935535630153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41733,6 +41838,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628935558558110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42041,6 +42147,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628935684761961
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42540,6 +42647,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628935812236689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42749,6 +42857,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628935895915769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42920,6 +43029,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628935948722257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43091,6 +43201,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628936036818901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43447,6 +43558,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628936134060765
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43774,6 +43886,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628936188993721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44078,6 +44191,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1078628936278512112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44593,6 +44707,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1237782014530780349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44840,6 +44955,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1237782014794674528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45013,6 +45129,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1237782014820097321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45923,6 +46040,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &1237782015958352629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46651,6 +46769,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &2392535153580139925
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46956,6 +47075,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 2392535153608942220}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &2392535153608942225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47273,6 +47393,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &2392535153921242521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47890,6 +48011,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &2392535154184285727
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48063,6 +48185,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &2392535154252671873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48520,6 +48643,7 @@ MonoBehaviour:
   tashkeel: 1
   hinduNumbers: 1
   showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
 --- !u!114 &4196078342419652653
 MonoBehaviour:
   m_ObjectHideFlags: 0
