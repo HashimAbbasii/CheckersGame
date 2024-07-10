@@ -11,7 +11,7 @@ public class RoomSearch : MonoBehaviour
     public Transform scrollContent; 
     public List<RoomEntry> allRooms = new List<RoomEntry>();
 
-
+    public static bool roomListActive { get; internal set; }
 
     void OnEnable()
     {
