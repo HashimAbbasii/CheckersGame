@@ -35,6 +35,7 @@ public class GameRuleManagerNetwork : MonoBehaviour
     
     private void MyAwake()
     {
+        AudioManager.Instance.PlayGameMusic();
         gameTime = ManagerHandler.Instance.dataManager.TimeLimit;
         switch (ManagerHandler.Instance.dataManager.gameRules)
         {

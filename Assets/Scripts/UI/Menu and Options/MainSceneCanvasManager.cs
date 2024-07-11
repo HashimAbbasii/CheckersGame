@@ -30,7 +30,14 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     public GameObject difficultyAllButton;
 
     [Header("Time Selection Panel")]
-    public GameObject TimeallButton;   
+    public GameObject TimeallButton;
+
+    [Header("Select Game Rule")]
+    public GameObject SelectgameRules;
+    public GameObject SelectBackGround;
+    public GameObject SelectFeature;
+    public GameObject NextButton;
+
 
     public Animator TitleScreenAnimator;
     [Header("MainMenuTimeModeSelection")]
@@ -409,7 +416,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     {
         float ratio = (Screen.width * 1f / Screen.height);
         //  testtext.text = ratio.ToString();
-       // Debug.Log("Apllication PlatForm" + Application.platform);
+        // Debug.Log("Apllication PlatForm" + Application.platform);
 
         if (Application.platform == RuntimePlatform.WebGLPlayer)
         {
@@ -423,310 +430,330 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
             }
 
 
-
-#if UNITY_WEBGL
-
             if (IsRunningOnAndroid() || IsRunningOniOS())
             {
-              //  Debug.Log("Check Status Webgl");
-                //  keyboardCanvas.gameObject.SetActive(true);
+                    //  Debug.Log("Check Status Webgl");
+                    //  keyboardCanvas.gameObject.SetActive(true);
 
-                //BottomMenu.gameObject.SetActive(true);
-                //buttonsPanel.gameObject.SetActive(false);
+                    //BottomMenu.gameObject.SetActive(true);
+                    //buttonsPanel.gameObject.SetActive(false);
 
-                //onlinePlay.gameObject.SetActive(true);
-                //createRoom.gameObject.SetActive(true);
-                //findRoom.gameObject.SetActive(true);
-                //difficultyLevel.gameObject.SetActive(true);
-                //DifficultyText.gameObject.SetActive(true);
-
-
-               // LobbyPanelText.gameObject.SetActive(false);
+                    //onlinePlay.gameObject.SetActive(true);
+                    //createRoom.gameObject.SetActive(true);
+                    //findRoom.gameObject.SetActive(true);
+                    //difficultyLevel.gameObject.SetActive(true);
+                    //DifficultyText.gameObject.SetActive(true);
 
 
-                if (ratio < 1)  //_ratio  Portrait Android/iOS
-                {
-                    //.............Rect Transform Adjustment For Portrait............//
+                    // LobbyPanelText.gameObject.SetActive(false);
 
 
-                    //..................Splash Screen For Android..........................//
-                    #region _For Splash Screen
-                    RectTransform logoSplashScreen = loadingSplashScreen.GetComponent<RectTransform>();
-                    logoSplashScreen.sizeDelta = new Vector2(1229.909f, 409f);
-                    RectTransform BottomPanelRect = bottomPanel.GetComponent<RectTransform>();
-                    BottomPanelRect.sizeDelta = new Vector2(10030f, 210f);
-                    BottomPanelRect.anchoredPosition = new Vector2(0, 138f);
-                    bottomPanel.gameObject.SetActive(true);
-                    #endregion
-
-                    //...................For Main Menu After Scaling.................................//
-                    #region _MainMenu
-                    RectTransform mainMenuLogoRect = mainMenuLogo.GetComponent<RectTransform>();  
-                    RectTransform mainMenuButtonRect = mainMenuButtons.GetComponent<RectTransform>();
-                    mainMenuLogoRect.anchoredPosition = new Vector2(-29.04f, 466f);
-                    mainMenuLogoRect.localScale = new Vector3(1.08f, 1.31f);
-                    mainMenuButtonRect.localScale = new Vector3(2.6f, 2.6f, 2.6f);
-                    #endregion
-
-                    //...............Panel For Difficulty Select in Android Mode...............//
-
-                    #region DifficultySelectionPanel
-                    RectTransform DifficultytopButtonRect =difficultyTopButton.GetComponent<RectTransform>();
-                    RectTransform DifficultyAllButtonRect=difficultyAllButton.GetComponent<RectTransform>();
-                    DifficultytopButtonRect.anchoredPosition = new Vector2(24f, 833f);
-                    DifficultytopButtonRect.localScale = new Vector3(3.01f, 3.01f, 3.01f);
-                    DifficultyAllButtonRect.anchoredPosition = new Vector2(-69f, -184f);
-                    DifficultyAllButtonRect.localScale = new Vector3(2.9f, 2.9f, 2.9f);
-
-
-
-                    #endregion
-                    //.....................Panel For Time Selct In Android Mode...............//
-                    #region _Time Selection Panel
-                    RectTransform TimeAllButtonRect= TimeallButton.GetComponent<RectTransform>();
-                    TimeAllButtonRect.localScale = new Vector3(2.9f, 2.9f);
-
-
-                    #endregion 
-
-
-
-                    //RectTransform RoomListSearchBarRectTransform = RoomListSearchBar.GetComponent<RectTransform>();
-                    //RoomListSearchBarRectTransform.anchoredPosition = new Vector2(-1.4314f, 824f);
-                    //RoomListSearchBarRectTransform.sizeDelta = new Vector2(905.1232f, 54.3284f);
-                    //RoomListSearchBarRectTransform.localScale = new Vector3(1f, 1f, 1f);
-
-                    //RectTransform RoomListScrollViewRectTransform = RoomListScrollView.GetComponent<RectTransform>();
-                    //RoomListScrollViewRectTransform.anchoredPosition = new Vector2(-1.4299f, 300.8922f);
-                    //RoomListScrollViewRectTransform.sizeDelta = new Vector2(905.12f, 943.9157f);
-                    //RoomListScrollViewRectTransform.localScale = new Vector3(1f, 1f, 1f);
-
-
-                    if (tutorialPanelActiveButtonPressed == true)
+                    if (ratio < 1)  //_ratio  Portrait Android/iOS
                     {
-                        //tutorialPanelLandScape.gameObject.SetActive(false);
-                        //tutorialPanelPortrait.gameObject.SetActive(true);
+                        //.............Rect Transform Adjustment For Portrait............//
+
+
+                        //Debug.LogError("Working");
+
+                        //..................Splash Screen For Android..........................//
+                        #region _For Splash Screen
+                        RectTransform logoSplashScreen = loadingSplashScreen.GetComponent<RectTransform>();
+                        logoSplashScreen.sizeDelta = new Vector2(1229.909f, 409f);
+                        RectTransform BottomPanelRect = bottomPanel.GetComponent<RectTransform>();
+                        BottomPanelRect.sizeDelta = new Vector2(10030f, 210f);
+                        BottomPanelRect.anchoredPosition = new Vector2(0, 138f);
+                        bottomPanel.gameObject.SetActive(true);
+                        #endregion
+
+                        //...................For Main Menu After Scaling.................................//
+                        #region _MainMenu
+                        RectTransform mainMenuLogoRect = mainMenuLogo.GetComponent<RectTransform>();
+                        RectTransform mainMenuButtonRect = mainMenuButtons.GetComponent<RectTransform>();
+                        mainMenuLogoRect.anchoredPosition = new Vector2(-29.04f, 466f);
+                        mainMenuLogoRect.localScale = new Vector3(1.08f, 1.31f);
+                        mainMenuButtonRect.localScale = new Vector3(2.6f, 2.6f, 2.6f);
+                        #endregion
+
+                        //...............Panel For Difficulty Select in Android Mode...............//
+
+                        #region DifficultySelectionPanel
+                        RectTransform DifficultytopButtonRect = difficultyTopButton.GetComponent<RectTransform>();
+                        RectTransform DifficultyAllButtonRect = difficultyAllButton.GetComponent<RectTransform>();
+                        DifficultytopButtonRect.anchoredPosition = new Vector2(24f, 833f);
+                        DifficultytopButtonRect.localScale = new Vector3(3.01f, 3.01f, 3.01f);
+                        DifficultyAllButtonRect.anchoredPosition = new Vector2(-69f, -184f);
+                        DifficultyAllButtonRect.localScale = new Vector3(2.9f, 2.9f, 2.9f);
+
+
+
+                        #endregion
+                        //.....................Panel For Time Selct In Android Mode...............//
+                        #region _Time Selection Panel
+                        RectTransform TimeAllButtonRect = TimeallButton.GetComponent<RectTransform>();
+                        TimeAllButtonRect.localScale = new Vector3(2.9f, 2.9f);
+
+
+                        #endregion
+
+
+                        //...................Panel For Rule Set..............................//
+                        #region
+                        RectTransform SelectgameRulesRect = SelectgameRules.GetComponent<RectTransform>();
+                        SelectgameRulesRect.anchoredPosition = new Vector2(0f, 964.7f);
+                        SelectgameRulesRect.sizeDelta = new Vector2(700f, 600f);
+                        SelectgameRulesRect.localScale = new Vector3(2.63f, 3.12f, 2.6f);
+
+                        RectTransform SelectBackgoundRect = SelectBackGround.GetComponent<RectTransform>();
+                        SelectBackgoundRect.anchoredPosition = new Vector2(0f, -355f);
+                        SelectBackgoundRect.sizeDelta = new Vector2(1054f, 503f);
+                        SelectBackgoundRect.localScale = new Vector3(2.4f, 2.4f, 2.4f);
+
+                        RectTransform SelectFeatureRect = SelectFeature.GetComponent<RectTransform>();
+                        SelectFeatureRect.anchoredPosition = new Vector2(0.09f, 592f);
+                        SelectFeatureRect.sizeDelta = new Vector2(600f, 50f);
+                        SelectFeatureRect.localScale = new Vector3(3.03f, 3.35f, 3.032f);
+
+                        RectTransform SelectNextRect = SelectFeature.GetComponent<RectTransform>();
+                        SelectNextRect.anchoredPosition = new Vector2(0.09f, 844f);
+                        SelectNextRect.sizeDelta = new Vector2(1216f, 216f);
+                        SelectNextRect.localScale = new Vector3(0.9f, 0.9f, 0.9f);
+
+                        #endregion
+
+
+                        //RectTransform RoomListSearchBarRectTransform = RoomListSearchBar.GetComponent<RectTransform>();
+                        //RoomListSearchBarRectTransform.anchoredPosition = new Vector2(-1.4314f, 824f);
+                        //RoomListSearchBarRectTransform.sizeDelta = new Vector2(905.1232f, 54.3284f);
+                        //RoomListSearchBarRectTransform.localScale = new Vector3(1f, 1f, 1f);
+
+                        //RectTransform RoomListScrollViewRectTransform = RoomListScrollView.GetComponent<RectTransform>();
+                        //RoomListScrollViewRectTransform.anchoredPosition = new Vector2(-1.4299f, 300.8922f);
+                        //RoomListScrollViewRectTransform.sizeDelta = new Vector2(905.12f, 943.9157f);
+                        //RoomListScrollViewRectTransform.localScale = new Vector3(1f, 1f, 1f);
+
+
+                        if (tutorialPanelActiveButtonPressed == true)
+                        {
+                            //tutorialPanelLandScape.gameObject.SetActive(false);
+                            //tutorialPanelPortrait.gameObject.SetActive(true);
+                        }
+
+
+
+                        //RectTransform nextbuttonRectTransform = nextBtn.GetComponent<RectTransform>();         //Next, Random, TimeText Set in Ship Placement Scene
+                        //RectTransform randombuttonRectTransform = randomBtn.GetComponent<RectTransform>();
+                        //RectTransform enemyShipTextRectTransform = enemyShipText.GetComponent<RectTransform>();
+                        //RectTransform playerShipRectTransform = playerShipText.GetComponent<RectTransform>();
+                        //RectTransform topTextRectTransform = topTextLocalization.GetComponent<RectTransform>();
+
+                        //nextbuttonRectTransform.anchoredPosition = new Vector3(-137f, 225f, 0f);
+                        //randombuttonRectTransform.anchoredPosition = new Vector3(134f, 225f, 0f);
+
+                        //testtext2.text = " Android | iOS, Portrait ";
+
+
+                        //RectTransform keysParentRectTransform = keysParent.GetComponent<RectTransform>();
+                        //keysParentRectTransform.sizeDelta = new Vector3(100f, 100f);
+                        //keysParentRectTransform.localScale = new Vector3(1.06f, 1.42f, 0.71715f);
+                        //keysParentRectTransform.localPosition = new Vector2(0.70713f, 110f);
+
+
+                        //RectTransform loadingPanelRectTransform = LoadingPanel.GetComponent<RectTransform>();
+                        //loadingPanelRectTransform.sizeDelta = new Vector3(1283f, 912.1758f);
+
+                        //keyboardPanelImg.gameObject.SetActive(false);
+                        //keyboardPanelImg2.gameObject.SetActive(false);
+
+
+
+
+
+                        // Botttom Menu Buttons
+
+                        //RectTransform BsoundBtnRectTransform = BsoundBtn.GetComponent<RectTransform>();
+                        //BsoundBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
+
+
+                        //RectTransform BmusicBtnRectTransform = BmusicBtn.GetComponent<RectTransform>();
+                        //BmusicBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
+
+
+                        //RectTransform BtutorialBtnRectTransform = TutorialBtn.GetComponent<RectTransform>();
+                        //BtutorialBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
+
+                        //RectTransform BlangBtnRectTransform = LanguageBtn.GetComponent<RectTransform>();
+                        //BlangBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
+
+
+                        //RectTransform playBtnInsideRoomPanelRectTransform = PlayBtnInsideRoomPanel.GetComponent<RectTransform>();
+                        //playBtnInsideRoomPanelRectTransform.anchoredPosition = new Vector2(0f, 424f);
+                        //playBtnInsideRoomPanelRectTransform.sizeDelta = new Vector3(300f, 85f);
+                        //playBtnInsideRoomPanelRectTransform.localScale = new Vector3(1f, 1f, 1f);
+
+
+                        //RectTransform keyboardPanelRectTransform = keyboardPanel.GetComponent<RectTransform>();
+                        //keyboardPanelRectTransform.offsetMin = new Vector2(0, keyboardPanelRectTransform.offsetMin.y);
+                        //keyboardPanelRectTransform.offsetMax = new Vector2(0, keyboardPanelRectTransform.offsetMax.y);
+                        //Vector2 sizeDelta = keyboardPanelRectTransform.sizeDelta;
+                        //sizeDelta.y = 201.9893f;
+                        //keyboardPanelRectTransform.sizeDelta = sizeDelta;
+                        //Vector2 anchoredPosition = keyboardPanelRectTransform.anchoredPosition;
+                        //anchoredPosition.y = 145f;
+                        //keyboardPanelRectTransform.anchoredPosition = anchoredPosition;
+
+
+
+                        //RectTransform difficultyTextRectTransform = DifficultyText.GetComponent<RectTransform>();
+                        //difficultyTextRectTransform.anchoredPosition = new Vector2(0.611f, -37f);
+
+                        //RectTransform lobbyPanelTextRectTransform = LobbyPanelText.GetComponent<RectTransform>();
+                        //lobbyPanelTextRectTransform.anchoredPosition = new Vector2(0f, 940f);                 ///////////////////////////
+
+                        //RectTransform createRoomTextRectTransform = CreateRoomText.GetComponent<RectTransform>();
+                        //createRoomTextRectTransform.anchoredPosition = new Vector2(179f, -55f);
+
+                        //RectTransform findRoomTextRectTransform = FindRoomText.GetComponent<RectTransform>();
+                        //findRoomTextRectTransform.anchoredPosition = new Vector2(134f, -44f);
+
+
+
+
+                        //RectTransform createRoomBtnRectTransform = createRoomBtn.GetComponent<RectTransform>();
+                        //createRoomBtnRectTransform.localScale = new Vector3(1f, 1f, 1f);
+
+
+
+
+                        //RectTransform roomListRoomBtnRectTransform = roomListRoomBtn.GetComponent<RectTransform>();
+                        //roomListRoomBtnRectTransform.localScale = new Vector3(1f, 1f, 1f);
+
+                        //playerShipRectTransform.anchoredPosition = new Vector3(-622f, -476f, 0f);     // Positions for WebGl portrait Ship Placement Scene
+                        //playerShipRectTransform.sizeDelta = new Vector2(365f, 70f);
+                        //enemyShipTextRectTransform.anchoredPosition = new Vector3(777.9999f, -467f, 0f);
+                        //enemyShipTextRectTransform.sizeDelta = new Vector2(375f, 70f);
                     }
 
-
-
-                    //RectTransform nextbuttonRectTransform = nextBtn.GetComponent<RectTransform>();         //Next, Random, TimeText Set in Ship Placement Scene
-                    //RectTransform randombuttonRectTransform = randomBtn.GetComponent<RectTransform>();
-                    //RectTransform enemyShipTextRectTransform = enemyShipText.GetComponent<RectTransform>();
-                    //RectTransform playerShipRectTransform = playerShipText.GetComponent<RectTransform>();
-                    //RectTransform topTextRectTransform = topTextLocalization.GetComponent<RectTransform>();
-
-                    //nextbuttonRectTransform.anchoredPosition = new Vector3(-137f, 225f, 0f);
-                    //randombuttonRectTransform.anchoredPosition = new Vector3(134f, 225f, 0f);
-
-                    //testtext2.text = " Android | iOS, Portrait ";
-
-
-                    //RectTransform keysParentRectTransform = keysParent.GetComponent<RectTransform>();
-                    //keysParentRectTransform.sizeDelta = new Vector3(100f, 100f);
-                    //keysParentRectTransform.localScale = new Vector3(1.06f, 1.42f, 0.71715f);
-                    //keysParentRectTransform.localPosition = new Vector2(0.70713f, 110f);
-
-
-                    //RectTransform loadingPanelRectTransform = LoadingPanel.GetComponent<RectTransform>();
-                    //loadingPanelRectTransform.sizeDelta = new Vector3(1283f, 912.1758f);
-
-                    //keyboardPanelImg.gameObject.SetActive(false);
-                    //keyboardPanelImg2.gameObject.SetActive(false);
-
-
-
-
-
-                    // Botttom Menu Buttons
-
-                    //RectTransform BsoundBtnRectTransform = BsoundBtn.GetComponent<RectTransform>();
-                    //BsoundBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
-
-
-                    //RectTransform BmusicBtnRectTransform = BmusicBtn.GetComponent<RectTransform>();
-                    //BmusicBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
-
-
-                    //RectTransform BtutorialBtnRectTransform = TutorialBtn.GetComponent<RectTransform>();
-                    //BtutorialBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
-
-                    //RectTransform BlangBtnRectTransform = LanguageBtn.GetComponent<RectTransform>();
-                    //BlangBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
-
-
-                    //RectTransform playBtnInsideRoomPanelRectTransform = PlayBtnInsideRoomPanel.GetComponent<RectTransform>();
-                    //playBtnInsideRoomPanelRectTransform.anchoredPosition = new Vector2(0f, 424f);
-                    //playBtnInsideRoomPanelRectTransform.sizeDelta = new Vector3(300f, 85f);
-                    //playBtnInsideRoomPanelRectTransform.localScale = new Vector3(1f, 1f, 1f);
-
-
-                    //RectTransform keyboardPanelRectTransform = keyboardPanel.GetComponent<RectTransform>();
-                    //keyboardPanelRectTransform.offsetMin = new Vector2(0, keyboardPanelRectTransform.offsetMin.y);
-                    //keyboardPanelRectTransform.offsetMax = new Vector2(0, keyboardPanelRectTransform.offsetMax.y);
-                    //Vector2 sizeDelta = keyboardPanelRectTransform.sizeDelta;
-                    //sizeDelta.y = 201.9893f;
-                    //keyboardPanelRectTransform.sizeDelta = sizeDelta;
-                    //Vector2 anchoredPosition = keyboardPanelRectTransform.anchoredPosition;
-                    //anchoredPosition.y = 145f;
-                    //keyboardPanelRectTransform.anchoredPosition = anchoredPosition;
-
-
-
-                    //RectTransform difficultyTextRectTransform = DifficultyText.GetComponent<RectTransform>();
-                    //difficultyTextRectTransform.anchoredPosition = new Vector2(0.611f, -37f);
-
-                    //RectTransform lobbyPanelTextRectTransform = LobbyPanelText.GetComponent<RectTransform>();
-                    //lobbyPanelTextRectTransform.anchoredPosition = new Vector2(0f, 940f);                 ///////////////////////////
-
-                    //RectTransform createRoomTextRectTransform = CreateRoomText.GetComponent<RectTransform>();
-                    //createRoomTextRectTransform.anchoredPosition = new Vector2(179f, -55f);
-
-                    //RectTransform findRoomTextRectTransform = FindRoomText.GetComponent<RectTransform>();
-                    //findRoomTextRectTransform.anchoredPosition = new Vector2(134f, -44f);
-
-
-
-
-                    //RectTransform createRoomBtnRectTransform = createRoomBtn.GetComponent<RectTransform>();
-                    //createRoomBtnRectTransform.localScale = new Vector3(1f, 1f, 1f);
-
-
-
-
-                    //RectTransform roomListRoomBtnRectTransform = roomListRoomBtn.GetComponent<RectTransform>();
-                    //roomListRoomBtnRectTransform.localScale = new Vector3(1f, 1f, 1f);
-
-                    //playerShipRectTransform.anchoredPosition = new Vector3(-622f, -476f, 0f);     // Positions for WebGl portrait Ship Placement Scene
-                    //playerShipRectTransform.sizeDelta = new Vector2(365f, 70f);
-                    //enemyShipTextRectTransform.anchoredPosition = new Vector3(777.9999f, -467f, 0f);
-                    //enemyShipTextRectTransform.sizeDelta = new Vector2(375f, 70f);
-                }
-
-
-
-
-                else if (ratio >= 2) //_ratio  LAndScape Android/iOS
-                {
-
-
-                    //tutorialPanelPortrait.gameObject.SetActive(false);
-
-                    if (tutorialPanelActiveButtonPressed == true)
+                    else if (ratio >= 2) //_ratio  LAndScape Android/iOS
                     {
-                        //tutorialPanelLandScape.gameObject.SetActive(true);
+
+
                         //tutorialPanelPortrait.gameObject.SetActive(false);
+
+                        if (tutorialPanelActiveButtonPressed == true)
+                        {
+                            //tutorialPanelLandScape.gameObject.SetActive(true);
+                            //tutorialPanelPortrait.gameObject.SetActive(false);
+                        }
+
+
+                        //RectTransform RoomListSearchBarRectTransform = RoomListSearchBar.GetComponent<RectTransform>();
+                        //RoomListSearchBarRectTransform.anchoredPosition = new Vector2(-174f, 301f);
+                        //RoomListSearchBarRectTransform.sizeDelta = new Vector2(739.2109f, 54.3284f);
+                        //RoomListSearchBarRectTransform.localScale = new Vector3(1f, 1f, 1f);
+
+                        //RectTransform RoomListScrollViewRectTransform = RoomListScrollView.GetComponent<RectTransform>();
+                        //RoomListScrollViewRectTransform.anchoredPosition = new Vector2(-3f, -68f);
+                        //RoomListScrollViewRectTransform.sizeDelta = new Vector2(1080f, 662.0298f);
+                        //RoomListScrollViewRectTransform.localScale = new Vector3(1f, 1f, 1f);
+
+
+
+                        //testtext2.text = " Android | iOS, LandScape ";
+
+                        //RectTransform keysParentRectTransform = keysParent.GetComponent<RectTransform>();
+                        //keysParentRectTransform.sizeDelta = new Vector3(100f, 100f);
+                        //keysParentRectTransform.localScale = new Vector3(0.71715f, 0.71715f, 0.71715f);
+                        //keysParentRectTransform.localPosition = new Vector2(0.70713f, -0.14143f);
+
+
+                        //RectTransform loadingPanelRectTransform = LoadingPanel.GetComponent<RectTransform>();
+                        //loadingPanelRectTransform.sizeDelta = new Vector3(1949.1f, 1385.721f);
+
+                        if (OnPointerDownBool)
+                        {
+                            //keyboardPanelImg.gameObject.SetActive(true);
+                            //keyboardPanelImg2.gameObject.SetActive(true);
+                        }
+
+
+
+                        // Botttom Menu Buttons
+
+                        //RectTransform BsoundBtnRectTransform = BsoundBtn.GetComponent<RectTransform>();
+                        //BsoundBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
+
+
+                        //RectTransform BmusicBtnRectTransform = BmusicBtn.GetComponent<RectTransform>();
+                        //BmusicBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
+
+                        //RectTransform BtutorialBtnRectTransform = TutorialBtn.GetComponent<RectTransform>();
+                        //BtutorialBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
+
+                        //RectTransform BlangBtnRectTransform = LanguageBtn.GetComponent<RectTransform>();
+                        //BlangBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
+
+
+                        //RectTransform playBtnInsideRoomPanelRectTransform = PlayBtnInsideRoomPanel.GetComponent<RectTransform>();
+                        //playBtnInsideRoomPanelRectTransform.anchoredPosition = new Vector2(0f, 80f);
+                        //playBtnInsideRoomPanelRectTransform.sizeDelta = new Vector3(300f, 85f);
+                        //playBtnInsideRoomPanelRectTransform.localScale = new Vector3(0.796f, 0.796f, 0.796f);
+
+
+
+                        if (RoomSearch.roomListActive)
+                        {
+                            //RectTransform keyboardPanelRectTransform = keyboardPanel.GetComponent<RectTransform>();
+                            //keyboardPanelRectTransform.offsetMin = new Vector2(0, keyboardPanelRectTransform.offsetMin.y);
+                            //keyboardPanelRectTransform.offsetMax = new Vector2(0, keyboardPanelRectTransform.offsetMax.y);
+                            //Vector2 sizeDelta = keyboardPanelRectTransform.sizeDelta;
+                            //sizeDelta.y = 188.07f;
+                            //keyboardPanelRectTransform.sizeDelta = sizeDelta;
+                            //Vector2 anchoredPosition = keyboardPanelRectTransform.anchoredPosition;
+                            //anchoredPosition.y = 120f;
+                            //keyboardPanelRectTransform.anchoredPosition = anchoredPosition;
+                        }
+                        else
+                        {
+
+                            //RectTransform keyboardPanelRectTransform = keyboardPanel.GetComponent<RectTransform>();
+                            //keyboardPanelRectTransform.offsetMin = new Vector2(0, keyboardPanelRectTransform.offsetMin.y);
+                            //keyboardPanelRectTransform.offsetMax = new Vector2(0, keyboardPanelRectTransform.offsetMax.y);
+                            //Vector2 sizeDelta = keyboardPanelRectTransform.sizeDelta;
+                            //sizeDelta.y = 144.064f;
+                            //keyboardPanelRectTransform.sizeDelta = sizeDelta;
+                            //Vector2 anchoredPosition = keyboardPanelRectTransform.anchoredPosition;
+                            //anchoredPosition.y = 124f;
+                            //keyboardPanelRectTransform.anchoredPosition = anchoredPosition;
+                        }
+
+
+                        //RectTransform difficultyTextRectTransform = DifficultyText.GetComponent<RectTransform>();
+                        //difficultyTextRectTransform.anchoredPosition = new Vector2(0.611f, -31f);
+
+                        ////RectTransform lobbyPanelTextRectTransform = LobbyPanelText.GetComponent<RectTransform>();
+                        ////lobbyPanelTextRectTransform.anchoredPosition = new Vector2(0f, 363f);
+
+                        //RectTransform createRoomTextRectTransform = CreateRoomText.GetComponent<RectTransform>();
+                        //createRoomTextRectTransform.anchoredPosition = new Vector2(179f, -55f);
+
+                        //RectTransform findRoomTextRectTransform = FindRoomText.GetComponent<RectTransform>();
+                        //findRoomTextRectTransform.anchoredPosition = new Vector2(134f, -63f);
+
+
+
+                        //RectTransform createRoomBtnRectTransform = createRoomBtn.GetComponent<RectTransform>();
+                        //createRoomBtnRectTransform.localScale = new Vector3(1f, 1f, 1f);
+
+
+
+
+                        //RectTransform roomListRoomBtnRectTransform = roomListRoomBtn.GetComponent<RectTransform>();
+                        //roomListRoomBtnRectTransform.localScale = new Vector3(1f, 1f, 1f);
+
+
                     }
-
-
-                    //RectTransform RoomListSearchBarRectTransform = RoomListSearchBar.GetComponent<RectTransform>();
-                    //RoomListSearchBarRectTransform.anchoredPosition = new Vector2(-174f, 301f);
-                    //RoomListSearchBarRectTransform.sizeDelta = new Vector2(739.2109f, 54.3284f);
-                    //RoomListSearchBarRectTransform.localScale = new Vector3(1f, 1f, 1f);
-
-                    //RectTransform RoomListScrollViewRectTransform = RoomListScrollView.GetComponent<RectTransform>();
-                    //RoomListScrollViewRectTransform.anchoredPosition = new Vector2(-3f, -68f);
-                    //RoomListScrollViewRectTransform.sizeDelta = new Vector2(1080f, 662.0298f);
-                    //RoomListScrollViewRectTransform.localScale = new Vector3(1f, 1f, 1f);
-
-
-
-                    //testtext2.text = " Android | iOS, LandScape ";
-
-                    //RectTransform keysParentRectTransform = keysParent.GetComponent<RectTransform>();
-                    //keysParentRectTransform.sizeDelta = new Vector3(100f, 100f);
-                    //keysParentRectTransform.localScale = new Vector3(0.71715f, 0.71715f, 0.71715f);
-                    //keysParentRectTransform.localPosition = new Vector2(0.70713f, -0.14143f);
-
-
-                    //RectTransform loadingPanelRectTransform = LoadingPanel.GetComponent<RectTransform>();
-                    //loadingPanelRectTransform.sizeDelta = new Vector3(1949.1f, 1385.721f);
-
-                    if (OnPointerDownBool)
-                    {
-                        //keyboardPanelImg.gameObject.SetActive(true);
-                        //keyboardPanelImg2.gameObject.SetActive(true);
-                    }
-
-
-
-                    // Botttom Menu Buttons
-
-                    //RectTransform BsoundBtnRectTransform = BsoundBtn.GetComponent<RectTransform>();
-                    //BsoundBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
-
-
-                    //RectTransform BmusicBtnRectTransform = BmusicBtn.GetComponent<RectTransform>();
-                    //BmusicBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
-
-                    //RectTransform BtutorialBtnRectTransform = TutorialBtn.GetComponent<RectTransform>();
-                    //BtutorialBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
-
-                    //RectTransform BlangBtnRectTransform = LanguageBtn.GetComponent<RectTransform>();
-                    //BlangBtnRectTransform.sizeDelta = new Vector2(80f, 80f);
-
-
-                    //RectTransform playBtnInsideRoomPanelRectTransform = PlayBtnInsideRoomPanel.GetComponent<RectTransform>();
-                    //playBtnInsideRoomPanelRectTransform.anchoredPosition = new Vector2(0f, 80f);
-                    //playBtnInsideRoomPanelRectTransform.sizeDelta = new Vector3(300f, 85f);
-                    //playBtnInsideRoomPanelRectTransform.localScale = new Vector3(0.796f, 0.796f, 0.796f);
-
-
-
-                    if (RoomSearch.roomListActive)
-                    {
-                        //RectTransform keyboardPanelRectTransform = keyboardPanel.GetComponent<RectTransform>();
-                        //keyboardPanelRectTransform.offsetMin = new Vector2(0, keyboardPanelRectTransform.offsetMin.y);
-                        //keyboardPanelRectTransform.offsetMax = new Vector2(0, keyboardPanelRectTransform.offsetMax.y);
-                        //Vector2 sizeDelta = keyboardPanelRectTransform.sizeDelta;
-                        //sizeDelta.y = 188.07f;
-                        //keyboardPanelRectTransform.sizeDelta = sizeDelta;
-                        //Vector2 anchoredPosition = keyboardPanelRectTransform.anchoredPosition;
-                        //anchoredPosition.y = 120f;
-                        //keyboardPanelRectTransform.anchoredPosition = anchoredPosition;
-                    }
-                    else
-                    {
-
-                        //RectTransform keyboardPanelRectTransform = keyboardPanel.GetComponent<RectTransform>();
-                        //keyboardPanelRectTransform.offsetMin = new Vector2(0, keyboardPanelRectTransform.offsetMin.y);
-                        //keyboardPanelRectTransform.offsetMax = new Vector2(0, keyboardPanelRectTransform.offsetMax.y);
-                        //Vector2 sizeDelta = keyboardPanelRectTransform.sizeDelta;
-                        //sizeDelta.y = 144.064f;
-                        //keyboardPanelRectTransform.sizeDelta = sizeDelta;
-                        //Vector2 anchoredPosition = keyboardPanelRectTransform.anchoredPosition;
-                        //anchoredPosition.y = 124f;
-                        //keyboardPanelRectTransform.anchoredPosition = anchoredPosition;
-                    }
-
-
-                    //RectTransform difficultyTextRectTransform = DifficultyText.GetComponent<RectTransform>();
-                    //difficultyTextRectTransform.anchoredPosition = new Vector2(0.611f, -31f);
-
-                    ////RectTransform lobbyPanelTextRectTransform = LobbyPanelText.GetComponent<RectTransform>();
-                    ////lobbyPanelTextRectTransform.anchoredPosition = new Vector2(0f, 363f);
-
-                    //RectTransform createRoomTextRectTransform = CreateRoomText.GetComponent<RectTransform>();
-                    //createRoomTextRectTransform.anchoredPosition = new Vector2(179f, -55f);
-
-                    //RectTransform findRoomTextRectTransform = FindRoomText.GetComponent<RectTransform>();
-                    //findRoomTextRectTransform.anchoredPosition = new Vector2(134f, -63f);
-
-
-
-                    //RectTransform createRoomBtnRectTransform = createRoomBtn.GetComponent<RectTransform>();
-                    //createRoomBtnRectTransform.localScale = new Vector3(1f, 1f, 1f);
-
-
-
-
-                    //RectTransform roomListRoomBtnRectTransform = roomListRoomBtn.GetComponent<RectTransform>();
-                    //roomListRoomBtnRectTransform.localScale = new Vector3(1f, 1f, 1f);
-
 
                 }
-
-            }
 
 
 
@@ -758,8 +785,6 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
 
             }
-
-#endif
 
         }
         yield return null;

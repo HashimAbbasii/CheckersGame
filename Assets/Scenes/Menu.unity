@@ -714,7 +714,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 35416900}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1515,20 +1515,20 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 3
+        m_MethodName: SelectTimeLimit
+        m_Mode: 4
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 3
-          m_FloatArgument: 0
+          m_FloatArgument: -1
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: PlayGameMusic
-        m_Mode: 1
+      - m_Target: {fileID: 111003259}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1536,6 +1536,18 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1515537351344872292}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &66510493
 MonoBehaviour:
@@ -2388,7 +2400,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.0012493134, y: 1.699997}
+  m_AnchoredPosition: {x: 0.0012493134, y: 1.5905914}
   m_SizeDelta: {x: 157, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &112220837
@@ -2802,13 +2814,13 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 118109451}
   m_TextComponent: {fileID: 89403355}
   m_Placeholder: {fileID: 511349943}
-  m_ContentType: 0
+  m_ContentType: 5
   m_InputType: 0
   m_AsteriskChar: 42
-  m_KeyboardType: 0
+  m_KeyboardType: 6
   m_LineType: 0
   m_HideMobileInput: 0
-  m_CharacterValidation: 0
+  m_CharacterValidation: 4
   m_CharacterLimit: 0
   m_OnSubmit:
     m_PersistentCalls:
@@ -4280,7 +4292,11 @@ MonoBehaviour:
   mainMenuButtons: {fileID: 794160282}
   difficultyTopButton: {fileID: 1183463826}
   difficultyAllButton: {fileID: 2392535152794917802}
-  TimeallButton: {fileID: 0}
+  TimeallButton: {fileID: 358367360}
+  SelectgameRules: {fileID: 1078628936100303093}
+  SelectBackGround: {fileID: 1078628936166528516}
+  SelectFeature: {fileID: 1669538816}
+  NextButton: {fileID: 1078628935528145639}
   TitleScreenAnimator: {fileID: 2036665577}
   TimeText: {fileID: 2392535153608942225}
   TimeTextOnline: {fileID: 0}
@@ -6779,7 +6795,7 @@ MonoBehaviour:
       m_Image: {fileID: 21300000, guid: 47b3a22552556344b87c011a80398880, type: 3}
     - m_Text: Arabic
       m_Image: {fileID: 21300000, guid: 8eea90c05f81d004daf2d2523b1d6421, type: 3}
-    - m_Text: Port
+    - m_Text: Portug..
       m_Image: {fileID: 21300000, guid: 3bdbac8aa8f27a549813d19350872c58, type: 3}
     - m_Text: German
       m_Image: {fileID: 21300000, guid: 5cd5e3358ac05cf4d8db7e52f9e9522c, type: 3}
@@ -7733,6 +7749,8 @@ MonoBehaviour:
     m_Options:
     - m_Text: English
       m_Image: {fileID: 21300000, guid: ad2ddef0b3718cb418bddd2e17eb78cd, type: 3}
+    - m_Text: Spanish
+      m_Image: {fileID: 21300000, guid: 47b3a22552556344b87c011a80398880, type: 3}
     - m_Text: Russian
       m_Image: {fileID: 21300000, guid: e7598fe88263e41499881fab5346de2e, type: 3}
     - m_Text: Ukraine
@@ -7741,19 +7759,17 @@ MonoBehaviour:
       m_Image: {fileID: 21300000, guid: 0fd356f13410aee4e968faf6f180589b, type: 3}
     - m_Text: Italian
       m_Image: {fileID: 21300000, guid: 1ab8dd8ebca8c8a438e4f287c263a710, type: 3}
-    - m_Text: Spanish
-      m_Image: {fileID: 21300000, guid: 47b3a22552556344b87c011a80398880, type: 3}
     - m_Text: Arabic
       m_Image: {fileID: 21300000, guid: 8eea90c05f81d004daf2d2523b1d6421, type: 3}
-    - m_Text: Port
+    - m_Text: Portug...
       m_Image: {fileID: 21300000, guid: 3bdbac8aa8f27a549813d19350872c58, type: 3}
     - m_Text: German
       m_Image: {fileID: 21300000, guid: 5cd5e3358ac05cf4d8db7e52f9e9522c, type: 3}
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 193921761}
-        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+      - m_Target: {fileID: 749889644}
+        m_TargetAssemblyTypeName: AlwaysOnCanvas, Assembly-CSharp
         m_MethodName: LanguageChange
         m_Mode: 0
         m_Arguments:
@@ -8680,7 +8696,7 @@ MonoBehaviour:
       m_Image: {fileID: 21300000, guid: 1ab8dd8ebca8c8a438e4f287c263a710, type: 3}
     - m_Text: Arabic
       m_Image: {fileID: 21300000, guid: 8eea90c05f81d004daf2d2523b1d6421, type: 3}
-    - m_Text: Port
+    - m_Text: Portug..
       m_Image: {fileID: 21300000, guid: 3bdbac8aa8f27a549813d19350872c58, type: 3}
     - m_Text: German
       m_Image: {fileID: 21300000, guid: 5cd5e3358ac05cf4d8db7e52f9e9522c, type: 3}
@@ -10930,7 +10946,7 @@ MonoBehaviour:
   buttonMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
   arabicMaterial: {fileID: -201471664471610528, guid: e655cb9a430b45742ae76301fedfbad2,
     type: 2}
-  LanguageDropdown: {fileID: 422710629}
+  LanguageDropdown: {fileID: 368951692}
   LanguageDropdownForAndroid: {fileID: 303397819}
   flags:
   - {fileID: 21300000, guid: ad2ddef0b3718cb418bddd2e17eb78cd, type: 3}
@@ -16133,7 +16149,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -15}
+  m_AnchoredPosition: {x: -5, y: -15}
   m_SizeDelta: {x: 0, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &832300514
@@ -23605,20 +23621,20 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 3
+        m_MethodName: SelectTimeLimit
+        m_Mode: 4
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 3
-          m_FloatArgument: 0
+          m_FloatArgument: 5
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: PlayGameMusic
-        m_Mode: 1
+      - m_Target: {fileID: 111003259}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -23626,6 +23642,18 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1515537351344872292}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &1168677179
 MonoBehaviour:
@@ -30431,8 +30459,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -29, y: -11.547607}
-  m_SizeDelta: {x: 7.1757, y: -23.0952}
+  m_AnchoredPosition: {x: -25.1, y: -11.547607}
+  m_SizeDelta: {x: 5, y: -23.0952}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1505271591
 MonoBehaviour:
@@ -31782,20 +31810,20 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 3
+        m_MethodName: SelectTimeLimit
+        m_Mode: 4
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 3
-          m_FloatArgument: 0
+          m_FloatArgument: 15
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: PlayGameMusic
-        m_Mode: 1
+      - m_Target: {fileID: 111003259}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -31803,6 +31831,18 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1515537351344872292}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &1561273392
 MonoBehaviour:
@@ -32293,13 +32333,13 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1621508267}
   m_TextComponent: {fileID: 1083560949}
   m_Placeholder: {fileID: 154770500}
-  m_ContentType: 0
+  m_ContentType: 4
   m_InputType: 0
   m_AsteriskChar: 42
-  m_KeyboardType: 0
+  m_KeyboardType: 1
   m_LineType: 0
   m_HideMobileInput: 0
-  m_CharacterValidation: 0
+  m_CharacterValidation: 3
   m_CharacterLimit: 0
   m_OnSubmit:
     m_PersistentCalls:
@@ -34608,8 +34648,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: -19.3}
-  m_SizeDelta: {x: 106.6875, y: 161.3341}
+  m_AnchoredPosition: {x: 0, y: -28.01051}
+  m_SizeDelta: {x: 106.6875, y: 143.6943}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1751780210
 MonoBehaviour:
@@ -38041,20 +38081,20 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 3
+        m_MethodName: SelectTimeLimit
+        m_Mode: 4
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 3
-          m_FloatArgument: 0
+          m_FloatArgument: 45
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: PlayGameMusic
-        m_Mode: 1
+      - m_Target: {fileID: 111003259}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -38062,6 +38102,18 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1515537351344872292}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &1872845497
 MonoBehaviour:
@@ -42966,7 +43018,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.79447174, y: 80.66685}
+  m_AnchoredPosition: {x: -0.79447174, y: 71.847115}
   m_SizeDelta: {x: 139.2862, y: 42}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &2093792418
@@ -42996,7 +43048,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Padding:
-    m_Left: 0
+    m_Left: -3
     m_Right: 0
     m_Top: 5
     m_Bottom: 17
@@ -43356,7 +43408,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1078628935722474872}
+      - m_Target: {fileID: 1515537351344872292}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -53485,7 +53537,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 3
+          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -53879,7 +53931,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 3
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -54096,22 +54148,22 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 193921761}
-        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 3
+      - m_Target: {fileID: 111003259}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 3
+          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 0
+          m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: PlayGameMusic
-        m_Mode: 1
+      - m_Target: {fileID: 1515537351344872292}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

@@ -59,39 +59,39 @@ public class LanguageManager : MonoBehaviour
         {
             case 0:
                 LanguageEnum = LanguageEnumerated.English;
-                LanguageDropdown.GetComponent<Image>().sprite = flags[0];
+                //LanguageDropdown.GetComponent<Image>().sprite = flags[0];
                 break;
             case 1:
                 LanguageEnum = LanguageEnumerated.Spanish;
-                LanguageDropdown.GetComponent<Image>().sprite = flags[1];
+                //LanguageDropdown.GetComponent<Image>().sprite = flags[1];
                 break;
             case 2:
                 LanguageEnum = LanguageEnumerated.Russian;
-                LanguageDropdown.GetComponent<Image>().sprite = flags[2];
+                //LanguageDropdown.GetComponent<Image>().sprite = flags[2];
                 break;
             case 3:
                 LanguageEnum = LanguageEnumerated.Ukrainian;
-                LanguageDropdown.GetComponent<Image>().sprite = flags[3];
+                //LanguageDropdown.GetComponent<Image>().sprite = flags[3];
                 break;
             case 4:
                 LanguageEnum = LanguageEnumerated.French;
-                LanguageDropdown.GetComponent<Image>().sprite = flags[4];
+                //LanguageDropdown.GetComponent<Image>().sprite = flags[4];
                 break;
             case 5:
                 LanguageEnum = LanguageEnumerated.Italian;
-                LanguageDropdown.GetComponent<Image>().sprite = flags[5];
+                //LanguageDropdown.GetComponent<Image>().sprite = flags[5];
                 break;
             case 6:
                 LanguageEnum = LanguageEnumerated.Arabic;
-                LanguageDropdown.GetComponent<Image>().sprite = flags[6];
+                //LanguageDropdown.GetComponent<Image>().sprite = flags[6];
                 break;
             case 7:
                 LanguageEnum = LanguageEnumerated.Portuguese;
-                LanguageDropdown.GetComponent<Image>().sprite = flags[7];
+                //LanguageDropdown.GetComponent<Image>().sprite = flags[7];
                 break;
             case 8:
                 LanguageEnum = LanguageEnumerated.German;
-                LanguageDropdown.GetComponent<Image>().sprite = flags[8];
+                //LanguageDropdown.GetComponent<Image>().sprite = flags[8];
                 break;
 
         }
@@ -108,39 +108,39 @@ public class LanguageManager : MonoBehaviour
         {
             case 0:
                 LanguageEnum = LanguageEnumerated.English;
-                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[0];
+                //LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[0];
                 break;
             case 1:
                 LanguageEnum = LanguageEnumerated.Spanish;
-                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[1];
+                //LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[1];
                 break;
             case 2:
                 LanguageEnum = LanguageEnumerated.Russian;
-                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[2];
+                //LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[2];
                 break;
             case 3:
                 LanguageEnum = LanguageEnumerated.Ukrainian;
-                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[3];
+                //LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[3];
                 break;
             case 4:
                 LanguageEnum = LanguageEnumerated.French;
-                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[4];
+                //LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[4];
                 break;
             case 5:
                 LanguageEnum = LanguageEnumerated.Italian;
-                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[5];
+                //LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[5];
                 break;
             case 6:
                 LanguageEnum = LanguageEnumerated.Arabic;
-                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[6];
+                //LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[6];
                 break;
             case 7:
                 LanguageEnum = LanguageEnumerated.Portuguese;
-                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[7];
+                //LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[7];
                 break;
             case 8:
                 LanguageEnum = LanguageEnumerated.German;
-                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[8];
+                //LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[8];
                 break;
 
         }

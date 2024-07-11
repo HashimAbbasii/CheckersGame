@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 public class GameRuleManager : MonoBehaviour
 {
@@ -21,6 +22,45 @@ public class GameRuleManager : MonoBehaviour
         }
 
         MyAwake();
+
+
+        AudioManager.Instance.audioMixer.GetFloat("Music", out var mVal);
+        AudioManager.Instance.audioMixer.GetFloat("VFX", out var vVal);
+
+        if (mVal > -40)
+        {
+            //Music is On
+            musicBtn.image.sprite = OnMusicToggle;
+            BmusicBtn.image.sprite = BOnMusicToggle;
+            musicToggle = true;
+
+
+        }
+        else
+        {
+            //Music is off
+            musicBtn.image.sprite = OffMusicToggle;
+            BmusicBtn.image.sprite = BOffMusicToggle;
+            musicToggle = false;
+
+
+        }
+
+        if (vVal > -40)
+        {
+
+            soundBtn.image.sprite = OnSoundToggle;
+            BsoundBtn.image.sprite = BOnSoundToggle;
+            soundToggle = true;
+
+        }
+        else
+        {
+            soundBtn.image.sprite = OffSoundToggle;
+            BsoundBtn.image.sprite = BOffSoundToggle;
+            soundToggle = false;
+
+        }
     }
 
     #endregion
@@ -29,12 +69,49 @@ public class GameRuleManager : MonoBehaviour
     public bool doKingPromotionBetweenFlow;
     public bool flyingKingMovement;
     public bool breakFlowWhenPromoted;
+    [Header("BottomMenuButtons")]
+    public Button BsoundBtn;
+    public Button BmusicBtn;
+    public Button BfullScreenBtn;
+
+
+    [Header("ButtonSprites")]
+    public Sprite OnSoundToggle;
+    public Sprite OffSoundToggle;
+    public Sprite OnMusicToggle;
+    public Sprite OffMusicToggle;
+    public Sprite OnFullScreenToggle;
+    public Sprite OffFullScreenToggle;
+
+
+    [Header("TopMenuButtons")]
+    public Button soundBtn;
+    public Button musicBtn;
+    public Button fullScreenBtn;
+
+
+    [Header("Bools")]
+    public bool fullscreenToggle = false;
+    public bool soundToggle = false;
+    public bool musicToggle = false;
+    private bool isToggle = true;
+
+
+    [Header("BottomButtonSprites")]
+    public Sprite BOnSoundToggle;
+    public Sprite BOffSoundToggle;
+    public Sprite BOnMusicToggle;
+    public Sprite BOffMusicToggle;
+    public Sprite BOnFullScreenToggle;
+    public Sprite BOffFullScreenToggle;
 
 
     [Header("Board Resolution")]
     public GameObject cameraPosition;
     public GameObject profile1;
     public GameObject profile2;
+
+    public GameObject bottomPanel;
 
     public float gameTime;
 
@@ -97,6 +174,8 @@ public class GameRuleManager : MonoBehaviour
                 {
                     var cameraPositionTransform = cameraPosition.transform;
                     cameraPositionTransform.position = new Vector3(cameraPositionTransform.position.x, 5.3f, cameraPositionTransform.position.z);
+                    bottomPanel.gameObject.SetActive(true);
+                    bottomPanel.gameObject.SetActive(true);
 
 
                 }
@@ -121,5 +200,51 @@ public class GameRuleManager : MonoBehaviour
                SystemInfo.operatingSystem.ToLower().Contains("ios");
     }
 
+    public void ToggleBoolMusic()
+    {
 
+        // Debug.Log("ToggleBoolSound");
+        musicToggle = !musicToggle;
+
+        AudioManager.Instance.ToggleMusicSound(musicToggle);
+
+        if (musicToggle)
+        {
+            // Debug.Log("true");
+            //musicSoundToggleAnimator.Play("Music Anim Reverse");
+            musicBtn.image.sprite = OnMusicToggle;
+            BmusicBtn.image.sprite = BOnMusicToggle;
+        }
+        else
+        {
+            Debug.Log("false");
+            //musicSoundToggleAnimator.Play("Music Anim");
+            musicBtn.image.sprite = OffMusicToggle;
+            BmusicBtn.image.sprite = BOffMusicToggle;
+        }
+
+    }
+
+
+    public void MenuBoolSound()
+    {
+        soundToggle = !soundToggle;
+
+        AudioManager.Instance.ToggleVFXSound(soundToggle);
+
+        if (soundToggle)
+        {
+            //  Debug.Log("true");
+            // VfxSoundToggleAnimator.Play("vfx sound Anim Reverse");
+            soundBtn.image.sprite = OnSoundToggle;
+            BsoundBtn.image.sprite = BOnSoundToggle;
+        }
+        else
+        {
+            //   Debug.Log("false");
+            // VfxSoundToggleAnimator.Play("vfx sound Anim");
+            soundBtn.image.sprite = OffSoundToggle;
+            BsoundBtn.image.sprite = BOffSoundToggle;
+        }
+    }
 }

@@ -272,4 +272,16 @@ public class AlwaysOnCanvas : MonoBehaviour
 
     #endregion
 
+    #region LanguageChange
+
+    public void LanguageChange(int index)
+    {
+        ManagerHandler.Instance.gameManager.languageManager.LanguageSelect(index);
+    }
+    public void LanguageChangeForAndoid(int index)
+    {
+        ManagerHandler.Instance.gameManager.languageManager.LanguageSelectForAndroid(index);
+    }
+    #endregion
+
 }
