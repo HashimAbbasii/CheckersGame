@@ -24,6 +24,9 @@ public class LanguageManager : MonoBehaviour
     public Material arabicMaterial;
 
     public TMP_Dropdown LanguageDropdown;
+ 
+    public TMP_Dropdown LanguageDropdownForAndroid;
+
     public List<Sprite> flags;
 
     public LanguageEnumerated LanguageEnum
@@ -93,6 +96,57 @@ public class LanguageManager : MonoBehaviour
 
         }
     }
+
+
+    //.........................DropDown For Android .....................//
+
+    public void LanguageSelectForAndroid(int index)
+    {
+        Debug.Log("LanguageSelect Called");
+
+        switch (index)
+        {
+            case 0:
+                LanguageEnum = LanguageEnumerated.English;
+                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[0];
+                break;
+            case 1:
+                LanguageEnum = LanguageEnumerated.Spanish;
+                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[1];
+                break;
+            case 2:
+                LanguageEnum = LanguageEnumerated.Russian;
+                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[2];
+                break;
+            case 3:
+                LanguageEnum = LanguageEnumerated.Ukrainian;
+                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[3];
+                break;
+            case 4:
+                LanguageEnum = LanguageEnumerated.French;
+                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[4];
+                break;
+            case 5:
+                LanguageEnum = LanguageEnumerated.Italian;
+                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[5];
+                break;
+            case 6:
+                LanguageEnum = LanguageEnumerated.Arabic;
+                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[6];
+                break;
+            case 7:
+                LanguageEnum = LanguageEnumerated.Portuguese;
+                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[7];
+                break;
+            case 8:
+                LanguageEnum = LanguageEnumerated.German;
+                LanguageDropdownForAndroid.GetComponent<Image>().sprite = flags[8];
+                break;
+
+        }
+    }
+
+
 
 
 }
