@@ -78,6 +78,10 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     public GameObject MusicLandScape;
     public GameObject SoundLandScape;
 
+
+    [Header("DropDown")]
+    public GameObject DropDownHorizontal;
+
     //..........................LandScape Ended Variable.................................//
 
 
@@ -781,17 +785,8 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
                     AllButtonTimeLandScapeRect.sizeDelta = new Vector2(500f, 400f);
                     AllButtonTimeLandScapeRect.localScale = new Vector3(1.5f, 1.5f, 1.5f);
 
-
-
-
-
-
-
-                    #endregion
-
-
-
-                    #region BottonPanel For LandScape
+                      #endregion
+                   #region BottonPanel For LandScape
 
                     RectTransform BottomLandScapeRect = BottomLandScape.GetComponent<RectTransform>();
                     AllButtonTimeLandScapeRect.anchoredPosition = new Vector2(0f, 0f);
@@ -817,7 +812,15 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
                     //AllButtonTimeLandScapeRect.anchoredPosition = new Vector2(0f, 0f);
                     //AllButtonTimeLandScapeRect.sizeDelta = new Vector2(500f, 400f);
                     SoundLandScapeRect.localScale = new Vector3(0.5f, 0.5f, 0.5f);
-                  
+
+
+
+                    #endregion
+
+
+                    #region _DropDownLanguage
+                    RectTransform dropDownRect= DropDownHorizontal.GetComponent<RectTransform>();
+                    dropDownRect.localScale = new Vector3(1.5f, 1.5f);
 
 
                     #endregion
