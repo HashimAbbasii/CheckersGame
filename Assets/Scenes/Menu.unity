@@ -4436,25 +4436,25 @@ MonoBehaviour:
   NextButton: {fileID: 1078628935528145639}
   toggleButton: {fileID: 0}
   bottomPanelForLandScape: {fileID: 0}
-  logoSplashLandScape: {fileID: 0}
-  logoMainMenuLandScape: {fileID: 0}
-  ButtonMainMenuLandScape: {fileID: 0}
-  LogoOnlineModeLandScape: {fileID: 0}
-  OfflineModeButtonLandScape: {fileID: 0}
-  humanText: {fileID: 0}
-  ComputerText: {fileID: 0}
-  gameRulesLandScape: {fileID: 0}
-  FeatureLandScape: {fileID: 0}
-  BackGroundLandScape: {fileID: 0}
-  nextLandScape: {fileID: 0}
-  nextFont: {fileID: 0}
-  TopButtonLandScape: {fileID: 0}
-  AllButtonLandScape: {fileID: 0}
-  AllButtonTimeLandScape: {fileID: 0}
-  BottomLandScape: {fileID: 0}
-  infoLandScape: {fileID: 0}
-  MusicLandScape: {fileID: 0}
-  SoundLandScape: {fileID: 0}
+  logoSplashLandScape: {fileID: 386895917}
+  logoMainMenuLandScape: {fileID: 685528031}
+  ButtonMainMenuLandScape: {fileID: 794160282}
+  LogoOnlineModeLandScape: {fileID: 1190913147}
+  OfflineModeButtonLandScape: {fileID: 1492437572}
+  humanText: {fileID: 589529715}
+  ComputerText: {fileID: 1946492758}
+  gameRulesLandScape: {fileID: 1078628936100303093}
+  FeatureLandScape: {fileID: 1669538816}
+  BackGroundLandScape: {fileID: 1078628936166528516}
+  nextLandScape: {fileID: 1078628935528145639}
+  nextFont: {fileID: 1078628934602738271}
+  TopButtonLandScape: {fileID: 1183463826}
+  AllButtonLandScape: {fileID: 2392535152794917802}
+  AllButtonTimeLandScape: {fileID: 358367360}
+  BottomLandScape: {fileID: 35416900}
+  infoLandScape: {fileID: 711975650}
+  MusicLandScape: {fileID: 1000561209}
+  SoundLandScape: {fileID: 975870224}
   TitleScreenAnimator: {fileID: 2036665577}
   TimeText: {fileID: 2392535153608942225}
   TimeTextOnline: {fileID: 0}
