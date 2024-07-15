@@ -35,6 +35,13 @@ public class TurnTextChanger : MonoBehaviour
 
     public void ChangeTurnText(PawnColor pawnColor)
     {
+
+        //if (DataManager.Instance.currentMode == GameMode.WhiteMode)
+        //{
+
+        //}
+
+
         if(pawnColor == PawnColor.White)
         {
             turnText.text = "White".ToUpper() + "'S TURN";
@@ -61,5 +68,32 @@ public class TurnTextChanger : MonoBehaviour
         }
         //turnText.text = pawnColor.ToString().ToUpper() + "'S TURN";
         textAnimator.SetTrigger("NextTurn");
+    }
+    public void TextAnimate()
+    {
+        if (DataManager.Instance.currentMode == GameMode.WhiteMode)
+        {
+            turnText.text = "White".ToUpper() + "'S TURN";
+            Debug.Log("White Turn");
+
+            player1HighlightImg1.gameObject.SetActive(true);
+            player1HighlightImg2.gameObject.SetActive(true);
+            player0HighlightImg1.gameObject.SetActive(false);
+            player0HighlightImg2.gameObject.SetActive(false);
+        }
+        else if(DataManager.Instance.currentMode == GameMode.BlackMode)
+        {
+            Debug.Log("Black Turn");
+            turnText.text = "White".ToUpper() + "'S TURN";
+            player0HighlightImg1.gameObject.SetActive(true);
+            player0HighlightImg2.gameObject.SetActive(true);
+            player1HighlightImg1.gameObject.SetActive(false);
+            player1HighlightImg2.gameObject.SetActive(false);
+        }
+        //else if(DataManager.Instance.currentMode == GameMode.RandomMode)
+        //{
+        //    if()
+
+        //}
     }
 }

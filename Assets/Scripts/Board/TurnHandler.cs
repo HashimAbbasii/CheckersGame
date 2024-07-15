@@ -64,6 +64,8 @@ public class TurnHandler : MonoBehaviour
 
     private void Start()
     {
+        TurnTextChanger.TextAnimate();
+       // FirstTextAnimate = true;
 
         int boardSize = GetComponent<ITilesGenerator>().BoardSize;
         int pawnRows = GetComponent<PawnsGenerator>().PawnRows;
@@ -162,11 +164,22 @@ public class TurnHandler : MonoBehaviour
         }
 
     }
-
+    public bool FirstTextAnimate = false;
     public void NextTurn()
     {
         turn = turn == PawnColor.Black ? PawnColor.White : PawnColor.Black;
-        TurnTextChanger.ChangeTurnText(turn);
+
+       
+        
+
+         
+        
+       
+       
+            
+           TurnTextChanger.ChangeTurnText(turn);
+
+        
         if (isGameVsCPU && turn == PawnColor.White)
         {
             cpuPlayer.DoCPUMove();
