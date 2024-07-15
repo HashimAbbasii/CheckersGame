@@ -11070,6 +11070,7 @@ GameObject:
   - component: {fileID: 582330485}
   - component: {fileID: 582330487}
   - component: {fileID: 582330488}
+  - component: {fileID: 582330489}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -11140,6 +11141,18 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 3bdbac8aa8f27a549813d19350872c58, type: 3}
   - {fileID: 21300000, guid: 5cd5e3358ac05cf4d8db7e52f9e9522c, type: 3}
 --- !u!114 &582330488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582330484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49a49aeaf6d4c0a4f816867eed204bd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &582330489
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -14569,6 +14582,8 @@ GameObject:
   - component: {fileID: 749889641}
   - component: {fileID: 749889640}
   - component: {fileID: 749889644}
+  - component: {fileID: 749889646}
+  - component: {fileID: 749889645}
   m_Layer: 5
   m_Name: AlwaysOnCanvas
   m_TagString: Untagged
@@ -14702,6 +14717,34 @@ MonoBehaviour:
   pauseBtn: {fileID: 0}
   HumanMode: 0
   AiMode: 0
+--- !u!114 &749889645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749889639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b33bcd9958317ea4a971a41420550421, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enterFullscreenBtn: {fileID: 0}
+  exitFullscreenBtn: {fileID: 0}
+  exitFullscreenToggle: {fileID: 0}
+  fullScreenToggleSlider: {fileID: 0}
+--- !u!114 &749889646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749889639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49a49aeaf6d4c0a4f816867eed204bd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &756004216
 GameObject:
   m_ObjectHideFlags: 0
@@ -20179,6 +20222,7 @@ GameObject:
   m_Component:
   - component: {fileID: 970401730}
   - component: {fileID: 970401731}
+  - component: {fileID: 970401732}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -20224,7 +20268,19 @@ MonoBehaviour:
   audioManager: {fileID: 1382404520}
   gameManager: {fileID: 582330485}
   photonManager: {fileID: 939428340}
-  fullScreenWebGLManager: {fileID: 739912600}
+  fullScreenWebGLManager: {fileID: 970401732}
+--- !u!114 &970401732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 970401729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49a49aeaf6d4c0a4f816867eed204bd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &974984937
 GameObject:
   m_ObjectHideFlags: 0
