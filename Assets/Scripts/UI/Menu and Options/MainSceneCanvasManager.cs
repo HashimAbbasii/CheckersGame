@@ -125,6 +125,10 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     public GameObject MusicLandScape;
     public GameObject SoundLandScape;
 
+    [Header("Online Lobby For Horizontal")]
+    public GameObject logoLobbyLandScape;
+    public GameObject ButtonsLandscape;
+
 
     [Header("DropDown")]
     public GameObject DropDownHorizontal;
@@ -1012,11 +1016,26 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
                     #endregion
 
 
+                    #region _Lobby LandScape
+
+                    RectTransform logoLobbyLandScapeRect = logoLobbyLandScape.GetComponent<RectTransform>();
+                    logoLobbyLandScapeRect.anchoredPosition = new Vector2(0f, 278f);
+                    logoLobbyLandScapeRect.sizeDelta = new Vector2(1600f, 406f);
+                    logoLobbyLandScapeRect.localScale = new Vector3(1f, 1f, 1f);
+
+
+                    RectTransform ButtonsLandscapeRect = ButtonsLandscape.GetComponent<RectTransform>();
+                    //logoLobbyLandScapeRect.anchoredPosition = new Vector2(0f, 278f);
+                    //logoLobbyLandScapeRect.sizeDelta = new Vector2(1600f, 406f);
+                    ButtonsLandscapeRect.localScale = new Vector3(1.5f, 1.5f, 1.5f);
+
+
+                    #endregion
+
+
                     #region _DropDownLanguage
-                    RectTransform dropDownRect= DropDownHorizontal.GetComponent<RectTransform>();
+                    RectTransform dropDownRect = DropDownHorizontal.GetComponent<RectTransform>();
                     dropDownRect.localScale = new Vector3(1.5f, 1.5f);
-
-
                     #endregion
 
 

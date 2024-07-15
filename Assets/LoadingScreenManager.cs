@@ -7,6 +7,7 @@ public class LoadingScreenManager : MonoBehaviour
     [Header("Screens")]
     public GameObject LoadingScreen;
     public GameObject TitleScreen;
+    public GameObject ToggleButton;
 
 
     private void Start()
@@ -20,6 +21,9 @@ public class LoadingScreenManager : MonoBehaviour
 
         LoadingScreen.gameObject.SetActive(false);
         TitleScreen.gameObject.SetActive(true);
+        ToggleButton.gameObject.SetActive(true);
+
+
     }
 
 }

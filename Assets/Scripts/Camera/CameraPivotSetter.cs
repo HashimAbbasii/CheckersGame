@@ -4,12 +4,13 @@ public class CameraPivotSetter : MonoBehaviour
 {
     public GameObject Board;
 
-    private int boardSize;
+    public int boardSize;
 
     private void Start()
     {
         var tilesGenerator = Board.GetComponent<ITilesGenerator>();
         boardSize = tilesGenerator.BoardSize;
+        Debug.Log("Board" + boardSize);
         SetPivotInCenter();
     }
 
