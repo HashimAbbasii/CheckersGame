@@ -12,6 +12,7 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
     public LocalizedTextTMP scoreTextPausePanel;
     public LocalizedTextTMP scoreTextGameOverPanel;
     public LocalizedTextTMP scoreTextYouWinPanel;
+    public LocalizedTextTMP scoreTextConnectionTimeoOutPanel;
 
     public LocalizedTextTMP scoreTextPlayer1PlayerVsPlayerPausePanel;
     public LocalizedTextTMP scoreTextPlayer1VsPlayerGameOverPausePanel;

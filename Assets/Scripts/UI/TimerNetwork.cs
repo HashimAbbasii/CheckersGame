@@ -19,6 +19,7 @@ public class TimerNetwork : MonoBehaviour
     public TextMeshProUGUI gameOverPanelTimer;
     public TextMeshProUGUI hVHPanelTimer;
     public TextMeshProUGUI pausePanelTimer;
+    public TextMeshProUGUI ConnectionTimeOutTimer;
     public bool TimerRunning { get; set; }
  
     private void Start()
@@ -48,7 +49,8 @@ public class TimerNetwork : MonoBehaviour
             youWinPanelTimer.text = FormatTime(time);
             gameOverPanelTimer.text = FormatTime(time);
             hVHPanelTimer.text = FormatTime(time);
-           
+            ConnectionTimeOutTimer.text = FormatTime(time);
+
             yield return new WaitForSeconds(1f);
         }
         pausePanelTimer.text = FormatTime(time);
