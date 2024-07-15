@@ -11,6 +11,7 @@ using Assets.SimpleLocalization.Scripts;
 using System.Threading;
 using Photon.Pun;
 using Photon.Realtime;
+using Random = UnityEngine.Random;
 //using WebSocketSharp;
 
 
@@ -257,10 +258,13 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     public Image keyboardPanelImg2;
     public GameObject keyboardCanvas;
 
-
     public FullscreenWebGLManager fullScreenWebGLManager;
 
     public static MainSceneCanvasManager Instance { get; set; }
+
+
+    [Header("Game Rules and Mode Related")]
+    public GameRules gameRules;
 
 #if UNITY_WEBGL
 
@@ -526,6 +530,57 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
             SceneManager.LoadSceneAsync(ManagerHandler.Instance.dataManager.offlineScene, LoadSceneMode.Single);
         }
     }
+
+    public void WhiteMode()
+    {
+        if (AlwaysOnCanvas.Instance.AiMode)
+        {
+            SetMode(GameMode.WhiteMode);
+
+        }
+    }
+    public void BlackMode()
+    {
+        if (AlwaysOnCanvas.Instance.AiMode)
+        {
+
+            SetMode(GameMode.BlackMode);
+        }
+
+    }
+
+    public void RandomMode()
+    {
+        if (AlwaysOnCanvas.Instance.AiMode)
+        {
+
+            GameMode randomMode = Random.Range(0, 2) == 0 ? GameMode.BlackMode : GameMode.WhiteMode;
+            SetMode(randomMode);
+        }
+    }
+
+    private void SetMode(GameMode mode)
+    {
+        //currentMode = mode;
+        DataManager.Instance.currentMode = mode;
+        Debug.Log($"Current Mode: {DataManager.Instance.currentMode}");
+
+        // Add your mode handling logic here
+        switch (DataManager.Instance.currentMode)
+        {
+            case GameMode.BlackMode:
+                // Handle Black Mode
+                break;
+            case GameMode.WhiteMode:
+                // Handle White Mode
+                break;
+            case GameMode.RandomMode:
+                // Handle Random Mode
+                break;
+        }
+
+    }
+
 
 
     //..................Set the resolution of the Screen according to the LandScape or Portrait mode.....................//

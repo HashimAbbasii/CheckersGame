@@ -4557,7 +4557,9 @@ MonoBehaviour:
   keyboardPanelImg: {fileID: 0}
   keyboardPanelImg2: {fileID: 0}
   keyboardCanvas: {fileID: 0}
+  Toggle: {fileID: 89621225}
   fullScreenWebGLManager: {fileID: 193921762}
+  gameRules: 0
 --- !u!114 &193921762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9039,7 +9041,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LoadingScreen: {fileID: 450790447}
   TitleScreen: {fileID: 2036665575}
-  ToggleButton: {fileID: 89621225}
 --- !u!1 &454336460
 GameObject:
   m_ObjectHideFlags: 0
@@ -53951,8 +53952,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1526354620}
-        m_TargetAssemblyTypeName: DataManager, Assembly-CSharp
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: RandomMode
         m_Mode: 1
         m_Arguments:
@@ -54257,8 +54258,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1526354620}
-        m_TargetAssemblyTypeName: DataManager, Assembly-CSharp
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: BlackMode
         m_Mode: 1
         m_Arguments:
@@ -55577,8 +55578,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1526354620}
-        m_TargetAssemblyTypeName: DataManager, Assembly-CSharp
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: WhiteMode
         m_Mode: 1
         m_Arguments:

@@ -62,8 +62,8 @@ public class DataManager : MonoBehaviour
     {
         if (AlwaysOnCanvas.Instance.AiMode)
         {
-
-           SetMode(GameMode.BlackMode);
+            MainSceneCanvasManager.Instance.BlackMode();
+           // SetMode(GameMode.BlackMode);
         }
         
     }
@@ -71,7 +71,8 @@ public class DataManager : MonoBehaviour
     {
         if (AlwaysOnCanvas.Instance.AiMode)
         {
-            SetMode(GameMode.WhiteMode);
+            MainSceneCanvasManager.Instance.WhiteMode();
+            //SetMode(GameMode.WhiteMode);
 
         }
     }
@@ -79,9 +80,9 @@ public class DataManager : MonoBehaviour
     {
         if (AlwaysOnCanvas.Instance.AiMode)
         {
-
-            GameMode randomMode = Random.Range(0, 2) == 0 ? GameMode.BlackMode : GameMode.WhiteMode;
-        SetMode(randomMode);
+            MainSceneCanvasManager.Instance.RandomMode();
+        //    GameMode randomMode = Random.Range(0, 2) == 0 ? GameMode.BlackMode : GameMode.WhiteMode;
+        //SetMode(randomMode);
         }
     }
 
@@ -111,6 +112,7 @@ public class DataManager : MonoBehaviour
     private void SetMode(GameMode mode)
     {
         currentMode = mode;
+
         Debug.Log($"Current Mode: {currentMode}");
 
         // Add your mode handling logic here
