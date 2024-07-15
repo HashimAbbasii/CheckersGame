@@ -79,6 +79,8 @@ public class NetworkPlayer : MonoBehaviour
                 LanguageManager.OnVariableChanged();
                 GameplayCanvasHandlerNetwork.Instance.scoreTextYouWinPanel.variableText = NetworkGameManager.Instance.playerScore[0].text;
                 LanguageManager.OnVariableChanged();
+                GameplayCanvasHandlerNetwork.Instance.scoreTextConnectionTimeoOutPanel.variableText = NetworkGameManager.Instance.playerScore[0].text;
+                LanguageManager.OnVariableChanged();
 
 
                 ///////////////////////////////////////////////////////////////////////////////////////////////////
