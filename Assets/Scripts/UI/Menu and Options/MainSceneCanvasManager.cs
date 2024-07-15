@@ -12,11 +12,14 @@ using System.Threading;
 using Photon.Pun;
 using Photon.Realtime;
 using Random = UnityEngine.Random;
+using Photon.Pun.Demo.PunBasics;
 //using WebSocketSharp;
 
 
 public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 {
+    public GameObject photon;
+    public PhotonManager PhotonManager;
     [Header("Splash Screen Loading")]
     public GameObject loadingSplashScreen;
 
@@ -287,6 +290,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     // }
     private void Update()
     {
+        PhotonManager= photon.GetComponent<PhotonManager>();
         if (string.IsNullOrEmpty(userName.text))
         {
             InputLogin.interactable = false;
@@ -307,7 +311,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     }
     public void BackFromPlayerList()
     {
-        ManagerHandler.Instance.photonManager.BackFromPlayerList();
+        PhotonManager.BackFromPlayerList();
     }
     //public void BackFromRoomList()
     //{
@@ -326,7 +330,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     {
         ManagerHandler.Instance.audioManager.ButtonClicked();
         LobbyPanel.gameObject.SetActive(false);
-        ManagerHandler.Instance.photonManager.RoomListBtnClicked();
+        PhotonManager.RoomListBtnClicked();
     }
 
     public void TimeSelectPanel()
@@ -345,7 +349,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
     public void OnLoginClick()
     {
-        ManagerHandler.Instance.photonManager.OnLoginClick();
+        PhotonManager.OnLoginClick();
         ManagerHandler.Instance.audioManager.ButtonClicked();
         
     }
@@ -361,7 +365,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     public void OnClickRoomCreate()
     {
         ManagerHandler.Instance.audioManager.ButtonClicked();
-        ManagerHandler.Instance.photonManager.OnClickRoomCreate();
+        PhotonManager.OnClickRoomCreate();
         ManagerHandler.Instance.networkManager.isOnlineGame = true;
     }
 
