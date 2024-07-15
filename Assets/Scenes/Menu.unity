@@ -865,8 +865,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 138}
-  m_SizeDelta: {x: 10030, y: 210}
+  m_AnchoredPosition: {x: 0, y: 100.46387}
+  m_SizeDelta: {x: 1920, y: 134.9277}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &35416902
 MonoBehaviour:
@@ -4458,6 +4458,10 @@ MonoBehaviour:
   TimeallButtonOnline: {fileID: 1600484860}
   toggleButton: {fileID: 0}
   bottomPanelForLandScape: {fileID: 0}
+  LocalizationLandScape: {fileID: 0}
+  SoundLandScape: {fileID: 975870224}
+  MusicLandScape: {fileID: 1000561209}
+  InfoLandScape: {fileID: 0}
   logoSplashLandScape: {fileID: 386895917}
   logoMainMenuLandScape: {fileID: 685528031}
   ButtonMainMenuLandScape: {fileID: 794160282}
@@ -4475,10 +4479,16 @@ MonoBehaviour:
   AllButtonTimeLandScape: {fileID: 358367360}
   BottomLandScape: {fileID: 35416900}
   infoLandScape: {fileID: 711975650}
-  MusicLandScape: {fileID: 1000561209}
-  SoundLandScape: {fileID: 975870224}
-  logoLobbyLandScape: {fileID: 0}
-  ButtonsLandscape: {fileID: 0}
+
+  MusicLandScapeBottom: {fileID: 0}
+  SoundLandScapeBottom: {fileID: 0}
+  InputField: {fileID: 118109448}
+  PlaceHolder: {fileID: 511349941}
+  EnterNameLandscape: {fileID: 1301943619}
+  FontSizeEnterName: {fileID: 1301943621}
+  LoginButtonForLandScape: {fileID: 1992971095}
+  loginTextForLandscape: {fileID: 974984941}
+
   DropDownHorizontal: {fileID: 0}
   TitleScreenAnimator: {fileID: 2036665577}
   TimeText: {fileID: 2392535153608942225}
@@ -15957,7 +15967,7 @@ RectTransform:
   m_GameObject: {fileID: 818655680}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.6187, y: 1.6187, z: 1.6187}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1.6187}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 303397818}
@@ -42186,7 +42196,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2033332575
 RectTransform:
   m_ObjectHideFlags: 0
