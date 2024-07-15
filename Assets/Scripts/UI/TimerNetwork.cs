@@ -3,28 +3,29 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using Assets.SimpleLocalization.Scripts;
 
 public class TimerNetwork : MonoBehaviour
 {
     public float DigitsSpacing;
 
-    private TextMeshProUGUI timerText;
+    private LocalizedTextTMP timerText;
     private float time;
     private int seconds;
     private int minutes;
     private int hours;
 
     [Header("DisplayInPanels")]
-    public TextMeshProUGUI youWinPanelTimer;
-    public TextMeshProUGUI gameOverPanelTimer;
-    public TextMeshProUGUI hVHPanelTimer;
-    public TextMeshProUGUI pausePanelTimer;
-    public TextMeshProUGUI ConnectionTimeOutTimer;
+    public LocalizedTextTMP youWinPanelTimer;
+    public LocalizedTextTMP gameOverPanelTimer;
+    public LocalizedTextTMP hVHPanelTimer;
+    public LocalizedTextTMP pausePanelTimer;
+    public LocalizedTextTMP ConnectionTimeOutTimer;
     public bool TimerRunning { get; set; }
  
     private void Start()
     {
-        timerText = GetComponent<TextMeshProUGUI>();
+        timerText = GetComponent<LocalizedTextTMP>();
         time = 0;
     }
 
@@ -46,14 +47,19 @@ public class TimerNetwork : MonoBehaviour
     {
         while (!TimerRunning)
         {
-            youWinPanelTimer.text = FormatTime(time);
-            gameOverPanelTimer.text = FormatTime(time);
-            hVHPanelTimer.text = FormatTime(time);
-            ConnectionTimeOutTimer.text = FormatTime(time);
+            youWinPanelTimer.variableText = FormatTime(time);
+            LanguageManager.OnVariableChanged();
+            gameOverPanelTimer.variableText = FormatTime(time);
+            LanguageManager.OnVariableChanged();
+            hVHPanelTimer.variableText = FormatTime(time);
+            LanguageManager.OnVariableChanged();
+            ConnectionTimeOutTimer.variableText = FormatTime(time);
+            LanguageManager.OnVariableChanged();
 
             yield return new WaitForSeconds(1f);
         }
-        pausePanelTimer.text = FormatTime(time);
+        pausePanelTimer.variableText = FormatTime(time);
+        LanguageManager.OnVariableChanged();
     }
 
     private void UpdateTimer()
@@ -63,7 +69,8 @@ public class TimerNetwork : MonoBehaviour
 
     private void SetTimerText()
     {
-        timerText.text = FormatTime(time);
+        timerText.variableText = FormatTime(time);
+        LanguageManager.OnVariableChanged();
     }
 
     private string FormatTime(float timeValue)
