@@ -487,6 +487,11 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     {
        StartCoroutine(LoadScene());
         Debug.Log("Play Button");
+
+        AlwaysOnCanvas.Instance.gameStarted = true;
+        AlwaysOnCanvas.Instance.StartAnimateCoroutine(false);
+        AlwaysOnCanvas.Instance.menuToggle = false;
+
         //TitleScreenAnimator.SetTrigger("PlayGame");
 
     }
