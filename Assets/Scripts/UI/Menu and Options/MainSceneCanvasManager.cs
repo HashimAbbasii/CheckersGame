@@ -38,6 +38,53 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     public GameObject SelectFeature;
     public GameObject NextButton;
 
+    [Header("Online Mode Input Field")]
+    public GameObject InputArea;
+    public GameObject EnterName;
+    public TextMeshProUGUI enterNameText;
+    public GameObject LoginButtonOnlineMode;
+
+
+
+
+    [Header("Lobby Online Mode")]
+    public GameObject LobbyLogo;
+    public GameObject LobbyButton;
+
+    [Header("Online Mode Create Room")]
+    public GameObject InputAreaCreateRoom;
+    public GameObject EnterNameCreateRoom;
+    public TextMeshProUGUI enterNameTextCreateRoom;
+    public GameObject LoginButtonOnlineModeCreateRoom;
+
+    [Header("Online Mode Inside Room")]
+
+    public GameObject ScrollView;
+    public GameObject HeadingText;
+    public TextMeshProUGUI headingSet;
+    public GameObject SearchBar;
+
+
+    [Header("Online Mode Inside Room")]
+
+    public GameObject ScrollViewInsideRoom;
+    public GameObject HeadingTextInsideRoom;
+    public TextMeshProUGUI headingSetInsideRoom;
+    //public GameObject SearchBar;
+
+    [Header("Select Game Rule")]
+    public GameObject SelectgameRulesOnline;
+    public GameObject SelectBackGroundOnline;
+    public GameObject SelectFeatureOnline;
+    public GameObject NextButtonOnline;
+
+
+    [Header("Time Selection For Online")]
+    public GameObject TimeallButtonOnline;
+
+
+
+
     //...................For LandScape Mode........................//
 
     public GameObject toggleButton;
@@ -81,6 +128,8 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
     [Header("DropDown")]
     public GameObject DropDownHorizontal;
+
+   
 
     //..........................LandScape Ended Variable.................................//
 
@@ -548,7 +597,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
 
                         //...................Panel For Rule Set..............................//
-                        #region
+                        #region _Select GameRule
                         RectTransform SelectgameRulesRect = SelectgameRules.GetComponent<RectTransform>();
                         SelectgameRulesRect.anchoredPosition = new Vector2(0f, 964.7f);
                         SelectgameRulesRect.sizeDelta = new Vector2(700f, 600f);
@@ -569,21 +618,166 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
                         SelectNextRect.sizeDelta = new Vector2(1216f, 216f);
                         SelectNextRect.localScale = new Vector3(0.9f, 0.9f, 0.9f);
 
-                        #endregion
+                    #endregion
 
 
-                        //RectTransform RoomListSearchBarRectTransform = RoomListSearchBar.GetComponent<RectTransform>();
-                        //RoomListSearchBarRectTransform.anchoredPosition = new Vector2(-1.4314f, 824f);
-                        //RoomListSearchBarRectTransform.sizeDelta = new Vector2(905.1232f, 54.3284f);
-                        //RoomListSearchBarRectTransform.localScale = new Vector3(1f, 1f, 1f);
+                    #region _OnlineMode
+                    //.......................Input Field Area..............................//
+                    RectTransform InputAreaRect = InputArea.GetComponent<RectTransform>();
+                    InputAreaRect.anchoredPosition = new Vector2(0f, 135f);
+                    InputAreaRect.sizeDelta = new Vector2(0f, 50f);
+                    InputAreaRect.localScale = new Vector3(2.4f, 2.4f, 2.4f);
 
-                        //RectTransform RoomListScrollViewRectTransform = RoomListScrollView.GetComponent<RectTransform>();
-                        //RoomListScrollViewRectTransform.anchoredPosition = new Vector2(-1.4299f, 300.8922f);
-                        //RoomListScrollViewRectTransform.sizeDelta = new Vector2(905.12f, 943.9157f);
-                        //RoomListScrollViewRectTransform.localScale = new Vector3(1f, 1f, 1f);
+                    //...........................Enter Name..........................//
+
+                    RectTransform EnterNameRect = EnterName.GetComponent<RectTransform>();
+                    EnterNameRect.anchoredPosition = new Vector2(-236f, 0.22f);
+                    EnterNameRect.sizeDelta = new Vector2(348f, 66f);
+                    EnterNameRect.localScale = new Vector3(1f, 1f, 1f);
+                    TextMeshProUGUI textName=enterNameText.GetComponent<TextMeshProUGUI>();
+                    textName.fontSize = 33.3f;
+
+                    //............Login Button ..................//
 
 
-                        if (tutorialPanelActiveButtonPressed == true)
+                    RectTransform LoginButtonOnlineModeRect = LoginButtonOnlineMode.GetComponent<RectTransform>();
+                    LoginButtonOnlineModeRect.anchoredPosition = new Vector2(0f, -287f);
+                    LoginButtonOnlineModeRect.sizeDelta = new Vector2(350f, 80f);
+                    LoginButtonOnlineModeRect.localScale = new Vector3(2.6f, 2.6f, 2.6f);
+
+
+
+                    #endregion
+
+                    #region _Lobby
+
+                    RectTransform LobbyLogoRect = LobbyLogo.GetComponent<RectTransform>();
+                    RectTransform LobbyButtonRect = LobbyButton.GetComponent<RectTransform>();
+                    LobbyLogoRect.anchoredPosition = new Vector2(-29.04f, 466f);
+                    LobbyLogoRect.localScale = new Vector3(1.08f, 1.31f);
+                    LobbyButtonRect.localScale = new Vector3(2.6f, 2.6f, 2.6f);
+
+                    #endregion
+
+
+                    #region _Create Room 
+
+                    RectTransform InputAreaCreateRoomRect = InputAreaCreateRoom.GetComponent<RectTransform>();
+                    InputAreaCreateRoomRect.anchoredPosition = new Vector2(0f, 135f);
+                    InputAreaCreateRoomRect.sizeDelta = new Vector2(0f, 50f);
+                    InputAreaCreateRoomRect.localScale = new Vector3(2.4f, 2.4f, 2.4f);
+
+                    //...........................Enter Name..........................//
+
+                    RectTransform EnterNameCreateRoomRect = EnterNameCreateRoom.GetComponent<RectTransform>();
+                    EnterNameCreateRoomRect.anchoredPosition = new Vector2(-236f, 0.22f);
+                    EnterNameCreateRoomRect.sizeDelta = new Vector2(348f, 66f);
+                    EnterNameCreateRoomRect.localScale = new Vector3(1f, 1f, 1f);
+                    TextMeshProUGUI textNameCreateRoom = enterNameTextCreateRoom.GetComponent<TextMeshProUGUI>();
+                    textNameCreateRoom.fontSize = 33.3f;
+
+                    //............Login Button ..................//
+
+
+                    RectTransform LoginButtonOnlineModeCreateRoomRect = LoginButtonOnlineModeCreateRoom.GetComponent<RectTransform>();
+                    LoginButtonOnlineModeCreateRoomRect.anchoredPosition = new Vector2(0f, -287f);
+                    LoginButtonOnlineModeCreateRoomRect.sizeDelta = new Vector2(350f, 80f);
+                    LoginButtonOnlineModeCreateRoomRect.localScale = new Vector3(2.6f, 2.6f, 2.6f);
+
+                    #endregion
+
+                    #region _RoomList
+                    RectTransform ScrollViewRect = ScrollView.GetComponent<RectTransform>();
+                    ScrollViewRect.anchoredPosition = new Vector2(-20.51172f, 154f);
+                    ScrollViewRect.sizeDelta = new Vector2(1446f, 2351f);
+
+                    //..............Search Bar......................//
+                    RectTransform SearchBarRect = SearchBar.GetComponent<RectTransform>();
+                    SearchBarRect.anchoredPosition = new Vector2(-1.51172f, -329f);
+                    SearchBarRect.sizeDelta = new Vector2(1250f, 65f);
+                    SearchBarRect.localScale = new Vector3(1.3f, 1.3f, 1.3f);
+
+
+                    //..................Heading Bar..................................//
+                    RectTransform headingSetRect = HeadingText.GetComponent<RectTransform>();
+                    headingSetRect.anchoredPosition = new Vector2(0f, -100f);
+                    headingSetRect.sizeDelta = new Vector2(600f, 50f);
+                    headingSetRect.localScale = new Vector3(1f, 1f, 1f);
+
+
+
+                    //.............   Text Heading.................................//
+                    TextMeshProUGUI heading= headingSet.GetComponent<TextMeshProUGUI>();
+                    heading.fontSize = 80;
+
+                    #endregion
+
+
+                    #region _InsideRoomPanel
+                    RectTransform ScrollViewInsideRoomRect = ScrollViewInsideRoom.GetComponent<RectTransform>();
+                    ScrollViewInsideRoomRect.anchoredPosition = new Vector2(-20.51172f, 154f);
+                    ScrollViewInsideRoomRect.sizeDelta = new Vector2(1446f, 2351f);
+
+
+                    //..................Heading Bar..................................//
+                    RectTransform headingSetInsideRoomRect = HeadingTextInsideRoom.GetComponent<RectTransform>();
+                    headingSetInsideRoomRect.anchoredPosition = new Vector2(0f, -100f);
+                    headingSetInsideRoomRect.sizeDelta = new Vector2(600f, 50f);
+                    headingSetInsideRoomRect.localScale = new Vector3(1f, 1f, 1f);
+
+                    //.............   Text Heading.................................//
+                    TextMeshProUGUI headingInside = headingSetInsideRoom.GetComponent<TextMeshProUGUI>();
+                    headingInside.fontSize = 80;
+
+                    #endregion
+
+
+                    #region _SelectGameRuleOnline
+
+                    RectTransform SelectgameRulesOnlineRect = SelectgameRulesOnline.GetComponent<RectTransform>();
+                    SelectgameRulesOnlineRect.anchoredPosition = new Vector2(0f, 964.7f);
+                    SelectgameRulesOnlineRect.sizeDelta = new Vector2(700f, 600f);
+                    SelectgameRulesOnlineRect.localScale = new Vector3(2.63f, 3.12f, 2.6f);
+
+                    RectTransform SelectBackgoundOnlineRect = SelectBackGroundOnline.GetComponent<RectTransform>();
+                    SelectBackgoundOnlineRect.anchoredPosition = new Vector2(0f, -355f);
+                    SelectBackgoundOnlineRect.sizeDelta = new Vector2(1054f, 503f);
+                    SelectBackgoundOnlineRect.localScale = new Vector3(2.4f, 2.4f, 2.4f);
+
+                    RectTransform SelectFeatureOnlineRect = SelectFeatureOnline.GetComponent<RectTransform>();
+                    SelectFeatureOnlineRect.anchoredPosition = new Vector2(0.09f, 592f);
+                    SelectFeatureOnlineRect.sizeDelta = new Vector2(600f, 50f);
+                    SelectFeatureOnlineRect.localScale = new Vector3(3.03f, 3.35f, 3.032f);
+
+                    RectTransform SelectNextOnlineRect = SelectFeatureOnline.GetComponent<RectTransform>();
+                    SelectNextOnlineRect.anchoredPosition = new Vector2(0.09f, 844f);
+                    SelectNextOnlineRect.sizeDelta = new Vector2(1216f, 216f);
+                    SelectNextOnlineRect.localScale = new Vector3(0.9f, 0.9f, 0.9f);
+
+
+                    #endregion
+
+
+                    #region _TimeSelectionOnline
+
+                    RectTransform TimeAllButtonOnlineRect = TimeallButtonOnline.GetComponent<RectTransform>();
+                    TimeAllButtonOnlineRect.localScale = new Vector3(2.9f, 2.9f);
+
+                    #endregion
+
+
+                    //RectTransform RoomListSearchBarRectTransform = RoomListSearchBar.GetComponent<RectTransform>();
+                    //RoomListSearchBarRectTransform.anchoredPosition = new Vector2(-1.4314f, 824f);
+                    //RoomListSearchBarRectTransform.sizeDelta = new Vector2(905.1232f, 54.3284f);
+                    //RoomListSearchBarRectTransform.localScale = new Vector3(1f, 1f, 1f);
+
+                    //RectTransform RoomListScrollViewRectTransform = RoomListScrollView.GetComponent<RectTransform>();
+                    //RoomListScrollViewRectTransform.anchoredPosition = new Vector2(-1.4299f, 300.8922f);
+                    //RoomListScrollViewRectTransform.sizeDelta = new Vector2(905.12f, 943.9157f);
+                    //RoomListScrollViewRectTransform.localScale = new Vector3(1f, 1f, 1f);
+
+
+                    if (tutorialPanelActiveButtonPressed == true)
                         {
                             //tutorialPanelLandScape.gameObject.SetActive(false);
                             //tutorialPanelPortrait.gameObject.SetActive(true);
