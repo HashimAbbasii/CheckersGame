@@ -4411,6 +4411,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fa4de2228b0ee44faea9e04679368b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  photon: {fileID: 939428338}
+  PhotonManager: {fileID: 0}
   loadingSplashScreen: {fileID: 386895917}
   bottomPanel: {fileID: 35416900}
   mainMenuLogo: {fileID: 685528031}
