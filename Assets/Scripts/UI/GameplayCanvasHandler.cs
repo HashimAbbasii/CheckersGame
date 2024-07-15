@@ -60,6 +60,7 @@ public class GameplayCanvasHandler : MonoBehaviour
     {
         if(ManagerHandler.Instance.dataManager.vsAI)
         {
+            Debug.Log("pause panel");
             pausePanelDifficulty.gameObject.SetActive(true);
             DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
 
