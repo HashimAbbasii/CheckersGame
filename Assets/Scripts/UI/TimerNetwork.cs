@@ -9,7 +9,7 @@ public class TimerNetwork : MonoBehaviour
 {
     public float DigitsSpacing;
 
-    private LocalizedTextTMP timerText;
+    public LocalizedTextTMP timerText;
     private float time;
     private int seconds;
     private int minutes;

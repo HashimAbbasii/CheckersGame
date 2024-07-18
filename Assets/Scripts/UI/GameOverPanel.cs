@@ -65,6 +65,7 @@ public class GameOverPanel : MonoBehaviour
 
     public void LoadMenuScene()
     {
+        AlwaysOnCanvas.Instance.CheckPauseStatus = false;
         AlwaysOnCanvas.Instance.menuToggle = false;
         AlwaysOnCanvas.Instance.StartAnimateCoroutine(false);
         AlwaysOnCanvas.Instance.gameStarted = false; 

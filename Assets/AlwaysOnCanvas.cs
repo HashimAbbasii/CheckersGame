@@ -68,11 +68,15 @@ public class AlwaysOnCanvas : MonoBehaviour
 #endif
 
     }
-
-
+    public GameObject HumanPause;
+    public GameObject OnlinePauseButton;
+    public bool CheckPauseStatus=false;
+    
     #region TopMenu
     public void MenuButtonToggle()
     {
+
+
         if (menuToggle)
         {
             menuToggle = false;
@@ -91,6 +95,26 @@ public class AlwaysOnCanvas : MonoBehaviour
             StartAnimateCoroutine(true);
            // StartCoroutine(AnimateTopMenu(true));
         }
+
+
+        if (CheckPauseStatus == false)
+        {
+            OnlinePauseButton.gameObject.SetActive(false);
+            HumanPause.gameObject.SetActive(false);
+        }
+        else if (AiMode && CheckPauseStatus==true)
+        {
+            
+            HumanPause.gameObject.SetActive(true);
+            OnlinePauseButton.gameObject.SetActive(false);
+           
+        }
+
+         else if (HumanMode && CheckPauseStatus)
+        {
+            HumanPause.gameObject.SetActive(true);
+            OnlinePauseButton.gameObject.SetActive(false);
+        } 
     }
 
     public void StartAnimateCoroutine(bool toggle)

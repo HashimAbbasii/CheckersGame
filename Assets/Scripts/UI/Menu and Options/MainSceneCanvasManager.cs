@@ -482,6 +482,9 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     {
         AlwaysOnCanvas.Instance.AiMode = true;
     }
+    public GameObject pauseButtonForAi;
+    public GameObject pauseButtonForOnline;
+
 
     public void Play()
     {
@@ -491,6 +494,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
         AlwaysOnCanvas.Instance.gameStarted = true;
         AlwaysOnCanvas.Instance.StartAnimateCoroutine(false);
         AlwaysOnCanvas.Instance.menuToggle = false;
+       // AlwaysOnCanvas.Instance.CheckPauseStatus = true;
 
         //TitleScreenAnimator.SetTrigger("PlayGame");
 
@@ -507,7 +511,10 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
         StartCoroutine(LoadScene());
     }
-
+    public void LevelStatusAudio()
+    {
+        AudioManager.Instance.PlayGameMusic();
+    }
     public void GameStart()
     {
         AudioManager.Instance.PlayGameMusic();
@@ -525,10 +532,13 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     private IEnumerator LoadScene()
     {
         yield return new WaitForSeconds(0.5f);
+
         Debug.Log("Starting LoadScene coroutine");
         if (ManagerHandler.Instance.networkManager.isOnlineGame)
 
         {
+            AlwaysOnCanvas.Instance.OnlinePauseButton.gameObject.SetActive(true);
+            AlwaysOnCanvas.Instance.HumanPause.gameObject.SetActive(true);
             ManagerHandler.Instance.dataManager.UserName = MainSceneCanvasManager.Instance.userName.text;
             yield return new WaitForSecondsRealtime(0.5f);
             Debug.Log("Online Mode");
@@ -536,6 +546,9 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
         }
         else
         {
+            AlwaysOnCanvas.Instance.CheckPauseStatus = true;
+           AlwaysOnCanvas.Instance.HumanPause.gameObject.SetActive(true);
+            AlwaysOnCanvas.Instance.OnlinePauseButton.gameObject.SetActive(true);
             SceneManager.LoadSceneAsync(ManagerHandler.Instance.dataManager.offlineScene, LoadSceneMode.Single);
         }
     }
