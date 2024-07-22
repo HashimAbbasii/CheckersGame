@@ -11,6 +11,7 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
 {
 
     private PhotonView photonView;
+   
     [Header("ScoreTexts")]
     public LocalizedTextTMP scoreTextPausePanel;
     public LocalizedTextTMP scoreTextGameOverPanel;
@@ -36,6 +37,7 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
     public GameObject GameOver;
     public GameObject YouWin;
     public GameObject pausePanel;
+    public GameObject pausePanelForClient;
     public TimerNetwork timer;
 
     [Header("DifficultyLEvelText")]
@@ -67,11 +69,12 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
         if (PhotonNetwork.IsMasterClient)
         {
             // Call the RPC to show the master pause panel on all clients
-            photonView.RPC(nameof(ShowMasterPausePanel), RpcTarget.All);
+
+            ShowMasterPausePanel();
         }
         else
         {
-            photonView.RPC(nameof(ShowClientPausePanel), RpcTarget.All);
+            ShowClientPausePanel();
         }
 
         //DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
@@ -86,20 +89,41 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
         //Time.timeScale = 1;
     }
 
-    [PunRPC]
+   
     void ShowMasterPausePanel()
     {
         // Show the pause panel for the master client
         // e.g., masterPausePanel.SetActive(true);
         Debug.Log("Showing pause panel for master client");
+        pausePanel.gameObject.SetActive(true);
+
+        //.......................
+        DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
+        //pausePanel.SetActive(true);
+        timer.DisplayTimeInPanel();
+        timer.PauseTimer(true);
+        Time.timeScale = 0;
+
+
     }
 
-    [PunRPC]
+   
     void ShowClientPausePanel()
     {
         // Show the pause panel for other clients
         // e.g., clientPausePanel.SetActive(true);
         Debug.Log("Showing pause panel for client");
+        pausePanelForClient.gameObject.SetActive(true);
+        Debug.Log("Showing pause panel for master client");
+        pausePanel.gameObject.SetActive(true);
+
+        //.......................
+        DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
+        //pausePanel.SetActive(true);
+        timer.DisplayTimeInPanel();
+        timer.PauseTimer(true);
+        Time.timeScale = 0;
+
     }
 
     public void ReloadGame()
