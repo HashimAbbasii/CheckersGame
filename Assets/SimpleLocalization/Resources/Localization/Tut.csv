@@ -42,7 +42,7 @@ Un juego se considera ganado en los siguientes casos:
 - Si uno de los participantes tiene sus fichas bloqueadas y no puede realizar ningún movimiento.
 - Si uno de los participantes declara rendición.
 
-Finales del sorteo:
+Terminaciones del sorteo:
 Un juego se considera empatado en los siguientes casos:
 
 - Si uno de los participantes ofrece el sorteo y el otro acepta.
@@ -64,12 +64,12 @@ Un juego se considera empatado en los siguientes casos:
 - Если у одного из участников шашки заблокированы и он не может сделать ход.
 - Если один из участников заявляет о капитуляции.
 
-Нарисовать концовки:
+Концовки розыгрыша:
 Игра считается ничьей в следующих случаях:
 
 - Если один из участников предлагает ничью, а другой соглашается.
 - Когда ни один из участников не может победить.
-- Если одна и та же позиция (одинаковая расстановка шашек) встречается три (или более) раза, причем каждый раз ходит один и тот же игрок.","Шашкове позначення
+- Если одна и та же позиция (одинаковая расстановка шашек) встречается три (или более) раза, причем каждый раз ходит один и тот же игрок.","Шашкова нотація
 Усі чорні квадрати пронумеровані від 1 до 32. Нумерація дошки починається з боку чорних квадратів і йде зліва направо. Щоб записати хід звичайної шашки або короля, спочатку позначте поле, на якому стояла шашка або король, потім поставте прочерк і напишіть поле, куди він ходить (наприклад: 8-12). При записі захоплення (стрибка) замість тире ставиться двокрапка (наприклад: 12:19, 11:18:27).
 Звичайна шашка рухається по діагоналі на одне поле вперед. Після досягнення будь-якого поля останнього рангу звичайна шашка стає королем.
 
@@ -179,7 +179,7 @@ Um jogo é considerado empatado nos seguintes casos:
 
 - Se um dos participantes oferecer sorteio e o outro aceitar.
 - Quando nenhum dos participantes puder vencer.
-- Se a mesma posição (mesma disposição das damas) ocorrer três (ou mais) vezes, com o mesmo jogador a mover-se em cada vez.","Checker-Notation
+- Se a mesma posição (a mesma disposição das damas) ocorrer três (ou mais) vezes, com o mesmo jogador a mover-se em cada vez.","Checker-Notation
 Alle schwarzen Felder sind von 1 bis 32 nummeriert. Die Nummerierung des Spielbretts beginnt an der Seite der schwarzen Felder und verläuft von links nach rechts. Um den Zug eines regulären Steins oder Königs aufzuzeichnen, markieren Sie zunächst das Feld, auf dem sich der Stein oder König befand, setzen Sie dann einen Bindestrich und schreiben Sie das Feld ein, auf das er sich bewegt (z. B. 8-12). Beim Aufzeichnen einer Aufnahme (Sprung) wird ein Doppelpunkt anstelle eines Bindestrichs verwendet (zum Beispiel: 12:19, 11:18:27).
 Ein normaler Stein bewegt sich diagonal ein Feld vorwärts. Beim Erreichen eines beliebigen Feldes der letzten Reihe wird ein regulärer Dame zum König befördert.
 
@@ -248,7 +248,7 @@ Ganar el juego:
 - Si uno de los participantes supera el tiempo límite.
 
 
-Finales del sorteo:
+Terminaciones del sorteo:
 - Si un participante propone el sorteo y el otro acepta.
 - Cuando ninguno de los participantes pueda ganar.
 - Si se repite la misma posición tres veces.
@@ -276,7 +276,7 @@ Finales del sorteo:
 - Если один из участников превышает лимит времени.
 
 
-Нарисовать концовки:
+Концовки розыгрыша:
 - Если один участник предлагает ничью, а другой соглашается.
 - Когда ни один из участников не может победить.
 - Если одна и та же позиция встречается три раза.
@@ -287,7 +287,7 @@ Finales del sorteo:
   - 6- и 7-фигурные эндшпили — на 60 ходов.
 - Если игрок в эндшпиле с тремя королями, двумя королями и обычной шашкой, королем и двумя обычными шашками или тремя обычными шашками против одинокого короля, расположенного на длинной диагонали, не может достичь выигрышной позиции своим 5-м ходом. .
 - Если за 15 ходов игроки ходят только королями без перемещения обычных шашек и взятий.
-","Шашка розташовується між гравцями так, щоб зліва від кожного гравця знаходився темний квадрат. У початковій позиції кожна сторона має 12 шашок, які займають перші три ряди з кожного боку. Гра проводиться на темних квадратах. Шашки поділяються на звичайні та королівські. У початковій позиції всі шашки правильні. Коли звичайна шашка досягає останнього (восьмого від гравця) горизонтального ряду, вона стає королем. Королів зазвичай зображують двома шашками або шашкою догори дном.
+","Шашка розташовується між гравцями так, щоб зліва від кожного гравця знаходився темний квадрат. У початковій позиції кожна сторона має по 12 шашок, які займають перші три ряди з кожного боку. Гра проводиться на темних квадратах. Шашки поділяються на звичайні та королівські. У початковій позиції всі шашки правильні. Коли звичайна шашка досягає останнього (восьмого від гравця) горизонтального ряду, вона стає королем. Королів зазвичай зображують двома шашками або шашкою догори дном.
 
 Захоплення обов'язкове. Взяті шашки і королі видаляються тільки після закінчення ходу.
 Звичайна шашка, розташована поруч із шашкою суперника з відкритим полем за нею, переміщується над цією шашкою на відкрите поле. Якщо є можливість продовжити захоплення шашок іншого суперника, захоплення триває доти, доки шашка, що захоплює, не досягне позиції, з якої подальше взяття неможливе. Звичайні шашки переміщуються і беруть як вперед, так і назад.
@@ -369,9 +369,9 @@ Disegna finali:
   - Finali da 2 e 3 pezzi - per 5 mosse.
   - Finali da 4 e 5 pezzi - per 30 mosse.
   - Finali da 6 e 7 pezzi - per 60 mosse.
-- Se un giocatore, nel finale della partita, con tre re, due re e una pedina regolare, un re e due pedine regolari, o tre pedine regolari contro un re solitario posizionato sulla diagonale lunga, non riesce a raggiungere una posizione vincente alla 5a mossa .
+- Se un giocatore, nel finale di partita, con tre re, due re e una pedina regolare, un re e due pedine regolari, o tre pedine regolari contro un re solitario posizionato sulla diagonale lunga, non riesce a raggiungere una posizione vincente alla 5a mossa .
 - Se per 15 mosse, i giocatori muovono solo i re senza muovere le pedine regolari o effettuare catture.
-","يتم وضع رقعة الشطرنج بين اللاعبين بحيث يوجد مربع داكن على يسار كل لاعب. في الوضع الأولي، يحتوي كل جانب على 12 قطعة من قطع الداما، تشغل الصفوف الثلاثة الأولى على كل جانب. يتم لعب اللعبة على المربعات المظلمة. تنقسم لعبة الداما إلى لعبة الداما العادية والملوك. في الوضع الأولي، تكون جميع قطع الداما منتظمة. عندما يصل المدقق العادي إلى الصف الأفقي الأخير (الثامن من اللاعب)، يتم ترقيته إلى الملك. يتم تمثيل الملوك عادةً عن طريق تكديس قطعتين أو عن طريق وضع قطعة مقلوبًا رأسًا على عقب.
+","يتم وضع رقعة الشطرنج بين اللاعبين بحيث يوجد مربع داكن على يسار كل لاعب. في الوضع الأولي، يحتوي كل جانب على 12 قطعة من قطع الداما، تشغل الصفوف الثلاثة الأولى على كل جانب. يتم لعب اللعبة على المربعات المظلمة. تنقسم لعبة الداما إلى لعبة الداما العادية والملوك. في الوضع الأولي، تكون جميع قطع الداما منتظمة. عندما يصل المدقق العادي إلى الصف الأفقي الأخير (الثامن من اللاعب)، يتم ترقيته إلى الملك. يتم تمثيل الملوك عادة عن طريق تكديس قطعتين أو عن طريق وضع المدقق رأسًا على عقب.
 
 الالتقاط إلزامي. تتم إزالة قطع الداما والملوك التي تم التقاطها فقط بعد نهاية الحركة.
 يتم نقل قطعة الداما العادية، الموجودة بجوار قطعة الخصم مع وجود مربع مفتوح خلفها، فوق تلك القطعة إلى المربع المفتوح. إذا كانت هناك إمكانية لمواصلة الاستيلاء على قطع الداما الخاصة بالخصم الآخر، فإن الالتقاط يستمر حتى يصل المدقق الملتقط إلى موضع لا يمكن الالتقاط منه مرة أخرى. تتحرك لعبة الداما العادية وتلتقط كلاً من الأمام والخلف.
@@ -379,7 +379,7 @@ Disegna finali:
 
 يلتقط الملك قطريًا، للأمام والخلف، ويهبط على أي مربع مفتوح بعد الاستيلاء على قطعة الداما. وبالمثل، يمكن للملك أن يلتقط قطعًا متعددة للخصم ويجب أن يستمر في الالتقاط لأطول فترة ممكنة.**
 عندما تقوم قطعة عادية بالالتقاط عبر مربع الملك، فإنها ترقى إلى ملك وتستمر في الالتقاط وفقًا لقواعد الملك.
-تنطبق قاعدة الالتقاط التركية - يُسمح بالالتقاط مرة واحدة فقط لكل حركة ضد مدقق الخصم. لذلك، إذا هبطت قطعة أو ملك مرة أخرى على قطعة تم التقاطها بالفعل، أثناء التقاط قطع قطع متعددة للخصم، فستتوقف الحركة.
+تنطبق قاعدة الالتقاط التركية - يُسمح بالالتقاط مرة واحدة فقط لكل حركة ضد قطعة الخصم. لذلك، إذا هبطت قطعة أو ملك مرة أخرى على قطعة تم التقاطها بالفعل، أثناء التقاط قطع قطع متعددة للخصم، فستتوقف الحركة.
 في حالات خيارات الالتقاط المتعددة، مثل التقاط قطعة واحدة أو اثنتين، يختار اللاعب خيار الالتقاط وفقًا لتقديره.
 
 الفوز باللعبة:
@@ -480,7 +480,7 @@ Cuando uno de los jugadores obliga a su oponente a quedarse sin fichas en el tab
 
 
 Коли звичайна шашка досягає останнього (восьмого від гравця) горизонтального ряду, вона стає королем. Якщо звичайна шашка досягає останнього рядка під час послідовності захоплення, вона все одно підвищується до короля та припиняє взяття, навіть якщо вона могла продовжувати захоплення.
-Коли один із гравців змушує суперника залишити жодну шашку на дошці або заблокувати всі його власні шашки таким чином, щоб він не міг зробити жодного ходу.
+Коли один із гравців змушує свого суперника залишити жодну шашку на дошці або заблокувати всі його власні шашки таким чином, щоб він не міг зробити жодного ходу.
 ","Le plateau 8x8 est placé entre les joueurs de telle sorte qu'un carré sombre soit situé à gauche de chaque joueur. En position initiale, chaque joueur dispose de 12 pions placés dans les trois premières rangées des cases noires.
 S'il existe plusieurs options de capture, le joueur choisit la séquence de capture à sa discrétion, et une fois choisie, il doit capturer tous les pions disponibles dans cette séquence.
 
@@ -498,7 +498,7 @@ Quando uno dei giocatori costringe l'avversario a rimanere senza pedine sulla sc
 
 
 عندما يصل المدقق العادي إلى الصف الأفقي الأخير (الثامن من اللاعب)، يتم ترقيته إلى الملك. إذا وصل المدقق العادي إلى الصف الأخير أثناء تسلسل الالتقاط، فسيتم ترقيته إلى ملك ويتوقف عن الالتقاط، حتى لو كان بإمكانه الاستمرار في الالتقاط.
-عندما يقوم أحد اللاعبين بإجبار خصمه على عدم ترك قطع الداما على اللوحة، أو حجب جميع قطع الداما الخاصة بهم بطريقة لا يمكنهم القيام بأي نقلات.
+عندما يجبر أحد اللاعبين خصمه على عدم ترك قطع الداما على اللوحة، أو حجب جميع قطع الداما الخاصة به بطريقة لا يتمكن من القيام بأي نقلات.
 ","O tabuleiro 8x8 é colocado entre os jogadores de forma que um quadrado escuro fique à esquerda de cada jogador. Na posição inicial, cada jogador tem 12 peças colocadas nas três primeiras filas dos quadrados pretos.
 Se houver múltiplas opções de captura, o jogador escolhe a sequência de captura a seu critério e, uma vez escolhida, deve capturar todas as peças disponíveis nessa sequência.
 
@@ -509,7 +509,7 @@ Quando um dos jogadores obriga o seu adversário a ficar sem peças no tabuleiro
 Wenn es mehrere Optionen zum Schlagen gibt, wählt der Spieler die Schlagfolge nach eigenem Ermessen und muss nach der Auswahl alle verfügbaren Steine ​​in dieser Schlagfolge schlagen.
 
 
-Wenn ein regulärer Stein die letzte (achte vom Spieler entfernte) horizontale Reihe erreicht, wird er zum König befördert. Wenn ein regulärer Spielstein während einer Schlagsequenz die letzte Reihe erreicht, wird er dennoch zum König befördert und hört mit dem Schlagen auf, selbst wenn er mit dem Schlagen fortfahren könnte.
+Wenn ein regulärer Stein die letzte (achte vom Spieler entfernte) horizontale Reihe erreicht, wird er zum König befördert. Wenn ein regulärer Spielstein während einer Schlagsequenz die letzte Reihe erreicht, wird er trotzdem zum König befördert und hört auf zu schlagen, selbst wenn er weiter schlagen könnte.
 Wenn einer der Spieler seinen Gegner zwingt, ohne Steine ​​auf dem Brett zu bleiben oder alle seine eigenen Steine ​​so zu blockieren, dass er keine Züge mehr machen kann.
 "
 Text.VictoryD,"The game ends when all the ships of one player are completely sunk. The player whose ships are destroyed loses, and the opponent becomes the winner.",El juego termina cuando todos los barcos de un jugador están completamente hundidos. El jugador cuyos barcos son destruidos pierde y el oponente se convierte en el ganador.,"Игра заканчивается, когда все корабли одного игрока будут полностью потоплены. Игрок, корабли которого уничтожены, проигрывает, а победителем становится противник.","Гра закінчується, коли всі кораблі одного гравця повністю потоплені. Гравець, чиї кораблі знищені, програє, а суперник стає переможцем.",Le jeu se termine lorsque tous les navires d'un joueur sont complètement coulés. Le joueur dont les navires sont détruits perd et l'adversaire devient le vainqueur.,Il gioco termina quando tutte le navi di un giocatore sono completamente affondate. Il giocatore le cui navi vengono distrutte perde e l'avversario diventa il vincitore.,تنتهي اللعبة عندما تغرق جميع سفن لاعب واحد بالكامل. اللاعب الذي تم تدمير سفنه يخسر، ويصبح الخصم هو الفائز.,O jogo termina quando todos os navios de um jogador estiverem completamente afundados. O jogador cujos navios são destruídos perde e o adversário torna-se o vencedor.,"Das Spiel endet, wenn alle Schiffe eines Spielers vollständig versenkt sind. Der Spieler, dessen Schiffe zerstört werden, verliert und der Gegner wird zum Gewinner."

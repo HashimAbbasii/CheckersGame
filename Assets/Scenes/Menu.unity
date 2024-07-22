@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.44569314, g: 0.49539763, b: 0.5742314, a: 1}
+  m_IndirectSpecularColor: {r: 0.37311953, g: 0.38074014, b: 0.3587274, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -12196,7 +12196,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40.8
+  m_fontSize: 35
   m_fontSizeBase: 40.8
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -15084,6 +15084,86 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &745257763 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2125332215193863063, guid: bd065bf0236d6bd47852f25280055170,
+    type: 3}
+  m_PrefabInstance: {fileID: 2131863043}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &745257764 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2125332216395837498, guid: bd065bf0236d6bd47852f25280055170,
+    type: 3}
+  m_PrefabInstance: {fileID: 2131863043}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &745257765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 745257763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb143822aea216459ea5fe2ae945a76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  text: 
+  tashkeel: 1
+  hinduNumbers: 1
+  showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
+--- !u!114 &745257766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 745257763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a578d7c00c56e94bbd1ebd3015559b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textType: 2
+  textColor: {r: 0, g: 0, b: 0, a: 1}
+  _tmpText: {fileID: 0}
+  localizationKey: MainMenu.Rapid
+  variableText: 
+--- !u!114 &745257767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 745257764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb143822aea216459ea5fe2ae945a76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  text: 
+  tashkeel: 1
+  hinduNumbers: 1
+  showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
+--- !u!114 &745257768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 745257764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a578d7c00c56e94bbd1ebd3015559b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textType: 2
+  textColor: {r: 0, g: 0, b: 0, a: 1}
+  _tmpText: {fileID: 0}
+  localizationKey: MainMenu.Blitz
+  variableText: 
 --- !u!1 &747581096
 GameObject:
   m_ObjectHideFlags: 0
@@ -16851,6 +16931,46 @@ MonoBehaviour:
   textColor: {r: 0, g: 0, b: 0, a: 1}
   _tmpText: {fileID: 0}
   localizationKey: Text.PlayerStart
+  variableText: 
+--- !u!1 &811104767 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2125332216660295133, guid: bd065bf0236d6bd47852f25280055170,
+    type: 3}
+  m_PrefabInstance: {fileID: 2131863043}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &811104768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 811104767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb143822aea216459ea5fe2ae945a76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  text: 
+  tashkeel: 1
+  hinduNumbers: 1
+  showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
+--- !u!114 &811104769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 811104767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a578d7c00c56e94bbd1ebd3015559b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textType: 2
+  textColor: {r: 0, g: 0, b: 0, a: 1}
+  _tmpText: {fileID: 0}
+  localizationKey: MainMenu.Classic
   variableText: 
 --- !u!1 &811722021
 GameObject:
@@ -31337,6 +31457,8 @@ GameObject:
   - component: {fileID: 1495050743}
   - component: {fileID: 1495050745}
   - component: {fileID: 1495050744}
+  - component: {fileID: 1495050747}
+  - component: {fileID: 1495050746}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -31461,6 +31583,40 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1495050742}
   m_CullTransparentMesh: 1
+--- !u!114 &1495050746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1495050742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb143822aea216459ea5fe2ae945a76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  text: 
+  tashkeel: 1
+  hinduNumbers: 1
+  showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
+--- !u!114 &1495050747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1495050742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a578d7c00c56e94bbd1ebd3015559b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textType: 2
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  _tmpText: {fileID: 0}
+  localizationKey: MainMenu.PlayComputer
+  variableText: 
 --- !u!1 &1505271589
 GameObject:
   m_ObjectHideFlags: 0
@@ -40363,6 +40519,46 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &1902193670 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2125332216337374272, guid: bd065bf0236d6bd47852f25280055170,
+    type: 3}
+  m_PrefabInstance: {fileID: 2131863043}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1902193671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902193670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb143822aea216459ea5fe2ae945a76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  text: 
+  tashkeel: 1
+  hinduNumbers: 1
+  showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
+--- !u!114 &1902193672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902193670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a578d7c00c56e94bbd1ebd3015559b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textType: 2
+  textColor: {r: 0, g: 0, b: 0, a: 1}
+  _tmpText: {fileID: 0}
+  localizationKey: MainMenu.Unlimited
+  variableText: 
 --- !u!1 &1909057060
 GameObject:
   m_ObjectHideFlags: 0
@@ -41597,7 +41793,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40.8
+  m_fontSize: 35
   m_fontSizeBase: 40.8
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -46304,6 +46500,46 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 2131863043}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2131863046 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3920587201349525824, guid: bd065bf0236d6bd47852f25280055170,
+    type: 3}
+  m_PrefabInstance: {fileID: 2131863043}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2131863047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2131863046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb143822aea216459ea5fe2ae945a76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  text: 
+  tashkeel: 1
+  hinduNumbers: 1
+  showText: {fileID: 0}
+  showTextLegacy: {fileID: 0}
+--- !u!114 &2131863048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2131863046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a578d7c00c56e94bbd1ebd3015559b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textType: 2
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  _tmpText: {fileID: 0}
+  localizationKey: MainMenu.Time
+  variableText: 
 --- !u!1 &2136962867
 GameObject:
   m_ObjectHideFlags: 0

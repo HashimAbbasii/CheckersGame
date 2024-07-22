@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using Assets.SimpleLocalization.Scripts;
+using TMPro;
 using UnityEngine;
 
 public class TurnTextChanger : MonoBehaviour
@@ -14,7 +15,7 @@ public class TurnTextChanger : MonoBehaviour
     public GameObject player1HighlightImg2;
 
     [Header("PlayerNameText")]
-    public TextMeshProUGUI player2Name;
+    public LocalizedTextTMP player2Name;
 
 
     private void Start()
@@ -24,11 +25,14 @@ public class TurnTextChanger : MonoBehaviour
 
         if(ManagerHandler.Instance.dataManager.vsAI == true)
         {
-            player2Name.text = "Computer";
+            player2Name.LocalizationKey = "Text.Comp";
+            LanguageManager.OnVariableChanged();
         }
         else
         {
-            player2Name.text = "Player 2";
+            player2Name.LocalizationKey = "Text.Player2";
+            LanguageManager.OnVariableChanged();
+            
         }
       
     }
