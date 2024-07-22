@@ -5,9 +5,12 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using Assets.SimpleLocalization.Scripts;
+using Photon.Pun;
 
 public class GameplayCanvasHandlerNetwork : MonoBehaviour
 {
+
+    private PhotonView photonView;
     [Header("ScoreTexts")]
     public LocalizedTextTMP scoreTextPausePanel;
     public LocalizedTextTMP scoreTextGameOverPanel;
@@ -54,13 +57,27 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
     {
         Instance = this;
     }
+    private void Start()
+    {
+        photonView=GetComponent<PhotonView>();
+    }
 
     public void pauseGame()
     {
-        DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
-        pausePanel.SetActive(true);
-        timer.DisplayTimeInPanel();
-        timer.PauseTimer(true);
+        if (PhotonNetwork.IsMasterClient)
+        {
+            // Call the RPC to show the master pause panel on all clients
+            photonView.RPC(nameof(ShowMasterPausePanel), RpcTarget.All);
+        }
+        else
+        {
+            photonView.RPC(nameof(ShowClientPausePanel), RpcTarget.All);
+        }
+
+        //DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
+        //pausePanel.SetActive(true);
+        //timer.DisplayTimeInPanel();
+        //timer.PauseTimer(true);
         //Time.timeScale = 0;
     }
     public void ResumeGame()
@@ -68,6 +85,23 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
         pausePanel.SetActive(false);
         //Time.timeScale = 1;
     }
+
+    [PunRPC]
+    void ShowMasterPausePanel()
+    {
+        // Show the pause panel for the master client
+        // e.g., masterPausePanel.SetActive(true);
+        Debug.Log("Showing pause panel for master client");
+    }
+
+    [PunRPC]
+    void ShowClientPausePanel()
+    {
+        // Show the pause panel for other clients
+        // e.g., clientPausePanel.SetActive(true);
+        Debug.Log("Showing pause panel for client");
+    }
+
     public void ReloadGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);

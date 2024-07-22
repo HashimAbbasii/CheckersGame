@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Android.Types;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -44,6 +45,7 @@ public class AlwaysOnCanvas : MonoBehaviour
 
     public bool HumanMode=false;
     public bool AiMode=false;
+    public bool onlineMode=false;
 
 
     private void Awake()
@@ -97,14 +99,15 @@ public class AlwaysOnCanvas : MonoBehaviour
         }
 
 
-        if (CheckPauseStatus == false)
+        if (CheckPauseStatus == false && onlineMode==false)
         {
+            Debug.Log("Check Status");
             OnlinePauseButton.gameObject.SetActive(false);
             HumanPause.gameObject.SetActive(false);
         }
         else if (AiMode && CheckPauseStatus==true)
         {
-            
+            Debug.Log("Ai Mode");
             HumanPause.gameObject.SetActive(true);
             OnlinePauseButton.gameObject.SetActive(false);
            
@@ -112,13 +115,18 @@ public class AlwaysOnCanvas : MonoBehaviour
 
          else if (HumanMode && CheckPauseStatus)
         {
+            Debug.Log("Human Mode");
             HumanPause.gameObject.SetActive(true);
             OnlinePauseButton.gameObject.SetActive(false);
         }
+        else if (onlineMode==true)
+        {
+             Debug.Log("Online Mode");
+             GameRuleManagerNetwork.Instance.PausePanelButtonVisibility();
+        }
         //else if (NetworkManager.Instance.isOnlineGame == true)
         //{
-        //    Debug.Log("Online Mode");
-        //    GameRuleManagerNetwork.Instance.PausePanelButtonVisibility();
+        //   
         //}
     }
 
@@ -296,6 +304,7 @@ public class AlwaysOnCanvas : MonoBehaviour
     }
     public void ActivePausePanelNetwork()
     {
+        
         GameplayCanvasHandlerNetwork.Instance.pauseGame();
     }
 

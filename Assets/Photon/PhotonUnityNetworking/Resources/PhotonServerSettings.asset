@@ -64,6 +64,8 @@ MonoBehaviour:
   - ShowWinPanelWhite
   - ShowEndGamePanel
   - SetPauseButtons
+  - ShowClientPausePanel
+  - ShowMasterPausePanel
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 1

@@ -32,9 +32,17 @@ public class GameRuleManagerNetwork : MonoBehaviour
     private void Start()
     {
         photonView = GetComponent<PhotonView>();
-        pauseButtonForOnlineMode=ManagerHandler.Instance.PauseButtonForOnline;
+         SetBool();
+         pauseButtonForOnlineMode =ManagerHandler.Instance.PauseButtonForOnline;
         pauseButtonForAiMode = ManagerHandler.Instance.PlayerButtonForAi;
         //PausePanelButtonVisibility();
+    }
+    public void SetBool()
+    {
+        AlwaysOnCanvas.Instance.onlineMode = true;
+        AlwaysOnCanvas.Instance.AiMode = false;
+        AlwaysOnCanvas.Instance.HumanMode = false;
+        AlwaysOnCanvas.Instance.CheckPauseStatus = false;
     }
 
     #endregion
@@ -83,7 +91,7 @@ public class GameRuleManagerNetwork : MonoBehaviour
     //}
     public void PausePanelButtonVisibility()
     {
-        if (PhotonNetwork.InRoom && OnlineMode==true)
+        if (PhotonNetwork.InRoom)
         {
             // Call the RPC method
             Debug.Log("Online Mode");
