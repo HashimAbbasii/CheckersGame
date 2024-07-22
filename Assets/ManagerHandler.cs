@@ -6,7 +6,9 @@ using UnityEngine;
 public class ManagerHandler : MonoBehaviour
 {
     #region Singleton
-
+    public GameObject PauseButtonForOnline;
+    public GameObject PlayerButtonForAi;
+    public GameObject PlayerButton;
     public static ManagerHandler Instance;
 
     private void Awake()

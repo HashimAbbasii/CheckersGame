@@ -47,7 +47,7 @@ public class GameOverPanelNetwork : MonoBehaviourPunCallbacks
 
         //  SoundManager.GetSoundEffect(4, 0.25f);
 
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(1.2f);
 
         //LobbyManager.Instance.RemoveNetworkParts();
        // SceneShiftPanel();

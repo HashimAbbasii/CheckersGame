@@ -20,8 +20,8 @@ public class TurnHandlerNetwork : MonoBehaviourPunCallbacks
     public GameplayCanvasHandlerNetwork gameplayCanvasHandler;
     public AIPawnMover moveAi;
     public PawnColor turn;
-    private int whitePawnCount;
-    private int blackPawnCount;
+    public int whitePawnCount;
+    public int blackPawnCount;
     public bool isGameVsCPU;
     public CPUPlayerNetwork cpuPlayer;
     public GameObject boardPlayer;
@@ -106,6 +106,7 @@ public class TurnHandlerNetwork : MonoBehaviourPunCallbacks
 
     private void TimerDown()
     {
+         
         //if (turn == PawnColor.Black)
         //{
         //    blackTimerText.transform.DOScale(Vector3.zero, 0.5f);

@@ -114,7 +114,12 @@ public class AlwaysOnCanvas : MonoBehaviour
         {
             HumanPause.gameObject.SetActive(true);
             OnlinePauseButton.gameObject.SetActive(false);
-        } 
+        }
+        //else if (NetworkManager.Instance.isOnlineGame == true)
+        //{
+        //    Debug.Log("Online Mode");
+        //    GameRuleManagerNetwork.Instance.PausePanelButtonVisibility();
+        //}
     }
 
     public void StartAnimateCoroutine(bool toggle)

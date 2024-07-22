@@ -1,13 +1,519 @@
 Key,English,Spanish,Russian,Ukrainian,French,Italian,Arabic,Portuguese,German
-Text.GameSetup,Game Setup,Configuración del juego,Настройка игры,Налаштування гри,Configuration du jeu,Configurazione del gioco,نمط اللعبة,Configuração do jogo,Spiel-Setup
-Text.Ships,Ships,Buques,Корабли,Кораблі,Navires,Navi,السفن,Navios,Schiffe
-Text.Gameplay,Gameplay,Como se Juega,Геймплей,Геймплей,Gameplay,Gioco,طريقة اللعب,Jogabilidade,Spielweise
-Text.Victory,Victory,Victoria,Победа,Перемога,La victoire,Vittoria,فوز,Vitória,Sieg
-Text.Markings,Markings,Marcas,Маркировка,Маркування,Marquages,Marcature,العلامات,Marcações,Markierungen
-Text.FPR,Fair Play Rules,Reglas de juego limpio,Правила честной игры,Правила чесної гри,Règles du fair-play,Regole del fair play,قواعد اللعب النظيف,Regras do Fair Play,Fairplay-Regeln
-Text.GameSetupD,"The game board is a square grid, typically 10x10 cells. Each player has two boards: one for placing their ships and another for marking shots on the opponent's board. At the start of the game, each player places their ships on their board. Ships cannot touch each other and cannot be placed diagonally.","El tablero de juego es una cuadrícula cuadrada, normalmente de 10x10 celdas. Cada jugador dispone de dos tableros: uno para colocar sus barcos y otro para marcar tiros en el tablero del oponente. Al comienzo del juego, cada jugador coloca sus barcos en su tablero. Los barcos no pueden tocarse entre sí y no pueden colocarse en diagonal.","Игровое поле представляет собой квадратную сетку, обычно 10x10 ячеек. У каждого игрока есть две доски: одна для размещения своих кораблей, а другая для отметки выстрелов на доске противника. В начале игры каждый игрок размещает свои корабли на своем поле. Корабли не могут касаться друг друга и не могут располагаться по диагонали.","Ігрове поле являє собою квадратну сітку, зазвичай 10x10 клітинок. Кожен гравець має дві дошки: одну для розміщення своїх кораблів і іншу для позначення ударів на дошці супротивника. На початку гри кожен гравець розміщує свої кораблі на своїй дошці. Кораблі не можуть торкатися один одного і не можуть розташовуватися по діагоналі.","Le plateau de jeu est une grille carrée, généralement de 10x10 cellules. Chaque joueur dispose de deux plateaux : un pour placer ses navires et un autre pour marquer les tirs sur le plateau adverse. Au début de la partie, chaque joueur place son vaisseau sur son plateau. Les navires ne peuvent pas se toucher et ne peuvent pas être placés en diagonale.","Il tabellone di gioco è una griglia quadrata, tipicamente 10x10 celle. Ogni giocatore ha due tabelloni: uno per posizionare le proprie navi e un altro per segnare i colpi sul tabellone dell'avversario. All'inizio del gioco, ogni giocatore posiziona le proprie navi sulla propria plancia. Le navi non possono toccarsi tra loro e non possono essere posizionate in diagonale.",لوحة اللعبة عبارة عن شبكة مربعة، عادةً ما تكون 10x10 خلايا. كل لاعب لديه لوحتان: واحدة لوضع سفنه والأخرى لتحديد التسديدات على لوحة الخصم. في بداية اللعبة، يضع كل لاعب سفينته على لوحته. لا يمكن للسفن أن تتلامس مع بعضها البعض ولا يمكن وضعها بشكل قطري.,"O tabuleiro do jogo é uma grade quadrada, normalmente de 10x10 células. Cada jogador possui dois tabuleiros: um para colocar seus navios e outro para marcar as tacadas no tabuleiro adversário. No início do jogo, cada jogador coloca seus navios no tabuleiro. Os navios não podem tocar uns nos outros e não podem ser colocados na diagonal.",Das Spielbrett ist ein quadratisches Gitter mit typischerweise 10x10 Feldern. Jeder Spieler hat zwei Bretter: eines zum Platzieren seiner Schiffe und eines zum Markieren von Schüssen auf dem gegnerischen Brett. Zu Beginn des Spiels platziert jeder Spieler seine Schiffe auf seinem Spielbrett. Schiffe dürfen sich nicht berühren und dürfen nicht diagonal platziert werden.
-Text.ShipsD,"Players have different types of ships: single-deck, two-deck, three-deck, and four-deck. Each ship occupies a specific number of adjacent cells either horizontally or vertically.","Los jugadores tienen diferentes tipos de barcos: de un solo piso, de dos pisos, de tres pisos y de cuatro pisos. Cada barco ocupa un número específico de celdas adyacentes ya sea horizontal o verticalmente.","В распоряжении игроков разные типы кораблей: однопалубные, двухпалубные, трехпалубные и четырехпалубные. Каждый корабль занимает определенное количество соседних ячеек по горизонтали или по вертикали.","Гравці мають різні типи кораблів: однопалубні, двопалубні, трипалубні та чотирипалубні. Кожен корабель займає певну кількість суміжних комірок горизонтально або вертикально.","Les joueurs disposent de différents types de navires : à un seul pont, à deux ponts, à trois ponts et à quatre ponts. Chaque navire occupe un nombre spécifique de cellules adjacentes horizontalement ou verticalement.","I giocatori hanno diversi tipi di navi: a ponte singolo, a due ponti, a tre ponti e a quattro ponti. Ogni nave occupa un numero specifico di celle adiacenti orizzontalmente o verticalmente.",يمتلك اللاعبون أنواعًا مختلفة من السفن: ذات طابق واحد، وذات طابقين، وثلاثة طوابق، وأربعة طوابق. تشغل كل سفينة عدداً محدداً من الخلايا المتجاورة إما أفقياً أو رأسياً.,"Os jogadores têm diferentes tipos de navios: deck único, dois decks, três decks e quatro decks. Cada nave ocupa um número específico de células adjacentes, horizontal ou verticalmente.","Den Spielern stehen verschiedene Schiffstypen zur Verfügung: Eindecker, Zweidecker, Dreidecker und Vierdecker. Jedes Schiff belegt eine bestimmte Anzahl benachbarter Felder, entweder horizontal oder vertikal."
-Text.GameplayD,"Players take turns calling out coordinates to shoot at the opponent's ships. When a player hits an opponent's ship, they are allowed to take another shot. A player informs the opponent when one of their ships is completely sunk.","Los jugadores se turnan para indicar las coordenadas para disparar a los barcos del oponente. Cuando un jugador golpea el barco de un oponente, puede realizar otro tiro. Un jugador informa al oponente cuando uno de sus barcos está completamente hundido.","Игроки по очереди называют координаты, чтобы стрелять по кораблям противника. Когда игрок попадает в корабль противника, ему разрешается сделать еще один выстрел. Игрок сообщает противнику, когда один из его кораблей полностью затоплен.","Гравці по черзі називають координати, щоб стріляти в кораблі супротивника. Коли гравець влучає в корабель супротивника, йому дозволяється зробити ще один постріл. Гравець повідомляє супернику, коли один із його кораблів повністю затонув.","Les joueurs appellent à tour de rôle des coordonnées pour tirer sur les navires adverses. Lorsqu'un joueur touche le navire d'un adversaire, il est autorisé à tirer à nouveau. Un joueur informe son adversaire lorsqu'un de ses navires est complètement coulé.","I giocatori, a turno, chiamano le coordinate per sparare alle navi dell'avversario. Quando un giocatore colpisce la nave di un avversario, può effettuare un altro tiro. Un giocatore informa l'avversario quando una delle sue navi è completamente affondata.",يتناوب اللاعبون في استدعاء الإحداثيات لإطلاق النار على سفن الخصم. عندما يضرب أحد اللاعبين سفينة الخصم، يُسمح له بأخذ طلقة أخرى. يقوم اللاعب بإبلاغ الخصم عندما تغرق إحدى سفنه بالكامل.,"Os jogadores se revezam anunciando as coordenadas para atirar nos navios do oponente. Quando um jogador atinge o navio de um oponente, ele pode dar outro tiro. Um jogador informa ao oponente quando um de seus navios está completamente afundado.","Die Spieler rufen abwechselnd Koordinaten auf, um auf die Schiffe des Gegners zu schießen. Wenn ein Spieler das Schiff eines Gegners trifft, darf er einen weiteren Schuss abfeuern. Ein Spieler informiert den Gegner, wenn eines seiner Schiffe vollständig versenkt ist."
+Text.Intial Setup,Intial Setup,Configuración inicial,Начальная настройка,Початкове налаштування,Configuration initiale,Configurazione iniziale,الإعداد الأولي,Configuração inicial,Ersteinrichtung
+Text.PlayerStart,Each player starts with 15 checkers on their half of the board. Checkers are placed on the points of the board according to the prescribed order.,Cada jugador comienza con 15 fichas en su mitad del tablero. Las fichas se colocan en los puntos del tablero según el orden prescrito.,Каждый игрок начинает с 15 шашками на своей половине доски. Шашки расставляются по точкам доски в установленном порядке.,Кожен гравець починає з 15 шашками на своїй половині дошки. Шашки розміщуються на місцях дошки у встановленому порядку.,Chaque joueur commence avec 15 pions sur sa moitié du plateau. Les pions sont placés sur les points du plateau selon l'ordre prescrit.,Ogni giocatore inizia con 15 pedine nella propria metà del tabellone. Le pedine vengono posizionate sui punti del tabellone secondo l'ordine prescritto.,يبدأ كل لاعب بـ 15 قطعة من الداما في نصف اللوحة الخاص به. يتم وضع قطع الداما على نقاط اللوحة حسب الترتيب المحدد.,Cada jogador começa com 15 peças na sua metade do tabuleiro. As damas são colocadas nas pontas do tabuleiro de acordo com a ordem prescrita.,Jeder Spieler beginnt mit 15 Steinen auf seiner Spielbretthälfte. Die Steine ​​werden in der vorgeschriebenen Reihenfolge auf die Punkte des Bretts gelegt.
+Text.Objective of the Game:,Objective of the Game:,Objetivo del juego:,Цель игры:,Мета гри:,Objectif du jeu :,Obiettivo del gioco:,الهدف من اللعبة:,Objetivo do jogo:,Ziel des Spiels:
+Text.Brazalian Move,Brazalian Move,Movimiento brasileño,Бразальский переезд,Бразильський хід,Mouvement brésilien,Movimento brasiliano,التحرك البرازيلي,Movimento Brasileiro,Brasilianischer Umzug
+Text.Brazalian Rule,"Checker Notation
+All black squares are numbered from 1 to 32. The numbering of the board starts from the side of the black squares and goes from left to right. To record a move of a regular checker or a king, first denote the square where the checker or king was located, then put a dash and write the square where it moves to (for example: 8-12). When recording a capture (jump), a colon is used instead of a dash (for example: 12:19, 11:18:27).
+A regular checker moves diagonally forward one square. Upon reaching any square of the last rank, a regular checker is promoted to a king.
+
+A king moves diagonally to any vacant square both forward and backward.
+Capture is mandatory if possible. Checkers are removed from the board only after the capturing checker has stopped.
+
+During a capture, the ""Turkish capture"" rule applies — if, during a sequence of captures, a checker or king re-enters a square where it has already captured an opponent's piece, the move is stopped (i.e., it is not allowed to capture the same piece twice, but it is permissible to cross the same empty square twice).
+
+If a regular checker, during a capture sequence, reaches the king row and can continue capturing as a regular checker, it remains a regular checker for that move and continues capturing. Otherwise, it is promoted to a king and the capturing sequence ends. The king gains the right to continue capturing according to the rules for kings only on the next move.
+Winning the Game:
+A game is considered won in the following cases:
+
+- If all the opponent's checkers are captured.
+- If one of the participants has their checkers locked and cannot make a move.
+- If one of the participants declares surrender.
+
+Draw Endings:
+A game is considered drawn in the following cases:
+
+- If one of the participants offers a draw and the other accepts.
+- When neither participant can win.
+- If the same position (the same arrangement of checkers) occurs three (or more) times, with the same player to move each time.","Notación de damas
+Todos los cuadrados negros están numerados del 1 al 32. La numeración del tablero comienza desde el lado de los cuadrados negros y va de izquierda a derecha. Para registrar un movimiento de una ficha normal o un rey, primero indique la casilla donde se encontraba la ficha o el rey, luego coloque un guión y escriba la casilla hacia donde se mueve (por ejemplo: 8-12). Al registrar una captura (salto), se utilizan dos puntos en lugar de un guión (por ejemplo: 12:19, 11:18:27).
+Una ficha normal avanza en diagonal una casilla. Al llegar a cualquier casilla del último rango, una ficha normal asciende a rey.
+
+Un rey se mueve en diagonal hacia cualquier casilla vacía, tanto hacia adelante como hacia atrás.
+La captura es obligatoria si es posible. Las fichas se retiran del tablero solo después de que se detiene la captura de fichas.
+
+Durante una captura, se aplica la regla de ""captura turca"": si, durante una secuencia de capturas, una ficha o un rey vuelve a entrar en una casilla donde ya ha capturado una pieza del oponente, el movimiento se detiene (es decir, no está permitido capturar la misma pieza dos veces, pero está permitido cruzar dos veces la misma casilla vacía).
+
+Si una ficha normal, durante una secuencia de captura, llega a la fila del rey y puede continuar capturando como una ficha normal, sigue siendo una ficha normal para ese movimiento y continúa capturando. De lo contrario, es ascendido a rey y la secuencia de captura finaliza. El rey obtiene el derecho de continuar capturando según las reglas para reyes sólo en el siguiente movimiento.
+Ganar el juego:
+Un juego se considera ganado en los siguientes casos:
+
+- Si se capturan todas las fichas del oponente.
+- Si uno de los participantes tiene sus fichas bloqueadas y no puede realizar ningún movimiento.
+- Si uno de los participantes declara rendición.
+
+Finales del sorteo:
+Un juego se considera empatado en los siguientes casos:
+
+- Si uno de los participantes ofrece el sorteo y el otro acepta.
+- Cuando ninguno de los participantes pueda ganar.
+- Si la misma posición (la misma disposición de las fichas) ocurre tres (o más) veces, con el mismo jugador para moverse cada vez.","Обозначение шашки
+Все черные клетки пронумерованы от 1 до 32. Нумерация доски начинается со стороны черных клеток и идет слева направо. Чтобы записать ход обычной шашки или короля, сначала обозначьте поле, на котором находилась шашка или король, затем поставьте черточку и напишите поле, на которое она переместилась (например: 8-12). При записи захвата (прыжка) вместо тире используется двоеточие (например: 12:19, 11:18:27).
+Обычная шашка ходит по диагонали вперед на одно поле. При достижении любого поля последней горизонтали обычная шашка превращается в короля.
+
+Король ходит по диагонали на любое свободное поле как вперед, так и назад.
+Поимка обязательна, если это возможно. Шашки убираются с доски только после остановки захватывающей шашки.
+
+При взятии действует правило «турецкого взятия» — если в ходе серии взятий шашка или король повторно входит в поле, где уже захватила фигуру противника, ход останавливается (т. е. не допускается захватите одну и ту же фигуру дважды, но можно дважды пересечь одно и то же пустое поле).
+
+Если обычная шашка во время взятия достигает королевского ряда и может продолжать взятие как обычная шашка, она остается обычной шашкой для этого хода и продолжает взятие. В противном случае он становится королем, и последовательность захвата заканчивается. Король получает право продолжить взятие по правилам для королей только на следующем ходу.
+Победа в игре:
+Игра считается выигранной в следующих случаях:
+
+- Если все шашки противника взяты.
+- Если у одного из участников шашки заблокированы и он не может сделать ход.
+- Если один из участников заявляет о капитуляции.
+
+Нарисовать концовки:
+Игра считается ничьей в следующих случаях:
+
+- Если один из участников предлагает ничью, а другой соглашается.
+- Когда ни один из участников не может победить.
+- Если одна и та же позиция (одинаковая расстановка шашек) встречается три (или более) раза, причем каждый раз ходит один и тот же игрок.","Шашкове позначення
+Усі чорні квадрати пронумеровані від 1 до 32. Нумерація дошки починається з боку чорних квадратів і йде зліва направо. Щоб записати хід звичайної шашки або короля, спочатку позначте поле, на якому стояла шашка або король, потім поставте прочерк і напишіть поле, куди він ходить (наприклад: 8-12). При записі захоплення (стрибка) замість тире ставиться двокрапка (наприклад: 12:19, 11:18:27).
+Звичайна шашка рухається по діагоналі на одне поле вперед. Після досягнення будь-якого поля останнього рангу звичайна шашка стає королем.
+
+Король рухається по діагоналі на будь-яке вільне поле як вперед, так і назад.
+Захоплення обов'язкове, якщо це можливо. Шашки знімаються з дошки тільки після того, як зупинилася захоплююча шашка.
+
+Під час захоплення діє правило «турецького взяття» — якщо під час послідовного взяття шашка або король знову потрапляє на поле, де він уже захопив фігуру суперника, хід зупиняється (тобто не дозволяється взяти ту саму фігуру двічі, але дозволено двічі перетинати той самий порожній квадрат).
+
+Якщо звичайна шашка під час послідовності взяття досягає королівського ряду і може продовжити захоплення як звичайна шашка, вона залишається звичайною шашкою для цього ходу та продовжує захоплення. В іншому випадку його підвищують до короля, і послідовність захоплення завершується. Король отримує право продовжувати захоплення згідно з правилами для королів лише на наступному ході.
+Перемога в грі:
+Гра вважається виграною в таких випадках:
+
+- Якщо всі шашки суперника захоплені.
+- Якщо в одного з учасників заблоковані шашки, і він не може зробити хід.
+- Якщо один із учасників заявляє про здачу.
+
+Закінчення розіграшу:
+Гра вважається нічиєю в таких випадках:
+
+- Якщо один з учасників пропонує нічию, а інший приймає.
+- Коли жоден учасник не може виграти.
+- Якщо одна і та ж позиція (таке ж розташування шашок) зустрічається три (або більше) разів, кожного разу повинен ходити один і той же гравець.","Notation en vérificateur
+Tous les carrés noirs sont numérotés de 1 à 32. La numérotation du plateau commence du côté des carrés noirs et va de gauche à droite. Pour enregistrer le mouvement d'un pion ordinaire ou d'un roi, désignez d'abord la case où se trouvait le pion ou le roi, puis mettez un tiret et écrivez la case où il se déplace (par exemple : 8-12). Lors de l'enregistrement d'une capture (saut), un deux-points est utilisé à la place d'un tiret (par exemple : 12:19, 11:18:27).
+Un pion ordinaire avance en diagonale d’une case. Lorsqu’il atteint n’importe quelle case du dernier rang, un pion régulier est promu roi.
+
+Un roi se déplace en diagonale vers n'importe quelle case vacante, en avant et en arrière.
+La capture est obligatoire si possible. Les pions ne sont retirés du plateau qu'après l'arrêt du pion de capture.
+
+Lors d'une capture, la règle de la « capture turque » s'applique : si, au cours d'une séquence de captures, un pion ou un roi rentre dans une case où il a déjà capturé une pièce adverse, le mouvement est arrêté (c'est-à-dire qu'il n'est pas autorisé à capturer deux fois la même pièce, mais il est permis de traverser deux fois la même case vide).
+
+Si un pion régulier, au cours d'une séquence de capture, atteint la rangée du roi et peut continuer à capturer comme un pion régulier, il reste un pion régulier pour ce mouvement et continue de capturer. Sinon, il est promu roi et la séquence de capture se termine. Le roi n'obtient le droit de continuer à capturer selon les règles des rois qu'au coup suivant.
+Gagner le jeu :
+Une partie est considérée comme gagnée dans les cas suivants :
+
+- Si tous les pions de l'adversaire sont capturés.
+- Si l'un des participants a ses pions verrouillés et ne peut pas bouger.
+- Si l'un des participants déclare se rendre.
+
+Fins du tirage :
+Une partie est considérée comme nulle dans les cas suivants :
+
+- Si l'un des participants propose un tirage au sort et que l'autre accepte.
+- Lorsqu'aucun des participants ne peut gagner.
+- Si la même position (la même disposition des pions) se produit trois fois (ou plus), avec le même joueur pour se déplacer à chaque fois.","Notazione del controllore
+Tutti i quadrati neri sono numerati da 1 a 32. La numerazione del tabellone inizia dal lato dei quadrati neri e va da sinistra a destra. Per registrare la mossa di una pedina normale o di un re, prima denota la casa in cui si trovava la pedina o il re, quindi metti un trattino e scrivi la casa in cui si muove (ad esempio: 8-12). Quando si registra una cattura (salto), vengono utilizzati i due punti invece del trattino (ad esempio: 12:19, 11:18:27).
+Una pedina normale si muove diagonalmente in avanti di una casella. Una volta raggiunta una casella qualsiasi dell'ultima traversa, una pedina normale viene promossa a re.
+
+Un re si muove diagonalmente su qualsiasi casella libera sia in avanti che all'indietro.
+La cattura è obbligatoria, se possibile. Le pedine vengono rimosse dal tabellone solo dopo che la pedina catturatrice si è fermata.
+
+Durante una cattura, si applica la regola della ""cattura turca"": se, durante una sequenza di catture, una pedina o un re rientra in una casa dove ha già catturato un pezzo dell'avversario, la mossa viene interrotta (cioè non è consentito catturare lo stesso pezzo due volte, ma è consentito attraversare due volte la stessa casella vuota).
+
+Se una pedina normale, durante una sequenza di cattura, raggiunge la fila del re e può continuare a catturare come una pedina normale, rimane una pedina normale per quella mossa e continua a catturare. Altrimenti viene promosso a re e la sequenza di cattura termina. Il re ottiene il diritto di continuare a catturare secondo le regole dei re solo alla mossa successiva.
+Vincere la partita:
+Una partita è considerata vinta nei seguenti casi:
+
+- Se tutte le pedine dell'avversario vengono catturate.
+- Se uno dei partecipanti ha le pedine bloccate e non può effettuare una mossa.
+- Se uno dei partecipanti dichiara di arrendersi.
+
+Disegna finali:
+Una partita è considerata patta nei seguenti casi:
+
+- Se uno dei partecipanti offre un pareggio e l'altro accetta.
+- Quando nessuno dei partecipanti può vincere.
+- Se la stessa posizione (la stessa disposizione delle pedine) si verifica tre (o più) volte, con lo stesso giocatore che si muove ogni volta.","تدوين المدقق
+جميع المربعات السوداء مرقمة من 1 إلى 32. يبدأ ترقيم اللوحة من جانب المربعات السوداء وينتقل من اليسار إلى اليمين. لتسجيل حركة قطعة الداما العادية أو الملك، حدد أولاً المربع الذي يوجد به قطعة الداما أو الملك، ثم ضع شرطة واكتب المربع الذي تتحرك إليه (على سبيل المثال: 8-12). عند تسجيل لقطة (قفزة)، يتم استخدام النقطتين بدلاً من الشرطة (على سبيل المثال: 12:19، 11:18:27).
+يتحرك المدقق العادي قطريًا للأمام بمقدار مربع واحد. عند الوصول إلى أي مربع من المرتبة الأخيرة، يتم ترقية المدقق العادي إلى الملك.
+
+يتحرك الملك قطريًا إلى أي مربع شاغر للأمام والخلف.
+الالتقاط إلزامي إذا أمكن. تتم إزالة قطع الداما من اللوحة فقط بعد توقف مدقق الالتقاط.
+
+أثناء الالتقاط، تنطبق قاعدة ""الالتقاط التركي"" - إذا قام المدقق أو الملك، خلال سلسلة من عمليات الالتقاط، بإعادة الدخول إلى المربع الذي استولى فيه بالفعل على قطعة الخصم، يتم إيقاف النقل (أي لا يُسمح التقط نفس القطعة مرتين، لكن يجوز عبور نفس المربع الفارغ مرتين).
+
+إذا وصل المدقق العادي، أثناء تسلسل الالتقاط، إلى صف الملك ويمكنه الاستمرار في الالتقاط كمدقق عادي، فإنه يظل مدققًا عاديًا لتلك الخطوة ويستمر في الالتقاط. وإلا، فسيتم ترقيته إلى ملك وينتهي تسلسل الالتقاط. يكتسب الملك الحق في مواصلة الاستيلاء وفقًا لقواعد الملوك فقط في الخطوة التالية.
+الفوز باللعبة:
+تعتبر المباراة فائزة في الحالات التالية:
+
+- إذا تم الاستيلاء على جميع قطع الداما الخاصة بالخصم.
+- إذا قام أحد المشاركين بإغلاق قطع الداما الخاصة به ولا يمكنه التحرك.
+- إذا أعلن أحد المشاركين الاستسلام.
+
+رسم النهايات:
+تعتبر المباراة التعادل في الحالات التالية:
+
+- إذا قام أحد المشاركين بعرض السحب وقبل الآخر.
+- عندما لا يتمكن أي من المشاركين من الفوز.
+- إذا تكرر نفس الوضع (نفس ترتيب قطع الداما) ثلاث مرات (أو أكثر)، مع تحرك نفس اللاعب في كل مرة.","Notação de verificador
+Todos os quadrados pretos são numerados de 1 a 32. A numeração do tabuleiro começa na lateral dos quadrados pretos e vai da esquerda para a direita. Para registrar o movimento de uma dama normal ou de um rei, primeiro indique a casa onde a dama ou o rei estava localizado, depois coloque um travessão e escreva a casa para onde ela se move (por exemplo: 8-12). Ao gravar uma captura (salto), dois pontos são usados ​​​​em vez de um travessão (por exemplo: 12:19, 11:18:27).
+Uma dama normal avança diagonalmente um quadrado para frente. Ao atingir qualquer casa da última classificação, uma dama regular é promovida a rei.
+
+Um rei se move diagonalmente para qualquer casa vazia, tanto para frente quanto para trás.
+A captura é obrigatória, se possível. As damas são removidas do tabuleiro somente após a captura das damas ter parado.
+
+Durante uma captura, aplica-se a regra da ""captura turca"" - se, durante uma sequência de capturas, uma dama ou rei entrar novamente numa casa onde já capturou uma peça do adversário, o movimento é interrompido (ou seja, não é permitido capturar a mesma peça duas vezes, mas é permitido cruzar a mesma casa vazia duas vezes).
+
+Se uma dama regular, durante uma sequência de captura, alcançar a linha do rei e puder continuar capturando como uma dama regular, ela permanecerá uma dama regular para esse movimento e continuará capturando. Caso contrário, é promovido a rei e a sequência de captura termina. O rei ganha o direito de continuar a capturar de acordo com as regras para reis apenas no próximo movimento.
+Ganhar o jogo:
+Um jogo é considerado ganho nos seguintes casos:
+
+- Se todas as peças do adversário forem capturadas.
+- Se um dos participantes estiver com as peças travadas e não puder fazer nenhum movimento.
+- Se um dos participantes declarar rendição.
+
+Finais de sorteio:
+Um jogo é considerado empatado nos seguintes casos:
+
+- Se um dos participantes oferecer sorteio e o outro aceitar.
+- Quando nenhum dos participantes puder vencer.
+- Se a mesma posição (mesma disposição das damas) ocorrer três (ou mais) vezes, com o mesmo jogador a mover-se em cada vez.","Checker-Notation
+Alle schwarzen Felder sind von 1 bis 32 nummeriert. Die Nummerierung des Spielbretts beginnt an der Seite der schwarzen Felder und verläuft von links nach rechts. Um den Zug eines regulären Steins oder Königs aufzuzeichnen, markieren Sie zunächst das Feld, auf dem sich der Stein oder König befand, setzen Sie dann einen Bindestrich und schreiben Sie das Feld ein, auf das er sich bewegt (z. B. 8-12). Beim Aufzeichnen einer Aufnahme (Sprung) wird ein Doppelpunkt anstelle eines Bindestrichs verwendet (zum Beispiel: 12:19, 11:18:27).
+Ein normaler Stein bewegt sich diagonal ein Feld vorwärts. Beim Erreichen eines beliebigen Feldes der letzten Reihe wird ein regulärer Dame zum König befördert.
+
+Ein König bewegt sich diagonal zu einem beliebigen freien Feld, sowohl vorwärts als auch rückwärts.
+Die Erfassung ist nach Möglichkeit obligatorisch. Steine ​​werden erst vom Brett entfernt, nachdem der schlagende Stein angehalten hat.
+
+Während eines Schlagens gilt die „Türkische Schlagfolge“-Regel: Wenn während einer Schlagfolge ein Dame oder König erneut ein Feld betritt, auf dem er bereits eine gegnerische Figur geschlagen hat, wird der Zug gestoppt (d. h. dies ist nicht zulässig). Schlagen Sie dieselbe Figur zweimal, es ist jedoch zulässig, dasselbe leere Feld zweimal zu überqueren.
+
+Wenn ein regulärer Spielstein während einer Schlagsequenz die Königsreihe erreicht und als regulärer Spielstein weiter schlagen kann, bleibt er für diesen Zug ein regulärer Spielstein und fährt mit dem Schlagen fort. Andernfalls wird es zum König befördert und die Eroberungssequenz endet. Erst im nächsten Zug erhält der König das Recht, nach den Regeln für Könige weiter zu schlagen.
+Das Spiel gewinnen:
+Ein Spiel gilt in folgenden Fällen als gewonnen:
+
+- Wenn alle Steine ​​des Gegners geschlagen werden.
+- Wenn einer der Teilnehmer seine Steine ​​blockiert hat und keinen Zug machen kann.
+- Wenn einer der Teilnehmer die Kapitulation erklärt.
+
+Enden der Auslosung:
+Ein Spiel gilt in folgenden Fällen als unentschieden:
+
+- Wenn einer der Teilnehmer eine Auslosung anbietet und der andere annimmt.
+- Wenn keiner der Teilnehmer gewinnen kann.
+- Wenn dieselbe Position (dieselbe Anordnung der Steine) dreimal (oder öfter) vorkommt und jedes Mal derselbe Spieler am Zug ist."
+Text.Russian Move,Russian Move,movimiento ruso,Русский ход,Російський хід,Mouvement russe,Movimento russo,التحرك الروسي,Movimento Russo,Russischer Umzug
+Text.Russian Rule,"The checkerboard is positioned between the players so that a dark square is located to the left of each player. In the initial position, each side has 12 checkers, occupying the first three rows on each side. The game is played on the dark squares. Checkers are divided into regular checkers and kings. In the initial position, all checkers are regular. When a regular checker reaches the last (eighth from the player) horizontal row, it is promoted to a king. Kings are typically represented by stacking two checkers or by placing a checker upside down.
+
+Capture is mandatory. Captured checkers and kings are removed only after the end of the move.
+A regular checker, located adjacent to an opponent's checker with an open square behind it, is moved over that checker to the open square. If there is a possibility to continue capturing other opponent's checkers, the capturing continues until the capturing checker reaches a position from which no further capture is possible. Regular checkers move and capture both forwards and backwards.
+
+
+A king captures diagonally, both forwards and backwards, and lands on any open square after capturing a checker. Similarly, a king can capture multiple opponent's pieces and must continue capturing as long as it is possible.**
+When a regular checker captures through a king's square, it promotes to a king and continues capturing following the rules of a king.
+The Turkish capture rule applies - only one capture per move against the opponent's checker is allowed. Therefore, if during capturing multiple opponent's checkers, a checker or a king lands again on an already captured checker, the move stops.
+In cases of multiple capture options, such as capturing one checker or two, the player chooses the capturing option at their discretion.
+
+Winning the Game:
+- If all of one player's checkers are captured.
+- If one of the participants surrenders.
+- If one of the participants exceeds the time limit.
+
+
+Draw Endings:
+- If one participant proposes a draw and the other accepts.
+- When neither participant can win.
+- If the same position occurs three times.
+- If a player, having three or more kings against one opponent king, fails to capture the opponent's king within 15 moves.
+- If, in a position where both players have kings, the balance of power remains unchanged for:
+  - 2- and 3-piece endgames — for 5 moves.
+  - 4- and 5-piece endgames — for 30 moves.
+  - 6- and 7-piece endgames — for 60 moves.
+- If a player, in the endgame, with three kings, two kings and a regular checker, a king and two regular checkers, or three regular checkers against a lone king positioned on the long diagonal, cannot achieve a winning position by their 5th move.
+- If for 15 moves, players only move kings without moving regular checkers or making captures.
+","El tablero de ajedrez se coloca entre los jugadores de modo que haya un cuadrado oscuro a la izquierda de cada jugador. En la posición inicial, cada lado tiene 12 fichas, ocupando las tres primeras filas de cada lado. El juego se juega en las casillas oscuras. Las damas se dividen en damas regulares y reyes. En la posición inicial, todas las fichas son regulares. Cuando una ficha normal llega a la última fila horizontal (la octava desde el jugador), asciende a rey. Los reyes generalmente se representan apilando dos fichas o colocando una ficha boca abajo.
+
+La captura es obligatoria. Las damas y los reyes capturados se retiran solo después del final del movimiento.
+Una ficha normal, ubicada junto a la ficha de un oponente con una casilla abierta detrás, se mueve sobre esa ficha hasta la casilla abierta. Si existe la posibilidad de continuar capturando las fichas de otros oponentes, la captura continúa hasta que la ficha que captura alcanza una posición desde la cual no es posible realizar más capturas. Las fichas regulares se mueven y capturan tanto hacia adelante como hacia atrás.
+
+
+Un rey captura en diagonal, tanto hacia adelante como hacia atrás, y aterriza en cualquier casilla abierta después de capturar una ficha. De manera similar, un rey puede capturar varias piezas del oponente y debe continuar capturándolas tanto como sea posible.**
+Cuando una ficha normal captura a través de la casilla de un rey, asciende a rey y continúa capturando siguiendo las reglas de un rey.
+Se aplica la regla de captura turca: solo se permite una captura por movimiento contra la ficha del oponente. Por lo tanto, si durante la captura de varias fichas del oponente, una ficha o un rey cae nuevamente sobre una ficha ya capturada, el movimiento se detiene.
+En casos de múltiples opciones de captura, como capturar una ficha o dos, el jugador elige la opción de captura a su discreción.
+
+Ganar el juego:
+- Si se capturan todas las fichas de un jugador.
+- Si uno de los participantes se rinde.
+- Si uno de los participantes supera el tiempo límite.
+
+
+Finales del sorteo:
+- Si un participante propone el sorteo y el otro acepta.
+- Cuando ninguno de los participantes pueda ganar.
+- Si se repite la misma posición tres veces.
+- Si un jugador, que tiene tres o más reyes contra un rey oponente, no logra capturar al rey del oponente en 15 movimientos.
+- Si, en una posición en la que ambos jugadores tienen reyes, el equilibrio de poder permanece sin cambios para:
+  - Finales de 2 y 3 piezas, durante 5 movimientos.
+  - Finales de 4 y 5 piezas: 30 movimientos.
+  - Finales de 6 y 7 piezas, para 60 movimientos.
+- Si un jugador, en el final, con tres reyes, dos reyes y una dama regular, un rey y dos damas regulares, o tres damas regulares contra un rey solitario colocado en la diagonal larga, no puede alcanzar una posición ganadora en su 5º movimiento. .
+- Si durante 15 movimientos, los jugadores solo mueven reyes sin mover fichas regulares ni realizar capturas.
+","Шахматная доска располагается между игроками так, чтобы слева от каждого игрока находился темный квадрат. В исходном положении каждая сторона имеет по 12 шашек, занимающих первые три ряда с каждой стороны. Игра ведется на темных полях. Шашки делятся на обычные шашки и короли. В исходной позиции все шашки правильные. Когда обычная шашка достигает последнего (восьмого от игрока) горизонтального ряда, она превращается в короля. Короли обычно изображаются стопкой из двух шашек или перевернутой шашкой.
+
+Захват обязателен. Взятые шашки и короли удаляются только после окончания хода.
+Обычная шашка, расположенная рядом с шашкой противника с открытым полем позади нее, передвигается поверх этой шашки на открытое поле. Если есть возможность продолжить взятие шашек другого противника, то взятие продолжается до тех пор, пока захватывающая шашка не достигнет позиции, из которой дальнейшее взятие невозможно. Обычные шашки ходят и бьют как вперед, так и назад.
+
+
+Король бьет по диагонали, как вперед, так и назад, и приземляется на любое открытое поле после взятия шашки. Точно так же король может захватить несколько фигур противника и должен продолжать захват до тех пор, пока это возможно.**
+Когда обычная шашка захватывает поле короля, она превращается в короля и продолжает брать, следуя правилам короля.
+Применяется турецкое правило взятия – разрешается только один взятие за ход против шашки противника. Поэтому, если при взятии нескольких шашек противника шашка или король снова попадет на уже взятую шашку, ход прекращается.
+В случае нескольких вариантов взятия, например взятия одной или двух шашек, игрок выбирает вариант взятия по своему усмотрению.
+
+Победа в игре:
+- Если все шашки одного игрока взяты.
+- Если один из участников сдастся.
+- Если один из участников превышает лимит времени.
+
+
+Нарисовать концовки:
+- Если один участник предлагает ничью, а другой соглашается.
+- Когда ни один из участников не может победить.
+- Если одна и та же позиция встречается три раза.
+- Если игрок, имеющий трех и более королей против одного короля противника, не может за 15 ходов взять короля противника.
+- Если в позиции, где у обоих игроков есть короли, баланс сил остается неизменным для:
+  - 2-х и 3-х фигурные эндшпили — за 5 ходов.
+  - 4- и 5-фигурные эндшпили — на 30 ходов.
+  - 6- и 7-фигурные эндшпили — на 60 ходов.
+- Если игрок в эндшпиле с тремя королями, двумя королями и обычной шашкой, королем и двумя обычными шашками или тремя обычными шашками против одинокого короля, расположенного на длинной диагонали, не может достичь выигрышной позиции своим 5-м ходом. .
+- Если за 15 ходов игроки ходят только королями без перемещения обычных шашек и взятий.
+","Шашка розташовується між гравцями так, щоб зліва від кожного гравця знаходився темний квадрат. У початковій позиції кожна сторона має 12 шашок, які займають перші три ряди з кожного боку. Гра проводиться на темних квадратах. Шашки поділяються на звичайні та королівські. У початковій позиції всі шашки правильні. Коли звичайна шашка досягає останнього (восьмого від гравця) горизонтального ряду, вона стає королем. Королів зазвичай зображують двома шашками або шашкою догори дном.
+
+Захоплення обов'язкове. Взяті шашки і королі видаляються тільки після закінчення ходу.
+Звичайна шашка, розташована поруч із шашкою суперника з відкритим полем за нею, переміщується над цією шашкою на відкрите поле. Якщо є можливість продовжити захоплення шашок іншого суперника, захоплення триває доти, доки шашка, що захоплює, не досягне позиції, з якої подальше взяття неможливе. Звичайні шашки переміщуються і беруть як вперед, так і назад.
+
+
+Король бере по діагоналі, як вперед, так і назад, і приземляється на будь-якому відкритому полі після взяття шашки. Подібним чином король може захопити кілька фігур супротивника і повинен продовжувати захоплювати стільки, скільки можливо.**
+Коли звичайна шашка захоплює поле короля, вона стає королем і продовжує захоплювати за правилами короля.
+Застосовується турецьке правило взяття - дозволено лише одне взяття за хід проти шашки суперника. Отже, якщо під час взяття кількох шашок суперника шашка або король знову потрапляє на вже взяту шашку, хід зупиняється.
+У випадках кількох варіантів захоплення, наприклад взяття однієї або двох шашок, гравець обирає варіант захоплення на власний розсуд.
+
+Перемога в грі:
+- Якщо всі шашки одного гравця захоплені.
+- Якщо хтось із учасників здасться.
+- Якщо один з учасників перевищив ліміт часу.
+
+
+Закінчення розіграшу:
+- Якщо один учасник пропонує жеребкування, а інший приймає.
+- Коли жоден учасник не може виграти.
+- Якщо одна і та ж позиція повторюється тричі.
+- Якщо гравець, який має трьох або більше королів проти одного короля суперника, не може взяти короля суперника протягом 15 ходів.
+- Якщо в позиції, де обидва гравці мають королів, баланс сил залишається незмінним протягом:
+  - Ендшпілі з 2 і 3 фігур — на 5 ходів.
+  - Ендшпілі з 4 і 5 фігур — на 30 ходів.
+  - Ендшпілі з 6 і 7 фігур — на 60 ходів.
+- Якщо гравець в ендшпілі з трьома королями, двома королями і звичайною шашкою, королем і двома звичайними шашками або трьома звичайними шашками проти одного короля, розташованого на довгій діагоналі, не може отримати виграшну позицію до свого 5-го ходу .
+- Якщо протягом 15 ходів гравці пересувають лише королів, не пересуваючи звичайних шашок і не роблячи захоплення.
+","L'échiquier est positionné entre les joueurs de manière à ce qu'un carré sombre soit situé à gauche de chaque joueur. Dans la position initiale, chaque côté dispose de 12 pions, occupant les trois premières rangées de chaque côté. Le jeu se joue sur les cases sombres. Les pions sont divisés en pions réguliers et en rois. Dans la position initiale, tous les pions sont réguliers. Lorsqu'un pion régulier atteint la dernière rangée horizontale (la huitième à partir du joueur), il est promu roi. Les rois sont généralement représentés en empilant deux pions ou en plaçant un pion à l'envers.
+
+La capture est obligatoire. Les pions et les rois capturés ne sont retirés qu'après la fin du mouvement.
+Un pion ordinaire, situé à côté du pion d'un adversaire avec une case ouverte derrière lui, est déplacé par-dessus ce pion vers la case ouverte. S'il existe une possibilité de continuer à capturer les pions d'un autre adversaire, la capture continue jusqu'à ce que le pion capturant atteigne une position à partir de laquelle aucune autre capture n'est possible. Les pions réguliers se déplacent et capturent à la fois vers l’avant et vers l’arrière.
+
+
+Un roi capture en diagonale, à la fois en avant et en arrière, et atterrit sur n'importe quelle case ouverte après avoir capturé un pion. De même, un roi peut capturer plusieurs pièces adverses et doit continuer à capturer aussi longtemps que possible.**
+Lorsqu'un pion régulier capture à travers la case d'un roi, il est promu roi et continue de capturer en suivant les règles d'un roi.
+La règle de capture turque s'applique : une seule capture par coup contre le pion de l'adversaire est autorisée. Par conséquent, si lors de la capture de plusieurs pions adverses, un pion ou un roi atterrit à nouveau sur un pion déjà capturé, le mouvement s'arrête.
+Dans le cas d'options de capture multiples, telles que la capture d'un pion ou de deux, le joueur choisit l'option de capture à sa discrétion.
+
+Gagner le jeu :
+- Si tous les pions d'un joueur sont capturés.
+- Si l'un des participants se rend.
+- Si l'un des participants dépasse le temps imparti.
+
+
+Fins du tirage :
+- Si un participant propose un tirage au sort et que l'autre accepte.
+- Lorsqu'aucun des participants ne peut gagner.
+- Si la même position apparaît trois fois.
+- Si un joueur, ayant trois rois ou plus contre un roi adverse, ne parvient pas à capturer le roi adverse en 15 coups.
+- Si, dans une position où les deux joueurs ont des rois, le rapport de force reste inchangé pour :
+  - Fins de partie en 2 et 3 pièces — pour 5 coups.
+  - Fins de partie en 4 et 5 pièces — pour 30 coups.
+  - Fins de partie en 6 et 7 pièces — pour 60 coups.
+- Si un joueur, en fin de partie, avec trois rois, deux rois et un pion régulier, un roi et deux pions réguliers, ou trois pions réguliers contre un roi solitaire positionné sur la longue diagonale, ne peut pas atteindre une position gagnante à son 5ème coup. .
+- Si pour 15 coups, les joueurs ne déplacent que les rois sans déplacer les pions réguliers ni faire de captures.
+","La scacchiera è posizionata tra i giocatori in modo che alla sinistra di ogni giocatore si trovi un quadrato scuro. Nella posizione iniziale, ogni lato ha 12 pedine, che occupano le prime tre file su ciascun lato. Il gioco si gioca sulle caselle scure. Le pedine si dividono in pedine regolari e re. Nella posizione iniziale, tutte le pedine sono regolari. Quando una pedina normale raggiunge l'ultima fila orizzontale (l'ottava dal giocatore), viene promossa a re. I re sono generalmente rappresentati impilando due pedine o posizionando una pedina sottosopra.
+
+La cattura è obbligatoria. Le pedine e i re catturati vengono rimossi solo al termine della mossa.
+Una pedina normale, situata adiacente alla pedina di un avversario con una casa aperta dietro di essa, viene spostata sopra quella pedina nella casa aperta. Se esiste la possibilità di continuare a catturare le pedine di un altro avversario, la cattura continua finché la pedina catturatrice non raggiunge una posizione dalla quale non è possibile alcuna ulteriore cattura. Le pedine regolari si muovono e catturano sia in avanti che all'indietro.
+
+
+Un re cattura in diagonale, sia in avanti che all'indietro, e atterra su qualsiasi casa aperta dopo aver catturato una pedina. Allo stesso modo, un re può catturare più pezzi dell'avversario e deve continuare a catturarli il più a lungo possibile.**
+Quando una pedina normale cattura attraverso la casella di un re, viene promossa a re e continua a catturare seguendo le regole di un re.
+Si applica la regola di cattura turca: è consentita solo una cattura per mossa contro la pedina dell'avversario. Pertanto, se durante la cattura di più pedine dell'avversario, una pedina o un re si ferma nuovamente su una pedina già catturata, la mossa si interrompe.
+In caso di opzioni di cattura multiple, come catturare una o due pedine, il giocatore sceglie l'opzione di cattura a sua discrezione.
+
+Vincere la partita:
+- Se tutte le pedine di un giocatore vengono catturate.
+- Se uno dei partecipanti si arrende.
+- Se uno dei partecipanti supera il limite di tempo.
+
+
+Disegna finali:
+- Se un partecipante propone un pareggio e l'altro accetta.
+- Quando nessuno dei partecipanti può vincere.
+- Se la stessa posizione si verifica tre volte.
+- Se un giocatore, avendo tre o più re contro un re avversario, non riesce a catturare il re avversario entro 15 mosse.
+- Se, in una posizione in cui entrambi i giocatori hanno dei re, l'equilibrio di potere rimane invariato per:
+  - Finali da 2 e 3 pezzi - per 5 mosse.
+  - Finali da 4 e 5 pezzi - per 30 mosse.
+  - Finali da 6 e 7 pezzi - per 60 mosse.
+- Se un giocatore, nel finale della partita, con tre re, due re e una pedina regolare, un re e due pedine regolari, o tre pedine regolari contro un re solitario posizionato sulla diagonale lunga, non riesce a raggiungere una posizione vincente alla 5a mossa .
+- Se per 15 mosse, i giocatori muovono solo i re senza muovere le pedine regolari o effettuare catture.
+","يتم وضع رقعة الشطرنج بين اللاعبين بحيث يوجد مربع داكن على يسار كل لاعب. في الوضع الأولي، يحتوي كل جانب على 12 قطعة من قطع الداما، تشغل الصفوف الثلاثة الأولى على كل جانب. يتم لعب اللعبة على المربعات المظلمة. تنقسم لعبة الداما إلى لعبة الداما العادية والملوك. في الوضع الأولي، تكون جميع قطع الداما منتظمة. عندما يصل المدقق العادي إلى الصف الأفقي الأخير (الثامن من اللاعب)، يتم ترقيته إلى الملك. يتم تمثيل الملوك عادةً عن طريق تكديس قطعتين أو عن طريق وضع قطعة مقلوبًا رأسًا على عقب.
+
+الالتقاط إلزامي. تتم إزالة قطع الداما والملوك التي تم التقاطها فقط بعد نهاية الحركة.
+يتم نقل قطعة الداما العادية، الموجودة بجوار قطعة الخصم مع وجود مربع مفتوح خلفها، فوق تلك القطعة إلى المربع المفتوح. إذا كانت هناك إمكانية لمواصلة الاستيلاء على قطع الداما الخاصة بالخصم الآخر، فإن الالتقاط يستمر حتى يصل المدقق الملتقط إلى موضع لا يمكن الالتقاط منه مرة أخرى. تتحرك لعبة الداما العادية وتلتقط كلاً من الأمام والخلف.
+
+
+يلتقط الملك قطريًا، للأمام والخلف، ويهبط على أي مربع مفتوح بعد الاستيلاء على قطعة الداما. وبالمثل، يمكن للملك أن يلتقط قطعًا متعددة للخصم ويجب أن يستمر في الالتقاط لأطول فترة ممكنة.**
+عندما تقوم قطعة عادية بالالتقاط عبر مربع الملك، فإنها ترقى إلى ملك وتستمر في الالتقاط وفقًا لقواعد الملك.
+تنطبق قاعدة الالتقاط التركية - يُسمح بالالتقاط مرة واحدة فقط لكل حركة ضد مدقق الخصم. لذلك، إذا هبطت قطعة أو ملك مرة أخرى على قطعة تم التقاطها بالفعل، أثناء التقاط قطع قطع متعددة للخصم، فستتوقف الحركة.
+في حالات خيارات الالتقاط المتعددة، مثل التقاط قطعة واحدة أو اثنتين، يختار اللاعب خيار الالتقاط وفقًا لتقديره.
+
+الفوز باللعبة:
+- إذا تم الاستيلاء على جميع قطع الداما الخاصة بلاعب واحد.
+- إذا استسلم أحد المشاركين.
+- إذا تجاوز أحد المشاركين الوقت المحدد.
+
+
+رسم النهايات:
+- إذا اقترح أحد المشاركين القرعة وقبل الآخر.
+- عندما لا يتمكن أي من المشاركين من الفوز.
+- إذا تكرر نفس الوضع ثلاث مرات.
+- إذا فشل اللاعب، الذي لديه ثلاثة ملوك أو أكثر ضد ملك خصم واحد، في الاستيلاء على ملك الخصم خلال 15 نقلة.
+- إذا كان لدى كلا اللاعبين ملوك، فإن ميزان القوى يظل دون تغيير بالنسبة إلى:
+  - ألعاب نهائية مكونة من قطعتين وثلاث قطع - لمدة 5 حركات.
+  - ألعاب نهائية مكونة من 4 و5 قطع - لمدة 30 حركة.
+  - ألعاب نهائية مكونة من 6 و7 قطع - لمدة 60 حركة.
+- إذا كان اللاعب، في نهاية اللعبة، مع ثلاثة ملوك، وملكين، وقطعتين عاديتين، وملك واثنين من قطع الداما العادية، أو ثلاثة قطع عادية ضد ملك وحيد متمركز على القطر الطويل، لا يمكنه تحقيق مركز الفوز من خلال نقلته الخامسة .
+- إذا كان اللاعبون يقومون بـ 15 نقلة، فسيقومون بتحريك الملوك فقط دون تحريك قطع الداما العادية أو الالتقاط.
+","O tabuleiro de xadrez é posicionado entre os jogadores de forma que um quadrado escuro fique à esquerda de cada jogador. Na posição inicial, cada lado possui 12 peças, ocupando as três primeiras fileiras de cada lado. O jogo é jogado nos quadrados escuros. As damas são divididas em damas regulares e reis. Na posição inicial, todas as damas são regulares. Quando uma dama regular atinge a última linha horizontal (a oitava do jogador), ela é promovida a rei. Os reis são normalmente representados empilhando duas peças ou colocando uma peça de cabeça para baixo.
+
+A captura é obrigatória. Damas e reis capturados são removidos somente após o final do movimento.
+Uma peça normal, localizada adjacente a uma peça do oponente com um quadrado aberto atrás dela, é movida sobre essa peça para o quadrado aberto. Se houver a possibilidade de continuar a capturar as peças do outro oponente, a captura continua até que a peça capturadora atinja uma posição a partir da qual nenhuma captura adicional seja possível. Damas regulares se movem e capturam para frente e para trás.
+
+
+Um rei captura diagonalmente, tanto para frente quanto para trás, e cai em qualquer casa aberta após capturar uma peça. Da mesma forma, um rei pode capturar várias peças do oponente e deve continuar capturando enquanto for possível.**
+Quando uma dama normal captura através de uma casa do rei, ela é promovida a rei e continua capturando seguindo as regras de um rei.
+A regra de captura turca se aplica - apenas uma captura por movimento contra a peça do oponente é permitida. Portanto, se durante a captura de várias peças do oponente, uma dama ou um rei pousar novamente em uma peça já capturada, o movimento será interrompido.
+Em casos de múltiplas opções de captura, como capturar uma ou duas peças, o jogador escolhe a opção de captura a seu critério.
+
+Ganhar o jogo:
+- Se todas as peças de um jogador forem capturadas.
+- Se um dos participantes se render.
+- Se um dos participantes ultrapassar o limite de tempo.
+
+
+Finais de sorteio:
+- Se um participante propor empate e o outro aceitar.
+- Quando nenhum dos participantes puder vencer.
+- Se a mesma posição ocorrer três vezes.
+- Se um jogador, tendo três ou mais reis contra um rei adversário, não conseguir capturar o rei adversário em 15 lances.
+- Se, numa posição em que ambos os jogadores têm reis, o equilíbrio de poder permanece inalterado para:
+  - Jogos finais de 2 e 3 peças — para 5 movimentos.
+  - Jogos finais de 4 e 5 peças — para 30 movimentos.
+  - Jogos finais de 6 e 7 peças — para 60 movimentos.
+- Se um jogador, no final do jogo, com três reis, dois reis e uma dama normal, um rei e duas damas normais, ou três damas normais contra um rei solitário posicionado na diagonal longa, não consegue alcançar uma posição vencedora no seu 5º lance .
+- Se durante 15 jogadas, os jogadores movem apenas reis sem mover damas normais ou fazer capturas.
+","Das Schachbrett wird so zwischen den Spielern positioniert, dass sich links von jedem Spieler ein dunkles Quadrat befindet. In der Ausgangsposition hat jede Seite 12 Steine, die die ersten drei Reihen auf jeder Seite belegen. Gespielt wird auf den dunklen Feldern. Dame werden in reguläre Dame und Könige unterteilt. In der Ausgangsstellung sind alle Steine ​​regulär. Wenn ein regulärer Stein die letzte (achte vom Spieler entfernte) horizontale Reihe erreicht, wird er zum König befördert. Könige werden typischerweise durch das Stapeln von zwei Steinen oder durch das Aufstellen eines Steins auf dem Kopf dargestellt.
+
+Die Erfassung ist obligatorisch. Geschlagene Steine ​​und Könige werden erst nach Ende des Zuges entfernt.
+Ein normaler Spielstein, der sich neben dem Spielstein eines Gegners befindet und hinter dem sich ein offenes Feld befindet, wird über diesen Stein auf das offene Feld bewegt. Besteht die Möglichkeit, weiterhin Steine ​​des anderen Gegners zu schlagen, wird das Schlagen fortgesetzt, bis der schlagende Stein eine Position erreicht, von der aus kein weiteres Schlagen mehr möglich ist. Normale Dame bewegen und schlagen sowohl vorwärts als auch rückwärts.
+
+
+Ein König schlägt diagonal, sowohl vorwärts als auch rückwärts, und landet auf einem beliebigen offenen Feld, nachdem er einen Stein geschlagen hat. Ebenso kann ein König mehrere gegnerische Figuren schlagen und muss so lange wie möglich mit dem Schlagen fortfahren.**
+Wenn ein normaler Damespieler durch ein Königsfeld schlägt, verwandelt er sich in einen König und fährt mit dem Schlagen nach den Regeln eines Königs fort.
+Es gilt die türkische Schlagregel – pro Zug ist nur ein Schlag gegen den gegnerischen Stein erlaubt. Wenn also beim Schlagen mehrerer gegnerischer Steine ​​ein Stein oder ein König erneut auf einem bereits geschlagenen Stein landet, wird der Zug gestoppt.
+Bei mehreren Eroberungsoptionen, wie z. B. dem Erobern eines oder zweier Steine, wählt der Spieler die Eroberungsoption nach eigenem Ermessen.
+
+Das Spiel gewinnen:
+- Wenn alle Steine ​​eines Spielers geschlagen werden.
+- Wenn einer der Teilnehmer aufgibt.
+- Wenn einer der Teilnehmer das Zeitlimit überschreitet.
+
+
+Enden der Auslosung:
+- Wenn ein Teilnehmer eine Auslosung vorschlägt und der andere zustimmt.
+- Wenn keiner der Teilnehmer gewinnen kann.
+- Wenn die gleiche Position dreimal auftritt.
+- Wenn es einem Spieler, der drei oder mehr Könige gegen einen gegnerischen König hat, nicht gelingt, den gegnerischen König innerhalb von 15 Zügen zu schlagen.
+- Wenn in einer Stellung, in der beide Spieler Könige haben, das Kräfteverhältnis unverändert bleibt für:
+  - 2- und 3-teilige Endspiele – für 5 Züge.
+  - 4- und 5-teilige Endspiele – für 30 Züge.
+  - 6- und 7-teilige Endspiele – für 60 Züge.
+- Wenn ein Spieler im Endspiel mit drei Königen, zwei Königen und einem regulären Stein, einem König und zwei regulären Steinen oder drei regulären Steinen gegen einen einzelnen König auf der langen Diagonale bis zum 5. Zug keine Gewinnstellung erreichen kann .
+- Bei 15 Zügen bewegen die Spieler nur Könige, ohne normale Steine ​​zu bewegen oder zu schlagen.
+"
+Text.English Move:,English Move:,Movimiento inglés:,Английский ход:,Англійська мова:,Déplacement en anglais :,Mossa inglese:,الإنجليزية,Movimento Inglês:,Englischer Umzug:
+Text.English Rule:,"The 8x8 board is placed between the players in such a way that a dark square is located to the left of each player. In the initial position, each player has 12 checkers placed in the first three rows on the black squares.
+If there are multiple options for capturing, the player chooses the capture sequence at their discretion, and once chosen, they must capture all available checkers in that sequence.
+
+
+When a regular checker reaches the last (eighth from the player) horizontal row, it is promoted to a king. If a regular checker reaches the last row during a capture sequence, it is still promoted to a king and stops capturing, even if it could continue capturing.
+When one of the players forces their opponent to be left with no checkers on the board, or to block all their own checkers in such a way that they cannot make any moves.
+","El tablero de 8x8 se coloca entre los jugadores de tal manera que se ubica un cuadrado oscuro a la izquierda de cada jugador. En la posición inicial, cada jugador tiene 12 fichas colocadas en las tres primeras filas de los cuadrados negros.
+Si hay múltiples opciones para capturar, el jugador elige la secuencia de captura a su discreción y, una vez elegida, debe capturar todas las fichas disponibles en esa secuencia.
+
+
+Cuando una ficha normal llega a la última fila horizontal (la octava desde el jugador), asciende a rey. Si una ficha normal llega a la última fila durante una secuencia de captura, aún así es promovida a rey y deja de capturar, incluso si pudiera continuar capturando.
+Cuando uno de los jugadores obliga a su oponente a quedarse sin fichas en el tablero, o a bloquear todas las suyas de tal manera que no pueda realizar ningún movimiento.
+","Доска 8x8 размещается между игроками таким образом, чтобы слева от каждого игрока находился темный квадрат. В исходной позиции у каждого игрока имеется по 12 шашек, расставленных в первых трех рядах на черных полях.
+Если существует несколько вариантов взятия, игрок выбирает последовательность взятия по своему усмотрению, и после выбора он должен захватить все доступные шашки в этой последовательности.
+
+
+Когда обычная шашка достигает последнего (восьмого от игрока) горизонтального ряда, она превращается в короля. Если обычная шашка достигает последней строки во время взятия, она все равно становится королем и прекращает взятие, даже если она может продолжать взятие.
+Когда один из игроков вынуждает противника остаться без шашек на доске или заблокировать все свои шашки таким образом, что он не может делать никаких ходов.
+","Дошка 8х8 розміщується між гравцями таким чином, щоб зліва від кожного гравця знаходився темний квадрат. У початковій позиції кожен гравець має 12 шашок, розміщених у перших трьох рядах на чорних квадратах.
+Якщо є кілька варіантів захоплення, гравець вибирає послідовність захоплення на власний розсуд, і після вибору він повинен захопити всі доступні шашки в цій послідовності.
+
+
+Коли звичайна шашка досягає останнього (восьмого від гравця) горизонтального ряду, вона стає королем. Якщо звичайна шашка досягає останнього рядка під час послідовності захоплення, вона все одно підвищується до короля та припиняє взяття, навіть якщо вона могла продовжувати захоплення.
+Коли один із гравців змушує суперника залишити жодну шашку на дошці або заблокувати всі його власні шашки таким чином, щоб він не міг зробити жодного ходу.
+","Le plateau 8x8 est placé entre les joueurs de telle sorte qu'un carré sombre soit situé à gauche de chaque joueur. En position initiale, chaque joueur dispose de 12 pions placés dans les trois premières rangées des cases noires.
+S'il existe plusieurs options de capture, le joueur choisit la séquence de capture à sa discrétion, et une fois choisie, il doit capturer tous les pions disponibles dans cette séquence.
+
+
+Lorsqu'un pion régulier atteint la dernière rangée horizontale (la huitième à partir du joueur), il est promu roi. Si un pion régulier atteint la dernière rangée au cours d'une séquence de capture, il est toujours promu roi et arrête de capturer, même s'il pourrait continuer à capturer.
+Lorsqu'un des joueurs force son adversaire à se retrouver sans pions sur le plateau, ou à bloquer tous ses propres pions de telle manière qu'il ne puisse effectuer aucun mouvement.
+","Il tabellone 8x8 è posizionato tra i giocatori in modo tale che alla sinistra di ogni giocatore si trovi un quadrato scuro. Nella posizione iniziale ogni giocatore ha 12 pedine posizionate nelle prime tre file sulle caselle nere.
+Se sono presenti più opzioni per la cattura, il giocatore sceglie la sequenza di cattura a sua discrezione e, una volta scelta, deve catturare tutte le pedine disponibili in quella sequenza.
+
+
+Quando una pedina normale raggiunge l'ultima fila orizzontale (l'ottava dal giocatore), viene promossa a re. Se una pedina normale raggiunge l'ultima riga durante una sequenza di cattura, viene comunque promossa a re e smette di catturare, anche se potrebbe continuare a catturare.
+Quando uno dei giocatori costringe l'avversario a rimanere senza pedine sulla scacchiera o a bloccare tutte le proprie pedine in modo tale che non possano effettuare alcuna mossa.
+","يتم وضع لوحة 8x8 بين اللاعبين بحيث يوجد مربع داكن على يسار كل لاعب. في الوضع الأولي، يكون لدى كل لاعب 12 قطعة من قطع الداما موضوعة في الصفوف الثلاثة الأولى على المربعات السوداء.
+إذا كانت هناك خيارات متعددة للالتقاط، يختار اللاعب تسلسل الالتقاط وفقًا لتقديره، وبمجرد اختياره، يجب عليه التقاط جميع قطع الداما المتاحة في هذا التسلسل.
+
+
+عندما يصل المدقق العادي إلى الصف الأفقي الأخير (الثامن من اللاعب)، يتم ترقيته إلى الملك. إذا وصل المدقق العادي إلى الصف الأخير أثناء تسلسل الالتقاط، فسيتم ترقيته إلى ملك ويتوقف عن الالتقاط، حتى لو كان بإمكانه الاستمرار في الالتقاط.
+عندما يقوم أحد اللاعبين بإجبار خصمه على عدم ترك قطع الداما على اللوحة، أو حجب جميع قطع الداما الخاصة بهم بطريقة لا يمكنهم القيام بأي نقلات.
+","O tabuleiro 8x8 é colocado entre os jogadores de forma que um quadrado escuro fique à esquerda de cada jogador. Na posição inicial, cada jogador tem 12 peças colocadas nas três primeiras filas dos quadrados pretos.
+Se houver múltiplas opções de captura, o jogador escolhe a sequência de captura a seu critério e, uma vez escolhida, deve capturar todas as peças disponíveis nessa sequência.
+
+
+Quando uma dama regular atinge a última linha horizontal (a oitava do jogador), ela é promovida a rei. Se uma dama normal chegar à última linha durante uma sequência de captura, ela ainda será promovida a rei e parará de capturar, mesmo que pudesse continuar capturando.
+Quando um dos jogadores obriga o seu adversário a ficar sem peças no tabuleiro, ou a bloquear todas as suas peças de tal forma que não possa fazer nenhum movimento.
+","Das 8x8-Brett wird so zwischen die Spieler gelegt, dass sich links von jedem Spieler ein dunkles Quadrat befindet. In der Ausgangsposition hat jeder Spieler 12 Spielsteine, die in den ersten drei Reihen auf den schwarzen Feldern platziert sind.
+Wenn es mehrere Optionen zum Schlagen gibt, wählt der Spieler die Schlagfolge nach eigenem Ermessen und muss nach der Auswahl alle verfügbaren Steine ​​in dieser Schlagfolge schlagen.
+
+
+Wenn ein regulärer Stein die letzte (achte vom Spieler entfernte) horizontale Reihe erreicht, wird er zum König befördert. Wenn ein regulärer Spielstein während einer Schlagsequenz die letzte Reihe erreicht, wird er dennoch zum König befördert und hört mit dem Schlagen auf, selbst wenn er mit dem Schlagen fortfahren könnte.
+Wenn einer der Spieler seinen Gegner zwingt, ohne Steine ​​auf dem Brett zu bleiben oder alle seine eigenen Steine ​​so zu blockieren, dass er keine Züge mehr machen kann.
+"
 Text.VictoryD,"The game ends when all the ships of one player are completely sunk. The player whose ships are destroyed loses, and the opponent becomes the winner.",El juego termina cuando todos los barcos de un jugador están completamente hundidos. El jugador cuyos barcos son destruidos pierde y el oponente se convierte en el ganador.,"Игра заканчивается, когда все корабли одного игрока будут полностью потоплены. Игрок, корабли которого уничтожены, проигрывает, а победителем становится противник.","Гра закінчується, коли всі кораблі одного гравця повністю потоплені. Гравець, чиї кораблі знищені, програє, а суперник стає переможцем.",Le jeu se termine lorsque tous les navires d'un joueur sont complètement coulés. Le joueur dont les navires sont détruits perd et l'adversaire devient le vainqueur.,Il gioco termina quando tutte le navi di un giocatore sono completamente affondate. Il giocatore le cui navi vengono distrutte perde e l'avversario diventa il vincitore.,تنتهي اللعبة عندما تغرق جميع سفن لاعب واحد بالكامل. اللاعب الذي تم تدمير سفنه يخسر، ويصبح الخصم هو الفائز.,O jogo termina quando todos os navios de um jogador estiverem completamente afundados. O jogador cujos navios são destruídos perde e o adversário torna-se o vencedor.,"Das Spiel endet, wenn alle Schiffe eines Spielers vollständig versenkt sind. Der Spieler, dessen Schiffe zerstört werden, verliert und der Gegner wird zum Gewinner."
 Text.MarkingsD,"""Miss"" is indicated when a shot hits an empty cell. ""Hit"" is indicated when a shot hits an opponent's ship but doesn't sink it. ""Sunk"" is indicated when an opponent's ship is completely destroyed.","""Miss"" se indica cuando un disparo da en una celda vacía. ""Hit"" se indica cuando un disparo alcanza el barco de un oponente pero no lo hunde. ""Hundido"" se indica cuando el barco de un oponente está completamente destruido.","«Промах» указывается, когда выстрел попадает в пустую клетку. «Попадание» обозначается, когда выстрел попадает в корабль противника, но не топит его. «Затоплен» обозначается, когда корабль противника полностью уничтожен.","«Промах» позначається, коли постріл потрапляє в порожню клітку. «Попадання» вказується, коли постріл потрапляє в корабель супротивника, але не топить його. «Потоплений» вказується, коли корабель супротивника повністю знищений.","""Miss"" est indiqué lorsqu'un tir touche une cellule vide. ""Hit"" est indiqué lorsqu'un tir touche le navire d'un adversaire mais ne le coule pas. « Coulé » est indiqué lorsqu'un navire adverse est complètement détruit.","""Miss"" viene indicato quando un colpo colpisce una cella vuota. ""Hit"" viene indicato quando un colpo colpisce la nave di un avversario ma non la affonda. ""Affondata"" viene indicata quando la nave di un avversario viene completamente distrutta.","تتم الإشارة إلى ""ملكة جمال"" عندما تضرب طلقة خلية فارغة. تتم الإشارة إلى ""الضربة"" عندما تضرب رصاصة سفينة الخصم ولكنها لا تغرقها. تتم الإشارة إلى ""الغرق"" عندما يتم تدمير سفينة الخصم بالكامل.","""Miss"" é indicado quando um tiro atinge uma célula vazia. ""Hit"" é indicado quando um tiro atinge o navio adversário, mas não o afunda. ""Afundado"" é indicado quando o navio do oponente é completamente destruído.","„Miss“ wird angezeigt, wenn ein Schuss eine leere Zelle trifft. „Hit“ wird angezeigt, wenn ein Schuss das gegnerische Schiff trifft, es aber nicht versenkt. „Versenkt“ wird angezeigt, wenn das gegnerische Schiff vollständig zerstört ist."
 Text.FPRD,"Players are not allowed to look at the opponent's board during the game. Dishonest behavior, such as peeking or altering ship placements after the game starts, is considered a violation of the rules.","Los jugadores no pueden mirar el tablero del oponente durante el juego. El comportamiento deshonesto, como mirar o alterar la ubicación de los barcos después de que comienza el juego, se considera una violación de las reglas.","Игрокам не разрешается смотреть на доску противника во время игры. Нечестное поведение, такое как подглядывание или изменение расположения кораблей после начала игры, считается нарушением правил.","Гравцям заборонено дивитися на дошку суперника під час гри. Нечесна поведінка, наприклад підглядання або зміна розташування кораблів після початку гри, вважається порушенням правил.","Les joueurs ne sont pas autorisés à regarder le plateau adverse pendant la partie. Un comportement malhonnête, tel que jeter un coup d'œil ou modifier l'emplacement des vaisseaux après le début du jeu, est considéré comme une violation des règles.","Ai giocatori non è consentito guardare la plancia dell'avversario durante il gioco. Comportamenti disonesti, come sbirciare o alterare il posizionamento delle navi dopo l'inizio del gioco, sono considerati una violazione delle regole.",لا يجوز للاعبين النظر إلى لوحة الخصم أثناء المباراة. يعتبر السلوك غير النزيه، مثل اختلاس النظر أو تغيير مواضع السفن بعد بدء اللعبة، انتهاكًا للقواعد.,"Os jogadores não estão autorizados a olhar para o tabuleiro do adversário durante o jogo. Comportamento desonesto, como espiar ou alterar a localização dos navios após o início do jogo, é considerado uma violação das regras.","Den Spielern ist es während des Spiels nicht gestattet, auf das gegnerische Spielbrett zu schauen. Unehrliches Verhalten, wie z. B. Spähen oder Verändern der Schiffspositionen nach Spielbeginn, gilt als Verstoß gegen die Regeln."
+,"
+",,,,,,,,
