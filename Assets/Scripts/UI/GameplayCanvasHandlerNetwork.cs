@@ -63,6 +63,7 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
     private void Start()
     {
         photonView=GetComponent<PhotonView>();
+        AlwaysOnCanvas.Instance.gameStarted = true;
     }
 
     public void pauseGame()
