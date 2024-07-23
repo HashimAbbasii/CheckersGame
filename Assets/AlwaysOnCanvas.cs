@@ -81,6 +81,7 @@ public class AlwaysOnCanvas : MonoBehaviour
 
         if (menuToggle)
         {
+            Debug.Log("menu toggle");
             menuToggle = false;
             StopAllCoroutines();
             StartCoroutine(AnimateTopMenu(false));
@@ -94,7 +95,17 @@ public class AlwaysOnCanvas : MonoBehaviour
                 button.SetActive(true);
             }
             StopAllCoroutines();
-            StartAnimateCoroutine(true);
+            if (onlineMode == true)
+            {
+                Debug.Log("VERTICAL");
+                AlwaysOnCanvas.Instance.gameStarted = true;
+                StartAnimateCoroutine(true);
+            }
+            else
+            {
+              StartAnimateCoroutine(true);
+
+            }
            // StartCoroutine(AnimateTopMenu(true));
         }
 
