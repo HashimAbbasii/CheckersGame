@@ -264,7 +264,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         if (!string.IsNullOrEmpty(roomName))
         {
             MainSceneCanvasManager.Instance.CreateRoomButton.interactable = true;
-            roomName = roomName + "|" + Random.Range(100000, 1000000) + "|" + MainSceneCanvasManager.Instance.userName.text + "|" +MainSceneCanvasManager.Instance.referenceTime + "|" + MainSceneCanvasManager.Instance.referenceMode;
+            roomName = roomName + "|" + Random.Range(100000, 1000000) + "|" + MainSceneCanvasManager.Instance.userName.text + "|" + MainSceneCanvasManager.Instance.referenceTime + "|" + MainSceneCanvasManager.Instance.referenceMode;
             Debug.Log(roomName + "is ");
             //roomNameText.text=roomName;
         }

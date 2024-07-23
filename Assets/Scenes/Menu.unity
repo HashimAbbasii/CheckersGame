@@ -21555,7 +21555,7 @@ MonoBehaviour:
   networkManager: {fileID: 1292654568}
   audioManager: {fileID: 1382404520}
   gameManager: {fileID: 582330485}
-  photonManager: {fileID: 939428340}
+  photonManager: {fileID: 0}
   fullScreenWebGLManager: {fileID: 970401732}
 --- !u!114 &970401732
 MonoBehaviour:

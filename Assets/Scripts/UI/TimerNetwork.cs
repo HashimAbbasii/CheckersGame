@@ -20,6 +20,7 @@ public class TimerNetwork : MonoBehaviour
     public LocalizedTextTMP gameOverPanelTimer;
     public LocalizedTextTMP hVHPanelTimer;
     public LocalizedTextTMP pausePanelTimer;
+
     public LocalizedTextTMP ConnectionTimeOutTimer;
     public bool TimerRunning { get; set; }
  
@@ -58,18 +59,25 @@ public class TimerNetwork : MonoBehaviour
 
             yield return new WaitForSeconds(1f);
         }
-        pausePanelTimer.variableText = FormatTime(time);
+        pausePanelTimer.variableText = FormatTime(NetworkGameManager.Instance.myNetworkPlayer.time);
         LanguageManager.OnVariableChanged();
     }
 
     private void UpdateTimer()
     {
         SetTimerText();
+        SetCountDownTimer();
     }
 
     private void SetTimerText()
     {
         timerText.variableText = FormatTime(time);
+        LanguageManager.OnVariableChanged();
+    }
+
+    private void SetCountDownTimer()
+    {
+        pausePanelTimer.variableText = FormatTime(NetworkGameManager.Instance.myNetworkPlayer.time);
         LanguageManager.OnVariableChanged();
     }
 
@@ -79,7 +87,7 @@ public class TimerNetwork : MonoBehaviour
         int minutes = (int)(timeValue / 60) % 60;
         int hours = (int)(timeValue / 3600) % 24;
 
-        string formattedTime = hours > 0 ? string.Format("{0:D2}:{1:D2}:{2:D2}", hours, minutes, seconds) : string.Format("{0:D2}:{1:D2}", minutes, seconds);
+         string formattedTime = hours > 0 ? string.Format("{0:D2}:{1:D2}:{2:D2}", hours, minutes, seconds) : string.Format("{0:D2}:{1:D2}", minutes, seconds);
 
         return formattedTime;
     }

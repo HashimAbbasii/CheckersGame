@@ -70,3 +70,4 @@ MonoBehaviour:
   photonView: {fileID: -80824949140756860}
   playerName: 
   _score: 0
+  time: 0

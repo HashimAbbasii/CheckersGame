@@ -33,6 +33,7 @@ public class TurnHandlerNetwork : MonoBehaviourPunCallbacks
     public MoveCheckerNetwork moveChecker;
     private PawnMoveValidatorNetwork moveValidator;
     public GameObject winnerPanel;
+    public static TurnHandlerNetwork Instance;
 
     [Header("TextMeshProForPanel")]
     public TextMeshProUGUI gameWinnerScore;
@@ -46,27 +47,52 @@ public class TurnHandlerNetwork : MonoBehaviourPunCallbacks
     [field: SerializeField]
     public bool DoCountDown
     { get; private set; }
-    [field: SerializeField]
-    public float BlackTime { get; set; }
+
+    [SerializeField]
+    private float _blackTime;
+    public float BlackTime
+    {
+        get
+        { 
+            return _blackTime; 
+        }
+        set
+        {
+            Debug.Log("Black Value Set");
+            _blackTime = value; 
+        }
+    }
+
     [field: SerializeField]
     public float WhiteTime { get; set; }
     
     private void Awake()
     {
         //Debug.Log("black time"+blackTime)
-        turn = StartingPawnColor;
+        //turn = StartingPawnColor;
+        Instance = this;
         
-        isGameVsCPU = ManagerHandler.Instance.dataManager.vsAI;
-        BlackTime = GameRuleManagerNetwork.Instance.gameTime;
-        WhiteTime = GameRuleManagerNetwork.Instance.gameTime;
+        //isGameVsCPU = ManagerHandler.Instance.dataManager.vsAI;
+        //BlackTime = GameRuleManagerNetwork.Instance.gameTime;
+        //WhiteTime = GameRuleManagerNetwork.Instance.gameTime;
         
-        moveChecker = GetComponent<MoveCheckerNetwork>();
+        //moveChecker = GetComponent<MoveCheckerNetwork>();
        // Debug.Log("PhotonNetwork"+int.Parse(PhotonNetwork.NickName));
     }
 
     //............       Load Scene..................//
 
-  
+    //private void OnEnable()
+    //{
+    //    turn = StartingPawnColor;
+    //    Instance = this;
+
+    //    isGameVsCPU = ManagerHandler.Instance.dataManager.vsAI;
+    //    BlackTime = GameRuleManagerNetwork.Instance.gameTime;
+    //    WhiteTime = GameRuleManagerNetwork.Instance.gameTime;
+
+    //    moveChecker = GetComponent<MoveCheckerNetwork>();
+    //}
 
     private void Start()
     {
@@ -75,6 +101,15 @@ public class TurnHandlerNetwork : MonoBehaviourPunCallbacks
         int pawnRows = GetComponent<PawnsGeneratorNetwork>().PawnRows;
         whitePawnCount = blackPawnCount = Mathf.CeilToInt(boardSize * pawnRows / 2f);
         cpuPlayer = GetComponent<CPUPlayerNetwork>();
+        turn = StartingPawnColor;
+        isGameVsCPU = ManagerHandler.Instance.dataManager.vsAI;
+        Debug.Log("GameRuleManagerNetwork.Instance.gameTime"+ GameRuleManagerNetwork.Instance.gameTime);
+        BlackTime = GameRuleManagerNetwork.Instance.gameTime;
+        Debug.Log("Black Time is " + BlackTime);
+        WhiteTime = GameRuleManagerNetwork.Instance.gameTime;
+
+        moveChecker = GetComponent<MoveCheckerNetwork>();
+
     }
     public override void OnPlayerLeftRoom(Player otherPlayer)
     {
@@ -106,7 +141,7 @@ public class TurnHandlerNetwork : MonoBehaviourPunCallbacks
 
     private void TimerDown()
     {
-         
+
         //if (turn == PawnColor.Black)
         //{
         //    blackTimerText.transform.DOScale(Vector3.zero, 0.5f);
@@ -122,36 +157,43 @@ public class TurnHandlerNetwork : MonoBehaviourPunCallbacks
         switch (turn)
         {
             case PawnColor.Black:
-            {
-                BlackTime -= Time.deltaTime;
+                {
+                    BlackTime -= Time.deltaTime;
                     UpdateTimerUI(blackTimerText, BlackTime);
+
+                    if ((int)turn == int.Parse(PhotonNetwork.NickName)) { NetworkGameManager.Instance.myNetworkPlayer.time = BlackTime; }
+
                     if (BlackTime is <= 0 and > -1)
-                {
-                    EndGame(PawnColor.White);
-                }
+                    {
+                        EndGame(PawnColor.White);
+                    }
 
-                break;
-            }
+                    break;
+                }
             case PawnColor.White:
-            {
-                WhiteTime -= Time.deltaTime;
-                UpdateTimerUI(whiteTimerText, WhiteTime);
-                    if (WhiteTime is <= 0 and > -1)
                 {
-                    EndGame(PawnColor.Black);
-                }
+                    WhiteTime -= Time.deltaTime;
+                    UpdateTimerUI(whiteTimerText, WhiteTime);
 
-                break;
-            }
+                    if ((int)turn == int.Parse(PhotonNetwork.NickName)) { NetworkGameManager.Instance.myNetworkPlayer.time = WhiteTime; }
+
+                    if (WhiteTime is <= 0 and > -1)
+                    {
+                        EndGame(PawnColor.Black);
+                    }
+
+                    break;
+                }
         }
     }
+
+
     private void UpdateTimerUI(TextMeshProUGUI timerText, float timer)
     {
         if (timer < 0) timer = 0; // Clamp timer to zero\
         int minutes = Mathf.FloorToInt(timer / 60);
         int seconds = Mathf.FloorToInt(timer % 60);
-        //Debug.Log(minutes);
-        //Debug.Log(seconds);
+      
         timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
     }
 

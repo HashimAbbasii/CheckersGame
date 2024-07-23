@@ -31,6 +31,7 @@ public class NetworkGameManager : MonoBehaviourPunCallbacks
     }
     void Start()
     {
+
         photonView = GetComponent<PhotonView>();
         if (PhotonNetwork.IsConnectedAndReady)
         {

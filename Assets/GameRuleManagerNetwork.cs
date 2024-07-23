@@ -1,21 +1,19 @@
 using Photon.Pun;
+using Photon.Realtime;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
-public class GameRuleManagerNetwork : MonoBehaviour
-{
 
-    public GameObject pauseButtonForOnlineMode;
-    public GameObject pauseButtonForAiMode;
-    public bool OnlineMode=true;
+public class GameRuleManagerNetwork : MonoBehaviourPunCallbacks
+{
     #region Singleton
 
     public static GameRuleManagerNetwork Instance;
-    private PhotonView photonView;
-    public float TimerStore { get; set; }
+
     private void Awake()
     {
         if (Instance == null)
@@ -29,24 +27,16 @@ public class GameRuleManagerNetwork : MonoBehaviour
 
         MyAwake();
     }
-    private void Start()
-    {
-        photonView = GetComponent<PhotonView>();
-         SetBool();
-         pauseButtonForOnlineMode =ManagerHandler.Instance.PauseButtonForOnline;
-        pauseButtonForAiMode = ManagerHandler.Instance.PlayerButtonForAi;
-        //PausePanelButtonVisibility();
-    }
-    public void SetBool()
-    {
-        AlwaysOnCanvas.Instance.onlineMode = true;
-        AlwaysOnCanvas.Instance.AiMode = false;
-        AlwaysOnCanvas.Instance.HumanMode = false;
-        AlwaysOnCanvas.Instance.CheckPauseStatus = false;
-    }
 
     #endregion
 
+    private PhotonView photonView;
+    public float TimerStore { get; set; }
+
+    public GameObject pauseButtonForOnlineMode;
+    public GameObject pauseButtonForAiMode;
+    public bool OnlineMode=true;
+    
     public bool captureBackwards;
     public bool doKingPromotionBetweenFlow;
     public bool flyingKingMovement;
@@ -54,10 +44,11 @@ public class GameRuleManagerNetwork : MonoBehaviour
 
     public float gameTime;
     public NetworkScriptHandler networkScriptHandler;
-    
+
     private void MyAwake()
     {
         AudioManager.Instance.PlayGameMusic();
+        Debug.Log("Time Limit"+ ManagerHandler.Instance.dataManager.TimeLimit);
         gameTime = ManagerHandler.Instance.dataManager.TimeLimit;
         switch (ManagerHandler.Instance.dataManager.gameRules)
         {
@@ -80,9 +71,28 @@ public class GameRuleManagerNetwork : MonoBehaviour
                 breakFlowWhenPromoted = true;
                 break;
         }
-        
+
     }
 
+
+    private void Start()
+    {
+        Debug.Log("Start Chala");
+        photonView = GetComponent<PhotonView>();
+        SetBool();
+        pauseButtonForOnlineMode = ManagerHandler.Instance.PauseButtonForOnline;
+        pauseButtonForAiMode = ManagerHandler.Instance.PlayerButtonForAi;
+        //PausePanelButtonVisibility();
+    }
+    public void SetBool()
+    {
+        AlwaysOnCanvas.Instance.onlineMode = true;
+        AlwaysOnCanvas.Instance.AiMode = false;
+        AlwaysOnCanvas.Instance.HumanMode = false;
+        AlwaysOnCanvas.Instance.CheckPauseStatus = false;
+    }
+
+    
     //public void PausePanelButtonVisibility()
     //{
     //    pauseButtonForOnlineMode.gameObject.SetActive(true);
@@ -110,5 +120,23 @@ public class GameRuleManagerNetwork : MonoBehaviour
     {
         pauseButtonForOnlineMode.SetActive(true);
         pauseButtonForAiMode.SetActive(false);
+    }
+    public void LoadMenuScene()
+    {
+        AlwaysOnCanvas.Instance.menuToggle = false;
+        AlwaysOnCanvas.Instance.StartAnimateCoroutine(false);
+        AlwaysOnCanvas.Instance.gameStarted = false;
+        PhotonNetwork.LeaveRoom();
+        //SceneManager.LoadScene("Menu", LoadSceneMode.Single);
+    }
+    public override void OnLeftRoom()
+    {
+        // Disconnect from the lobby
+        PhotonNetwork.Disconnect();
+    }
+    public override void OnDisconnected(DisconnectCause cause)
+    {
+        // Load the menu scene after disconnecting
+        SceneManager.LoadScene("Menu", LoadSceneMode.Single);
     }
 }

@@ -37,8 +37,8 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
     public GameObject GameOver;
     public GameObject YouWin;
     public GameObject pausePanel;
-    public GameObject pausePanelForClient;
     public TimerNetwork timer;
+    public TMP_Text score;
 
     [Header("DifficultyLEvelText")]
     public TextMeshProUGUI difficultyLevelYouWinPanel;
@@ -51,6 +51,7 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
     public GameObject youWinPnaelDifficulty;
     public GameObject gameOverPnaelDifficulty;
     public GameObject gameOverHvsHDifficulty;
+    //public TextMeshProUGUI blackScoreDisplay;
 
 
     public static GameplayCanvasHandlerNetwork Instance;
@@ -66,22 +67,8 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
 
     public void pauseGame()
     {
-        if (PhotonNetwork.IsMasterClient)
-        {
-            // Call the RPC to show the master pause panel on all clients
+        ShowPausePanel();
 
-            ShowMasterPausePanel();
-        }
-        else
-        {
-            ShowClientPausePanel();
-        }
-
-        //DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
-        //pausePanel.SetActive(true);
-        //timer.DisplayTimeInPanel();
-        //timer.PauseTimer(true);
-        //Time.timeScale = 0;
     }
     public void ResumeGame()
     {
@@ -90,39 +77,17 @@ public class GameplayCanvasHandlerNetwork : MonoBehaviour
     }
 
    
-    void ShowMasterPausePanel()
+    void ShowPausePanel()
     {
-        // Show the pause panel for the master client
-        // e.g., masterPausePanel.SetActive(true);
         Debug.Log("Showing pause panel for master client");
         pausePanel.gameObject.SetActive(true);
 
-        //.......................
-        DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
-        //pausePanel.SetActive(true);
         timer.DisplayTimeInPanel();
-        timer.PauseTimer(true);
-        Time.timeScale = 0;
+        //timer.PauseTimer(true);
 
+        score.text = NetworkGameManager.Instance.myNetworkPlayer.Score.ToString();
+        //blackScoreDisplay.text = TurnHandlerNetwork.Instance.BlackTime.ToString();
 
-    }
-
-   
-    void ShowClientPausePanel()
-    {
-        // Show the pause panel for other clients
-        // e.g., clientPausePanel.SetActive(true);
-        Debug.Log("Showing pause panel for client");
-        pausePanelForClient.gameObject.SetActive(true);
-        Debug.Log("Showing pause panel for master client");
-        pausePanel.gameObject.SetActive(true);
-
-        //.......................
-        DisplayDifficultyLevel(ManagerHandler.Instance.dataManager.Difficulty);
-        //pausePanel.SetActive(true);
-        timer.DisplayTimeInPanel();
-        timer.PauseTimer(true);
-        Time.timeScale = 0;
 
     }
 

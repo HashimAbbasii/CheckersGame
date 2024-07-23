@@ -43,12 +43,14 @@ public class NetworkPlayer : MonoBehaviour
     #region Score
 
     public int _score;
+    public float time;
+
     private int _movesByKing;
     private int _movesByPawn;
     private int _killsByKing;
     private int _killsByPawn;
     private int _promotion;
-    private int _time;
+
 
     public int Score
     {
@@ -198,6 +200,7 @@ public class NetworkPlayer : MonoBehaviour
             Score++;
         }
     }
+
     public int KillsByPawn
     {
         get => _killsByPawn;
@@ -219,15 +222,7 @@ public class NetworkPlayer : MonoBehaviour
     }
 
 
-    public int TotalTime
-    {
-        get => _time;
-        set
-        {
-            _time = value;
-            Score++;
-        }
-    }
+    
 
     #endregion
 
