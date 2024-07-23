@@ -19,13 +19,15 @@ public class GameRuleManagerNetwork : MonoBehaviourPunCallbacks
         if (Instance == null)
         {
             Instance = this;
+           MyAwake();
+           Debug.Log("Instance Null");
         }
         else
         {
-            Destroy(gameObject);
+            Debug.Log("Destroy");
+            Destroy(this);
         }
 
-        MyAwake();
     }
 
     #endregion
@@ -47,7 +49,7 @@ public class GameRuleManagerNetwork : MonoBehaviourPunCallbacks
 
     private void MyAwake()
     {
-        AudioManager.Instance.PlayGameMusic();
+        
         Debug.Log("Time Limit"+ ManagerHandler.Instance.dataManager.TimeLimit);
         gameTime = ManagerHandler.Instance.dataManager.TimeLimit;
         switch (ManagerHandler.Instance.dataManager.gameRules)
@@ -71,7 +73,7 @@ public class GameRuleManagerNetwork : MonoBehaviourPunCallbacks
                 breakFlowWhenPromoted = true;
                 break;
         }
-
+        AudioManager.Instance.PlayGameMusic();
     }
 
 
@@ -138,5 +140,15 @@ public class GameRuleManagerNetwork : MonoBehaviourPunCallbacks
     {
         // Load the menu scene after disconnecting
         SceneManager.LoadScene("Menu", LoadSceneMode.Single);
+    }
+    private void OnDisable()
+    {
+        Debug.Log("On Disable Huya");
+        //if (Instance == null)
+        //{
+        //    Instance = null; // Clear the instance reference
+        //}
+       // Destroy(gameObject); // Destroy the game object
+      
     }
 }
