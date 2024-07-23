@@ -121,7 +121,8 @@ public class AlwaysOnCanvas : MonoBehaviour
         }
         else if (onlineMode==true)
         {
-             Debug.Log("Online Mode");
+            AlwaysOnCanvas.Instance.gameStarted = true;
+            Debug.Log("Online Mode");
              GameRuleManagerNetwork.Instance.PausePanelButtonVisibility();
         }
         //else if (NetworkManager.Instance.isOnlineGame == true)

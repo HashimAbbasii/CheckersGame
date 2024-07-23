@@ -105,15 +105,17 @@ public class GameRuleManagerNetwork : MonoBehaviourPunCallbacks
     {
         if (PhotonNetwork.InRoom)
         {
+            pauseButtonForOnlineMode.SetActive(true);
+            pauseButtonForAiMode.SetActive(false);
             // Call the RPC method
             Debug.Log("Online Mode");
-            photonView.RPC(nameof(SetPauseButtons), RpcTarget.All, true, false);
+          //  photonView.RPC(nameof(SetPauseButtons), RpcTarget.All, true, false);
         }
         else
         {
             // Directly set the buttons for single player mode
-            pauseButtonForOnlineMode.SetActive(true);
-            pauseButtonForAiMode.SetActive(false);
+            //pauseButtonForOnlineMode.SetActive(true);
+            //pauseButtonForAiMode.SetActive(false);
         }
 
     }

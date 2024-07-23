@@ -33,6 +33,7 @@ public class NetworkGameManager : MonoBehaviourPunCallbacks
     {
 
         photonView = GetComponent<PhotonView>();
+        AlwaysOnCanvas.Instance.gameStarted = true;
         if (PhotonNetwork.IsConnectedAndReady)
         {
             PhotonNetwork.Instantiate(playerPrefab.name, transform.position, transform.rotation);
