@@ -1674,6 +1674,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: LevelStatusAudio
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &66510493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10407,18 +10419,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 549003083}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -10447,6 +10447,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: SetAI
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: ButtonClickAudioPlay
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -20484,18 +20496,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: SelectGameMode
@@ -20524,6 +20524,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: ButtonClickAudioPlay
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -25342,6 +25354,18 @@ MonoBehaviour:
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: LevelStatusAudio
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -31130,18 +31154,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: SelectGameMode
@@ -33777,6 +33789,18 @@ MonoBehaviour:
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: LevelStatusAudio
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -39016,18 +39040,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 734557594}
         m_TargetAssemblyTypeName: MenuAudio, Assembly-CSharp
         m_MethodName: PlayButtonClickSound
@@ -39079,6 +39091,18 @@ MonoBehaviour:
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: BoolSetForHuman
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: ButtonClickAudioPlay
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -40645,18 +40669,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1078628935722474872}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -40673,6 +40685,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: ButtonClickAudioPlay
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -40874,6 +40898,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: LevelStatusAudio
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1872845497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40996,18 +41032,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
       - m_Target: {fileID: 734557594}
         m_TargetAssemblyTypeName: MenuAudio, Assembly-CSharp
         m_MethodName: PlayButtonClickSound
@@ -41054,11 +41078,11 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 1
+          m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
-        m_MethodName: BoolSetForAi
+        m_MethodName: BoolSetForHuman
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -41066,7 +41090,19 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 1
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: ButtonClickAudioPlay
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1879339081
 MonoBehaviour:
@@ -46928,7 +46964,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Target
       value: 
-      objectReference: {fileID: 1382404520}
+      objectReference: {fileID: 193921761}
     - target: {fileID: 2125332215069661961, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
@@ -46967,7 +47003,7 @@ PrefabInstance:
     - target: {fileID: 2125332215069661961, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
-      value: ButtonClicked
+      value: ButtonClickAudioPlay
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215069661961, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
@@ -46982,7 +47018,7 @@ PrefabInstance:
     - target: {fileID: 2125332215069661961, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
-      value: AudioManager, Assembly-CSharp
+      value: MainSceneCanvasManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215069661961, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
@@ -47027,12 +47063,12 @@ PrefabInstance:
     - target: {fileID: 2125332215551279479, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 1
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215551279479, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
-      value: 6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215551279479, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
@@ -47048,12 +47084,12 @@ PrefabInstance:
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
-      objectReference: {fileID: 1382404520}
+      objectReference: {fileID: 1515537351344872292}
     - target: {fileID: 2125332215551279479, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Target
       value: 
-      objectReference: {fileID: 1515537351344872292}
+      objectReference: {fileID: 193921761}
     - target: {fileID: 2125332215551279479, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
@@ -47087,12 +47123,12 @@ PrefabInstance:
     - target: {fileID: 2125332215551279479, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: ButtonClicked
+      value: SetActive
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215551279479, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
-      value: SetActive
+      value: ButtonClickAudioPlay
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215551279479, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
@@ -47107,12 +47143,12 @@ PrefabInstance:
     - target: {fileID: 2125332215551279479, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: AudioManager, Assembly-CSharp
+      value: UnityEngine.GameObject, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215551279479, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
-      value: UnityEngine.GameObject, UnityEngine
+      value: MainSceneCanvasManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215551279479, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
@@ -47172,12 +47208,12 @@ PrefabInstance:
     - target: {fileID: 2125332215634221741, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 1
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215634221741, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
-      value: 6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215634221741, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
@@ -47193,12 +47229,12 @@ PrefabInstance:
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
-      objectReference: {fileID: 1382404520}
+      objectReference: {fileID: 1515537351344872292}
     - target: {fileID: 2125332215634221741, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Target
       value: 
-      objectReference: {fileID: 1515537351344872292}
+      objectReference: {fileID: 193921761}
     - target: {fileID: 2125332215634221741, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
@@ -47232,12 +47268,12 @@ PrefabInstance:
     - target: {fileID: 2125332215634221741, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: ButtonClicked
+      value: SetActive
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215634221741, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
-      value: SetActive
+      value: ButtonClickAudioPlay
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215634221741, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
@@ -47252,12 +47288,12 @@ PrefabInstance:
     - target: {fileID: 2125332215634221741, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: AudioManager, Assembly-CSharp
+      value: UnityEngine.GameObject, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215634221741, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
-      value: UnityEngine.GameObject, UnityEngine
+      value: MainSceneCanvasManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215634221741, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
@@ -47462,12 +47498,12 @@ PrefabInstance:
     - target: {fileID: 2125332215977272819, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 1
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215977272819, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
-      value: 6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215977272819, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
@@ -47483,12 +47519,12 @@ PrefabInstance:
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
-      objectReference: {fileID: 1382404520}
+      objectReference: {fileID: 1515537351344872292}
     - target: {fileID: 2125332215977272819, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Target
       value: 
-      objectReference: {fileID: 1515537351344872292}
+      objectReference: {fileID: 193921761}
     - target: {fileID: 2125332215977272819, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
@@ -47522,12 +47558,12 @@ PrefabInstance:
     - target: {fileID: 2125332215977272819, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: ButtonClicked
+      value: SetActive
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215977272819, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
-      value: SetActive
+      value: ButtonClickAudioPlay
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215977272819, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
@@ -47542,12 +47578,12 @@ PrefabInstance:
     - target: {fileID: 2125332215977272819, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: AudioManager, Assembly-CSharp
+      value: UnityEngine.GameObject, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215977272819, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
-      value: UnityEngine.GameObject, UnityEngine
+      value: MainSceneCanvasManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215977272819, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
@@ -47567,7 +47603,7 @@ PrefabInstance:
     - target: {fileID: 2125332215977272819, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_FloatArgument
-      value: 45
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 2125332215977272819, guid: bd065bf0236d6bd47852f25280055170,
         type: 3}
@@ -55672,9 +55708,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1382404520}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ButtonClicked
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: ConfirmGameRules
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -55686,7 +55722,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
-        m_MethodName: ConfirmGameRules
+        m_MethodName: ButtonClickAudioPlay
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

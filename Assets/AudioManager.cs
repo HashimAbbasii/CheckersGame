@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -112,6 +113,15 @@ public class AudioManager : MonoBehaviour
         {
             audioMixer.SetFloat("Music", -80f);
         }
+
+        List<int> list = new List<int>();
+
+    }
+
+    public void StopMusic()
+    {
+        if (musicAudioSource.isPlaying)
+            musicAudioSource.Stop();
     }
 
     public void ToggleVFXSound(bool toggle)

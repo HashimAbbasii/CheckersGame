@@ -369,6 +369,10 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
         ManagerHandler.Instance.networkManager.isOnlineGame = true;
     }
 
+    public void ButtonClickAudioPlay()
+    {
+        AudioManager.Instance.ButtonClicked();
+    }
 
     #region LanguageChange
 
@@ -430,6 +434,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
     public void SelectGameMode(bool online)
     {
+        AudioManager.Instance.ButtonClicked();
         ManagerHandler.Instance.networkManager.isOnlineGame = online;
         ManagerHandler.Instance.dataManager.playerNames.Clear();
     }
@@ -1347,7 +1352,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     }
 
 
-public void ExitGame()
+    public void ExitGame()
     {
         Application.Quit();
     }

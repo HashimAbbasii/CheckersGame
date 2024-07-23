@@ -68,7 +68,8 @@ public class GameOverPanel : MonoBehaviour
         AlwaysOnCanvas.Instance.CheckPauseStatus = false;
         AlwaysOnCanvas.Instance.menuToggle = false;
         AlwaysOnCanvas.Instance.StartAnimateCoroutine(false);
-        AlwaysOnCanvas.Instance.gameStarted = false; 
+        AlwaysOnCanvas.Instance.gameStarted = false;
+        AudioManager.Instance.StopMusic();
 
         SceneManager.LoadScene("Menu", LoadSceneMode.Single);
     }
