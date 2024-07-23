@@ -81,12 +81,12 @@ public class GameRuleManagerNetwork : MonoBehaviourPunCallbacks
     {
         Debug.Log("Start Chala");
         photonView = GetComponent<PhotonView>();
-        SetBool();
+        SetBool(true,false,false,false);
         pauseButtonForOnlineMode = ManagerHandler.Instance.PauseButtonForOnline;
         pauseButtonForAiMode = ManagerHandler.Instance.PlayerButtonForAi;
         //PausePanelButtonVisibility();
     }
-    public void SetBool()
+    public void SetBool(bool onlineMode, bool AiMode, bool HumanMode,bool CheckPauseStatus)
     {
         AlwaysOnCanvas.Instance.onlineMode = true;
         AlwaysOnCanvas.Instance.AiMode = false;
@@ -130,6 +130,7 @@ public class GameRuleManagerNetwork : MonoBehaviourPunCallbacks
         AlwaysOnCanvas.Instance.menuToggle = false;
         AlwaysOnCanvas.Instance.StartAnimateCoroutine(false);
         AlwaysOnCanvas.Instance.gameStarted = false;
+        SetBool(false, false, false, false);
         PhotonNetwork.LeaveRoom();
         //SceneManager.LoadScene("Menu", LoadSceneMode.Single);
     }

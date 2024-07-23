@@ -34,7 +34,7 @@ public class GameOverPanelNetwork : MonoBehaviourPunCallbacks
         {
             yield return null;
         }
-
+        GameRuleManagerNetwork.Instance.SetBool(false, false, false, false);
         Debug.Log("Disconnected from Photon. Proceeding to load main scene.");
         // MyGameManager.AiMode = false;
         //GameController.GameOver = false;
