@@ -60,7 +60,7 @@ public class DataManager : MonoBehaviour
 
     public void BlackMode()
     {
-        if (AlwaysOnCanvas.Instance.AiMode)
+       // if (AlwaysOnCanvas.Instance.AiMode)
         {
             MainSceneCanvasManager.Instance.BlackMode();
            // SetMode(GameMode.BlackMode);
@@ -69,7 +69,7 @@ public class DataManager : MonoBehaviour
     }
     public void WhiteMode()
     {
-        if (AlwaysOnCanvas.Instance.AiMode)
+       // if (AlwaysOnCanvas.Instance.AiMode)
         {
             MainSceneCanvasManager.Instance.WhiteMode();
             //SetMode(GameMode.WhiteMode);
@@ -78,7 +78,7 @@ public class DataManager : MonoBehaviour
     }
     public void RandomMode()
     {
-        if (AlwaysOnCanvas.Instance.AiMode)
+       /// if (AlwaysOnCanvas.Instance.AiMode)
         {
             MainSceneCanvasManager.Instance.RandomMode();
         //    GameMode randomMode = Random.Range(0, 2) == 0 ? GameMode.BlackMode : GameMode.WhiteMode;

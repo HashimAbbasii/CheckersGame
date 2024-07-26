@@ -152,10 +152,16 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     public GameObject LoginButtonHorizontal;
     //public GameObject PlaceHolder;
     //public GameObject EnterNameLandscape;
-    //public TextMeshProUGUI FontSizeEnterName;
+    public TextMeshProUGUI FontSizeEnterName;
 
-    public GameObject LoginButtonForLandScape;
-    public TextMeshProUGUI loginTextForLandscape;
+    //public GameObject LoginButtonForLandScape;
+    //public TextMeshProUGUI loginTextForLandscape;
+
+    [Header("Portrait Lobby")]
+    public GameObject LogoLobbyForPortrait;
+    public GameObject LobbyButtonPortrait;
+
+
 
     [Header("Online Lobby For Horizontal")]
     public GameObject logoLobbyLandScape;
@@ -573,7 +579,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
     public void WhiteMode()
     {
-        if (AlwaysOnCanvas.Instance.AiMode)
+       // if (AlwaysOnCanvas.Instance.AiMode)
         {
             SetMode(GameMode.WhiteMode);
 
@@ -581,25 +587,28 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     }
     public void BlackMode()
     {
-        if (AlwaysOnCanvas.Instance.AiMode)
-        {
+        //if (AlwaysOnCanvas.Instance.AiMode)
+        //{
             Debug.Log("Ai Mode Set Color");
 
             SetMode(GameMode.BlackMode);
-        }
+        
 
     }
 
     public void RandomMode()
     {
-        if (AlwaysOnCanvas.Instance.AiMode)
+       // if (AlwaysOnCanvas.Instance.AiMode)
         {
 
             GameMode randomMode = Random.Range(0, 2) == 0 ? GameMode.BlackMode : GameMode.WhiteMode;
             SetMode(randomMode);
         }
     }
-
+    public void AIMode()
+    {
+       AlwaysOnCanvas.Instance.AiMode = true;
+    }
     private void SetMode(GameMode mode)
     {
         //currentMode = mode;
@@ -808,7 +817,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
                     LobbyLogoRect.anchoredPosition = new Vector2(-29.04f, 263.4f);
                     LobbyLogoRect.sizeDelta = new Vector2(800.5f, 400.4f);
                     LobbyLogoRect.localScale = new Vector3(1.08f, 1.31f);
-                    LobbyButtonRect.localScale = new Vector3(2.6f, 2.6f, 2.6f);
+                    LobbyButtonRect.localScale = new Vector3(1.3f, 1.3f, 1.3f);
 
                     #endregion
 
@@ -818,7 +827,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
                     RectTransform InputAreaCreateRoomRect = InputAreaCreateRoom.GetComponent<RectTransform>();
                     InputAreaCreateRoomRect.anchoredPosition = new Vector2(0f, 135f);
                     InputAreaCreateRoomRect.sizeDelta = new Vector2(0f, 50f);
-                    InputAreaCreateRoomRect.localScale = new Vector3(2.4f, 2.4f, 2.4f);
+                    InputAreaCreateRoomRect.localScale = new Vector3(1.4f, 1.4f, 1.4f);
 
                     //...........................Enter Name..........................//
 
@@ -833,9 +842,9 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
 
                     RectTransform LoginButtonOnlineModeCreateRoomRect = LoginButtonOnlineModeCreateRoom.GetComponent<RectTransform>();
-                    LoginButtonOnlineModeCreateRoomRect.anchoredPosition = new Vector2(0f, -287f);
+                    LoginButtonOnlineModeCreateRoomRect.anchoredPosition = new Vector2(0f, -36f);
                     LoginButtonOnlineModeCreateRoomRect.sizeDelta = new Vector2(350f, 80f);
-                    LoginButtonOnlineModeCreateRoomRect.localScale = new Vector3(2.6f, 2.6f, 2.6f);
+                    LoginButtonOnlineModeCreateRoomRect.localScale = new Vector3(1f, 1f, 1f);
 
                     #endregion
 
@@ -938,6 +947,11 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
                     #endregion
 
+
+                    #region LobbyForPortrait
+                    
+
+                    #endregion
 
 
                     //RectTransform RoomListSearchBarRectTransform = RoomListSearchBar.GetComponent<RectTransform>();
@@ -1222,12 +1236,12 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
                    
 
-                    RectTransform LoginButtonForLandScapeRect = LoginButtonForLandScape.GetComponent<RectTransform>();
-                    LoginButtonForLandScapeRect.anchoredPosition = new Vector2(-68.1574f, -41.2f);
-                    LoginButtonForLandScapeRect.sizeDelta = new Vector2(434.832f, 100.723f);
-                    LoginButtonForLandScapeRect.localScale = new Vector3(1f, 1f, 1f);
+                    //RectTransform LoginButtonForLandScapeRect = LoginButtonForLandScape.GetComponent<RectTransform>();
+                    //LoginButtonForLandScapeRect.anchoredPosition = new Vector2(-68.1574f, -41.2f);
+                    //LoginButtonForLandScapeRect.sizeDelta = new Vector2(434.832f, 100.723f);
+                    //LoginButtonForLandScapeRect.localScale = new Vector3(1f, 1f, 1f);
 
-                    TextMeshProUGUI textReferences=loginTextForLandscape.GetComponent<TextMeshProUGUI>();
+                    TextMeshProUGUI textReferences= FontSizeEnterName.GetComponent<TextMeshProUGUI>();
                     textReferences.fontSize = 65.1f;
 
                     #endregion 

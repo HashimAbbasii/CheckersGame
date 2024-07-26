@@ -4978,10 +4978,11 @@ MonoBehaviour:
   infoLandScape: {fileID: 711975650}
   MusicLandScapeBottom: {fileID: 1000561209}
   SoundLandScapeBottom: {fileID: 975870224}
-  InputFieldForHorizontal: {fileID: 0}
-  LoginButtonHorizontal: {fileID: 0}
-  LoginButtonForLandScape: {fileID: 0}
-  loginTextForLandscape: {fileID: 0}
+  InputFieldForHorizontal: {fileID: 145804997}
+  LoginButtonHorizontal: {fileID: 1992971095}
+  FontSizeEnterName: {fileID: 0}
+  LogoLobbyForPortrait: {fileID: 0}
+  LobbyButtonPortrait: {fileID: 0}
   logoLobbyLandScape: {fileID: 0}
   ButtonsLandscape: {fileID: 0}
   DropDownHorizontal: {fileID: 0}
@@ -41082,6 +41083,18 @@ MonoBehaviour:
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
         m_MethodName: ButtonClickAudioPlay
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 193921761}
+        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
+        m_MethodName: AIMode
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
