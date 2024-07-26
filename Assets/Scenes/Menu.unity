@@ -204,8 +204,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 86, y: 3.0677}
-  m_SizeDelta: {x: 1001.4213, y: 110.63}
+  m_AnchoredPosition: {x: -24.2738, y: 3.0677}
+  m_SizeDelta: {x: 780.8736, y: 110.63}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6976154
 MonoBehaviour:
@@ -256,10 +256,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
+  m_fontSize: 72
   m_fontSizeBase: 80
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 1
@@ -4919,7 +4919,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   photon: {fileID: 939428338}
   PhotonManager: {fileID: 0}
-  loadingSplashScreen: {fileID: 386895917}
+  LoadingSplashScreen: {fileID: 386895917}
   bottomPanel: {fileID: 35416900}
   mainMenuLogo: {fileID: 685528031}
   mainMenuButtons: {fileID: 794160282}
@@ -4958,7 +4958,6 @@ MonoBehaviour:
   SoundLandScape: {fileID: 975870224}
   MusicLandScape: {fileID: 1000561209}
   InfoLandScape: {fileID: 0}
-  logoSplashLandScape: {fileID: 386895917}
   logoMainMenuLandScape: {fileID: 685528031}
   ButtonMainMenuLandScape: {fileID: 794160282}
   LogoOnlineModeLandScape: {fileID: 1190913147}
@@ -4972,15 +4971,15 @@ MonoBehaviour:
   nextFont: {fileID: 1078628934602738271}
   TopButtonLandScape: {fileID: 1183463826}
   AllButtonLandScape: {fileID: 2392535152794917802}
+  headingForDifficulty: {fileID: 0}
   AllButtonTimeLandScape: {fileID: 358367360}
+  HeadingForTimer: {fileID: 0}
   BottomLandScape: {fileID: 35416900}
   infoLandScape: {fileID: 711975650}
   MusicLandScapeBottom: {fileID: 1000561209}
   SoundLandScapeBottom: {fileID: 975870224}
-  InputField: {fileID: 0}
-  PlaceHolder: {fileID: 0}
-  EnterNameLandscape: {fileID: 0}
-  FontSizeEnterName: {fileID: 0}
+  InputFieldForHorizontal: {fileID: 0}
+  LoginButtonHorizontal: {fileID: 0}
   LoginButtonForLandScape: {fileID: 0}
   loginTextForLandscape: {fileID: 0}
   logoLobbyLandScape: {fileID: 0}
@@ -20447,10 +20446,10 @@ RectTransform:
   m_Father: {fileID: 794160283}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 175, y: -140}
-  m_SizeDelta: {x: 350, y: 80}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &926703438
 MonoBehaviour:
@@ -31105,10 +31104,10 @@ RectTransform:
   m_Father: {fileID: 794160283}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 175, y: -40}
-  m_SizeDelta: {x: 350, y: 80}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1435104216
 MonoBehaviour:
@@ -41078,19 +41077,7 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 193921761}
-        m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
-        m_MethodName: BoolSetForHuman
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
+          m_BoolArgument: 1
         m_CallState: 2
       - m_Target: {fileID: 193921761}
         m_TargetAssemblyTypeName: MainSceneCanvasManager, Assembly-CSharp
@@ -45017,7 +45004,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2036665576
 RectTransform:
   m_ObjectHideFlags: 0

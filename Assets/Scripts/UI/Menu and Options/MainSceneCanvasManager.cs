@@ -20,8 +20,18 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 {
     public GameObject photon;
     public PhotonManager PhotonManager;
-    [Header("Splash Screen Loading")]
-    public GameObject loadingSplashScreen;
+    //[Header("Splash Screen Loading")]
+    //public GameObject loadingSplashScreen;
+
+    #region _Adaption Variable 
+    [Header("Variable")]
+    public GameObject LoadingSplashScreen;
+
+
+
+    #endregion
+
+
 
     [Header("Bottom Panel")]
     public GameObject bottomPanel;
@@ -100,7 +110,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     public GameObject InfoLandScape;
 
     [Header("LandScape For Splash Screen")]
-    public GameObject logoSplashLandScape;
+   // public GameObject logoSplashLandScape;
 
     [Header("MainMenuForLandscape")]
     public GameObject logoMainMenuLandScape;
@@ -123,10 +133,12 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     [Header("Difficulty Selection Panel")]
     public GameObject TopButtonLandScape;
     public GameObject AllButtonLandScape;
+    public GameObject headingForDifficulty;
 
 
     [Header("Time Selection")]
     public GameObject AllButtonTimeLandScape;
+    public GameObject HeadingForTimer;
 
     [Header("Bottom Panel Landscape")]
     public GameObject BottomLandScape;
@@ -136,10 +148,11 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
 
     [Header("Enter Name")]
-    public GameObject InputField;
-    public GameObject PlaceHolder;
-    public GameObject EnterNameLandscape;
-    public TextMeshProUGUI FontSizeEnterName;
+    public GameObject InputFieldForHorizontal;
+    public GameObject LoginButtonHorizontal;
+    //public GameObject PlaceHolder;
+    //public GameObject EnterNameLandscape;
+    //public TextMeshProUGUI FontSizeEnterName;
 
     public GameObject LoginButtonForLandScape;
     public TextMeshProUGUI loginTextForLandscape;
@@ -570,6 +583,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
     {
         if (AlwaysOnCanvas.Instance.AiMode)
         {
+            Debug.Log("Ai Mode Set Color");
 
             SetMode(GameMode.BlackMode);
         }
@@ -658,40 +672,77 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
                         //..................Splash Screen For Android..........................//
                         #region _For Splash Screen
-                        RectTransform logoSplashScreen = loadingSplashScreen.GetComponent<RectTransform>();
-                        logoSplashScreen.sizeDelta = new Vector2(1229.909f, 409f);
-                        RectTransform BottomPanelRect = bottomPanel.GetComponent<RectTransform>();
-                        BottomPanelRect.sizeDelta = new Vector2(10030f, 210f);
-                        BottomPanelRect.anchoredPosition = new Vector2(0, 138f);
-                        bottomPanel.gameObject.SetActive(true);
-                        #endregion
+                        RectTransform logoSplashScreen = LoadingSplashScreen.GetComponent<RectTransform>();
+                        logoSplashScreen.localScale = new Vector3(0.7f, 0.7f, 0.7f);
+                    //logoSplashScreen.sizeDelta = new Vector2(1229.909f, 409f);
+                    //RectTransform BottomPanelRect = bottomPanel.GetComponent<RectTransform>();
+                    //BottomPanelRect.sizeDelta = new Vector2(10030f, 210f);
+                    //BottomPanelRect.anchoredPosition = new Vector2(0, 138f);
+                    //bottomPanel.gameObject.SetActive(true);
+                    #endregion
 
-                        //...................For Main Menu After Scaling.................................//
-                        #region _MainMenu
+                    //...................For Main Menu After Scaling.................................//
+                    #region _MainMenu
                         RectTransform mainMenuLogoRect = mainMenuLogo.GetComponent<RectTransform>();
                         RectTransform mainMenuButtonRect = mainMenuButtons.GetComponent<RectTransform>();
-                        mainMenuLogoRect.anchoredPosition = new Vector2(-29.04f, 466f);
-                        mainMenuLogoRect.localScale = new Vector3(1.08f, 1.31f);
-                        mainMenuButtonRect.localScale = new Vector3(2.6f, 2.6f, 2.6f);
-                        #endregion
+                        mainMenuLogoRect.anchoredPosition = new Vector2(1221.4f, 406.7144f);
+                        mainMenuLogoRect.localScale = new Vector3(0.8f, 0.8f);
+                        mainMenuButtonRect.localScale = new Vector3(2f, 2f, 2f);
+                    #endregion
 
-                        //...............Panel For Difficulty Select in Android Mode...............//
 
-                        #region DifficultySelectionPanel
-                        RectTransform DifficultytopButtonRect = difficultyTopButton.GetComponent<RectTransform>();
+                    //............Buttom Panel For Android In Portrait .......................//
+                    RectTransform buttonPanelForPortrait= BottomLandScape.GetComponent<RectTransform>();
+                    buttonPanelForPortrait.anchoredPosition = new Vector2(0f, 100.4639f);
+                    buttonPanelForPortrait.sizeDelta = new Vector2(1080f, 134.39f);
+
+                    RectTransform LocalizationLandScapeRect = LocalizationLandScape.GetComponent<RectTransform>();
+
+                    LocalizationLandScapeRect.localScale = new Vector3(1f, 1f, 1f);
+                    LocalizationLandScapeRect.anchoredPosition = new Vector2(-337, 0);
+
+                    RectTransform infoRect = infoLandScape.GetComponent<RectTransform>();
+                    infoRect.anchoredPosition = new Vector2(-125, 0);
+                    infoRect.localScale = new Vector3(1f, 1f, 1f);
+
+                    RectTransform MusicLandScapeBottomRect = MusicLandScapeBottom.GetComponent<RectTransform>();
+                    MusicLandScapeBottomRect.anchoredPosition = new Vector2(343, 0);
+                    MusicLandScapeBottomRect.localScale = new Vector3(1f, 1f, 1f);
+                    RectTransform SoundLandScapeBottomRect = SoundLandScapeBottom.GetComponent<RectTransform>();
+                    SoundLandScapeBottomRect.anchoredPosition = new Vector2(89, 0);
+                    SoundLandScapeBottomRect.localScale = new Vector3(1f, 1f, 1f);
+
+
+                    //...............Panel For Difficulty Select in Android Mode...............//
+
+                    #region DifficultySelectionPanel
+                    RectTransform DifficultytopButtonRect = difficultyTopButton.GetComponent<RectTransform>();
                         RectTransform DifficultyAllButtonRect = difficultyAllButton.GetComponent<RectTransform>();
                         DifficultytopButtonRect.anchoredPosition = new Vector2(24f, 833f);
                         DifficultytopButtonRect.localScale = new Vector3(3.01f, 3.01f, 3.01f);
                         DifficultyAllButtonRect.anchoredPosition = new Vector2(-69f, -184f);
                         DifficultyAllButtonRect.localScale = new Vector3(2.9f, 2.9f, 2.9f);
 
+                    RectTransform headingForDifficultyRect = headingForDifficulty.GetComponent<RectTransform>();
+                    headingForDifficultyRect.anchoredPosition = new Vector2(0f, -138f);
+                    headingForDifficultyRect.sizeDelta = new Vector2(1080f, 117f);
+                    headingForDifficultyRect.localScale = new Vector3(1f, 1f, 1f);
 
 
-                        #endregion
-                        //.....................Panel For Time Selct In Android Mode...............//
-                        #region _Time Selection Panel
-                        RectTransform TimeAllButtonRect = TimeallButton.GetComponent<RectTransform>();
-                        TimeAllButtonRect.localScale = new Vector3(2.9f, 2.9f);
+
+
+
+
+
+
+
+
+
+                    #endregion
+                    //.....................Panel For Time Selct In Android Mode...............//
+                    #region _Time Selection Panel
+                    RectTransform TimeAllButtonRect = TimeallButton.GetComponent<RectTransform>();
+                        TimeAllButtonRect.localScale = new Vector3(2f, 2f);
 
 
                         #endregion
@@ -732,7 +783,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
                     //...........................Enter Name..........................//
 
                     RectTransform EnterNameRect = EnterName.GetComponent<RectTransform>();
-                    EnterNameRect.anchoredPosition = new Vector2(-236f, 0.22f);
+                    EnterNameRect.anchoredPosition = new Vector2(-200f, 0.22f);
                     EnterNameRect.sizeDelta = new Vector2(348f, 66f);
                     EnterNameRect.localScale = new Vector3(1f, 1f, 1f);
                     TextMeshProUGUI textName=enterNameText.GetComponent<TextMeshProUGUI>();
@@ -754,7 +805,8 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
                     RectTransform LobbyLogoRect = LobbyLogo.GetComponent<RectTransform>();
                     RectTransform LobbyButtonRect = LobbyButton.GetComponent<RectTransform>();
-                    LobbyLogoRect.anchoredPosition = new Vector2(-29.04f, 466f);
+                    LobbyLogoRect.anchoredPosition = new Vector2(-29.04f, 263.4f);
+                    LobbyLogoRect.sizeDelta = new Vector2(800.5f, 400.4f);
                     LobbyLogoRect.localScale = new Vector3(1.08f, 1.31f);
                     LobbyButtonRect.localScale = new Vector3(2.6f, 2.6f, 2.6f);
 
@@ -836,24 +888,24 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
                     #region _SelectGameRuleOnline
 
                     RectTransform SelectgameRulesOnlineRect = SelectgameRulesOnline.GetComponent<RectTransform>();
-                    SelectgameRulesOnlineRect.anchoredPosition = new Vector2(0f, 964.7f);
-                    SelectgameRulesOnlineRect.sizeDelta = new Vector2(700f, 600f);
-                    SelectgameRulesOnlineRect.localScale = new Vector3(2.63f, 3.12f, 2.6f);
+                    SelectgameRulesOnlineRect.anchoredPosition = new Vector2(0f, 414.7f);
+                    SelectgameRulesOnlineRect.sizeDelta = new Vector2(700f, 60f);
+                    SelectgameRulesOnlineRect.localScale = new Vector3(1.53f, 1.52f, 1.5f);
 
                     RectTransform SelectBackgoundOnlineRect = SelectBackGroundOnline.GetComponent<RectTransform>();
-                    SelectBackgoundOnlineRect.anchoredPosition = new Vector2(0f, -355f);
+                    SelectBackgoundOnlineRect.anchoredPosition = new Vector2(0f, -118f);
                     SelectBackgoundOnlineRect.sizeDelta = new Vector2(1054f, 503f);
-                    SelectBackgoundOnlineRect.localScale = new Vector3(2.4f, 2.4f, 2.4f);
+                    SelectBackgoundOnlineRect.localScale = new Vector3(1.2f, 1.2f, 1.2f);
 
                     RectTransform SelectFeatureOnlineRect = SelectFeatureOnline.GetComponent<RectTransform>();
-                    SelectFeatureOnlineRect.anchoredPosition = new Vector2(0.09f, 592f);
+                    SelectFeatureOnlineRect.anchoredPosition = new Vector2(0.09f, 273f);
                     SelectFeatureOnlineRect.sizeDelta = new Vector2(600f, 50f);
-                    SelectFeatureOnlineRect.localScale = new Vector3(3.03f, 3.35f, 3.032f);
+                    SelectFeatureOnlineRect.localScale = new Vector3(1f, 1f, 1f);
 
                     RectTransform SelectNextOnlineRect = SelectFeatureOnline.GetComponent<RectTransform>();
-                    SelectNextOnlineRect.anchoredPosition = new Vector2(0.09f, 844f);
+                    SelectNextOnlineRect.anchoredPosition = new Vector2(0.09f, 646f);
                     SelectNextOnlineRect.sizeDelta = new Vector2(1216f, 216f);
-                    SelectNextOnlineRect.localScale = new Vector3(0.9f, 0.9f, 0.9f);
+                    SelectNextOnlineRect.localScale = new Vector3(0.3f, 0.3f, 0.3f);
 
 
                     #endregion
@@ -862,9 +914,30 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
                     #region _TimeSelectionOnline
 
                     RectTransform TimeAllButtonOnlineRect = TimeallButtonOnline.GetComponent<RectTransform>();
-                    TimeAllButtonOnlineRect.localScale = new Vector3(2.9f, 2.9f);
+                    TimeAllButtonOnlineRect.localScale = new Vector3(2f, 2f);
+                    RectTransform headingForTimeRect=HeadingForTimer.GetComponent<RectTransform>();
+                    headingForTimeRect.anchoredPosition = new Vector2(0f,-138f);
+                    headingForTimeRect.sizeDelta = new Vector2(1080f, 117f);
+                    headingForTimeRect.localScale = new Vector3(1f,1f,1f);
+
 
                     #endregion
+
+                    #region _OfflineMode
+
+                    RectTransform LogoOnlineModePortrait = LogoOnlineModeLandScape.GetComponent<RectTransform>();
+                    LogoOnlineModePortrait.localScale = new Vector2(0.7f, 0.7f);
+                    LogoOnlineModePortrait.sizeDelta = new Vector2(1229.09f, 494.569f);
+
+                    RectTransform OfflineModeButtonPortrait = OfflineModeButtonLandScape.GetComponent<RectTransform>();
+                    OfflineModeButtonPortrait.localScale = new Vector2(1.3f, 1.3f);
+                    OfflineModeButtonPortrait.sizeDelta = new Vector2(350.09f, 180.569f);
+
+
+
+
+                    #endregion
+
 
 
                     //RectTransform RoomListSearchBarRectTransform = RoomListSearchBar.GetComponent<RectTransform>();
@@ -984,7 +1057,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
 
                     toggleButton.gameObject.SetActive(false);
-                    bottomPanelForLandScape.gameObject.SetActive(true);
+                 //   bottomPanelForLandScape.gameObject.SetActive(true);
                     bottomPanel.gameObject.SetActive(false);
 
 
@@ -992,21 +1065,28 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
                     #region _BottomPanelForLandScape
                     RectTransform bottomPanelForLandScapeRect = bottomPanelForLandScape.GetComponent<RectTransform>();
                     bottomPanelForLandScapeRect.anchoredPosition = new Vector2(0f, 74f);
-                    bottomPanelForLandScapeRect.sizeDelta = new Vector2(1920f, 134f);
+                    bottomPanelForLandScapeRect.sizeDelta = new Vector2(2150f, 117.39f);
 
                     RectTransform LocalizationLandScapeRect = LocalizationLandScape.GetComponent<RectTransform>();
-                    LocalizationLandScapeRect.localScale =new Vector3(1, 1, 1);
+
+                    LocalizationLandScapeRect.localScale =new Vector3(0.7f, 0.7f, 0.7f);
+                    LocalizationLandScapeRect.anchoredPosition = new Vector2(-748,0);
+
                     RectTransform infoRect = infoLandScape.GetComponent<RectTransform>();
-                    infoRect.localScale = new Vector3(1, 1, 1);
+                    infoRect.anchoredPosition = new Vector2(-367,0);
+                    infoRect.localScale = new Vector3(0.7f, 0.7f, 0.7f);
+
                     RectTransform MusicLandScapeBottomRect = MusicLandScapeBottom.GetComponent<RectTransform>();
-                    MusicLandScapeBottomRect.localScale = new Vector3(1, 1, 1);
+                    MusicLandScapeBottomRect.anchoredPosition = new Vector2(-649, 0);
+                    MusicLandScapeBottomRect.localScale = new Vector3(0.7f, 0.7f, 0.7f);
                     RectTransform SoundLandScapeBottomRect = SoundLandScapeBottom.GetComponent<RectTransform>();
-                    SoundLandScapeBottomRect.localScale = new Vector3(1, 1, 1);
+                    SoundLandScapeBottomRect.anchoredPosition = new Vector2(93, 0);
+                    SoundLandScapeBottomRect.localScale = new Vector3(0.7f, 0.7f, 0.7f);
 
                     #endregion
                     #region _ForSplashScreen ForLandScape 
 
-                    RectTransform logoSplashLandScapeRect = logoSplashLandScape.GetComponent<RectTransform>();
+                    RectTransform logoSplashLandScapeRect = LoadingSplashScreen.GetComponent<RectTransform>();
                     logoSplashLandScapeRect.anchoredPosition = new Vector2(0f, 0f);
                     logoSplashLandScapeRect.sizeDelta = new Vector2(1229.09f, 409.569f);
 
@@ -1021,7 +1101,7 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
                     //................Button Set................................//
                     RectTransform ButtonMainMenuLandScapeRect = ButtonMainMenuLandScape.GetComponent<RectTransform>();
-                    ButtonMainMenuLandScapeRect.anchoredPosition = new Vector2(0f, -158f);
+                    ButtonMainMenuLandScapeRect.anchoredPosition = new Vector2(0f, -97f);
                     ButtonMainMenuLandScapeRect.sizeDelta = new Vector2(350.09f, 180f);
 
                     #endregion
@@ -1048,25 +1128,25 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
                     #region Select GameRule ForLandScape 
 
                     RectTransform gameRulesLandScapeRect = gameRulesLandScape.GetComponent<RectTransform>();
-                    gameRulesLandScapeRect.anchoredPosition = new Vector2(0f, -77f);  //..To BE cONTINUE...........,,//
-                    gameRulesLandScapeRect.sizeDelta = new Vector2(700f, 143f);
-                    gameRulesLandScapeRect.localScale = new Vector3(1.5f, 1.5f, 1.5f);
+                    gameRulesLandScapeRect.anchoredPosition = new Vector2(0f, -415f);  //..To BE cONTINUE...........,,//
+                    gameRulesLandScapeRect.sizeDelta = new Vector2(700f, 600f);
+                    gameRulesLandScapeRect.localScale = new Vector3(1f, 1f, 1f);
 
 
                     //................Button Set................................//
                     RectTransform FeatureLandScapeRect = FeatureLandScape.GetComponent<RectTransform>();
-                    FeatureLandScapeRect.anchoredPosition = new Vector2(0f, 235f);
+                    FeatureLandScapeRect.anchoredPosition = new Vector2(0f, 328f);
                     FeatureLandScapeRect.sizeDelta = new Vector2(600.09f, 50f);
-                    FeatureLandScapeRect.localScale = new Vector3(1.4f, 1.4f, 1.4f);
+                    FeatureLandScapeRect.localScale = new Vector3(1f, 1f, 1f);
 
 
                     RectTransform BackGroundLandScapeRect = BackGroundLandScape.GetComponent<RectTransform>();
-                    BackGroundLandScapeRect.anchoredPosition = new Vector2(0f, -122f);
-                    BackGroundLandScapeRect.sizeDelta = new Vector2(1054.09f, 50f);
-                    BackGroundLandScapeRect.localScale = new Vector3(1.19f, 1.19f, 1.19f);
+                    BackGroundLandScapeRect.anchoredPosition = new Vector2(0f, -55f);
+                    BackGroundLandScapeRect.sizeDelta = new Vector2(1054.09f, 503f);
+                    BackGroundLandScapeRect.localScale = new Vector3(1.24f, 1.24f, 1.24f);
 
                     RectTransform nextLandScapeRect = nextLandScape.GetComponent<RectTransform>();
-                    nextLandScapeRect.anchoredPosition = new Vector2(0f, 99f);
+                    nextLandScapeRect.anchoredPosition = new Vector2(0f, 175f);
                     nextLandScapeRect.sizeDelta = new Vector2(1216.09f, 216f);
                     nextLandScapeRect.localScale = new Vector3(0.36f, 0.36f, 0.36f);
                     TextMeshProUGUI nextFontTextmeshPro = nextFont.GetComponent<TextMeshProUGUI>();
@@ -1078,13 +1158,21 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
                     RectTransform TopButtonLandScapeRect = TopButtonLandScape.GetComponent<RectTransform>();
                     TopButtonLandScapeRect.anchoredPosition = new Vector2(24f, 229f);  
                     TopButtonLandScapeRect.sizeDelta = new Vector2(500f, 93f);
-                    TopButtonLandScapeRect.localScale = new Vector3(1.7f, 1.7f, 1.7f);
+                    TopButtonLandScapeRect.localScale = new Vector3(1.7f, 1.7f, 1.7f);  
+
+
+                     
 
 
                     RectTransform AllButtonLandScapeRect = AllButtonLandScape.GetComponent<RectTransform>();
                     AllButtonLandScapeRect.anchoredPosition = new Vector2(0f, 0f);
                     AllButtonLandScapeRect.sizeDelta = new Vector2(500f, 400f);
                     AllButtonLandScapeRect.localScale = new Vector3(1.5f, 1.5f, 1.5f);
+
+                    RectTransform headingForDifficultyRect = headingForDifficulty.GetComponent<RectTransform>();
+                    headingForDifficultyRect.anchoredPosition = new Vector2(0f, -138f);
+                    headingForDifficultyRect.sizeDelta = new Vector2(2150f, 119f);
+                    headingForDifficultyRect.localScale = new Vector3(1f, 1f, 1f);
 
 
 
@@ -1097,8 +1185,11 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
                     RectTransform AllButtonTimeLandScapeRect = AllButtonTimeLandScape.GetComponent<RectTransform>();
                     AllButtonTimeLandScapeRect.anchoredPosition = new Vector2(0f, 0f);
                     AllButtonTimeLandScapeRect.sizeDelta = new Vector2(500f, 400f);
-                    AllButtonTimeLandScapeRect.localScale = new Vector3(1.5f, 1.5f, 1.5f);
-
+                    AllButtonTimeLandScapeRect.localScale = new Vector3(1.2f, 1.2f, 1.2f);
+                    RectTransform HeadingForTimerRect=HeadingForTimer.GetComponent<RectTransform>();
+                    HeadingForTimerRect.anchoredPosition=new Vector2(0f, -138f);
+                    HeadingForTimerRect.sizeDelta = new Vector2(2150f, 119f);
+                    HeadingForTimerRect.localScale=new Vector3(1f,1f,1f);
                     #endregion
 
 
@@ -1108,24 +1199,28 @@ public class MainSceneCanvasManager : MonoBehaviourPunCallbacks
 
                     //.......................Input Field ...............................//
 
-                    RectTransform InputFieldRect=InputField.GetComponent<RectTransform>();
-                    InputFieldRect.anchoredPosition = new Vector2(136.1574f, -3.3712f);
-                    InputFieldRect.sizeDelta = new Vector2(1082.832f, 74.723f);
-                    InputFieldRect.localScale = new Vector3(1f, 1f, 1f);
+                    RectTransform InputFieldRect=InputFieldForHorizontal.GetComponent<RectTransform>();
+                    InputFieldRect.anchoredPosition = new Vector2(-57f, 135);
+                    InputFieldRect.sizeDelta = new Vector2(0f, 50f);
+                    InputFieldRect.localScale = new Vector3(1.5f, 1.5f, 1.5f);
 
-                    RectTransform PlaceHolderRect = PlaceHolder.GetComponent<RectTransform>();
-                    //PlaceHolderRect.anchoredPosition = new Vector2(136.1574f, -3.3712f);
-                    //PlaceHolderRect.sizeDelta = new Vector2(1082.832f, 74.723f);
-                    PlaceHolderRect.localScale = new Vector3(2f, 2f, 2f);
+                    RectTransform LoginButtonHorizontalRect = LoginButtonHorizontal.GetComponent<RectTransform>();
+                    LoginButtonHorizontalRect.anchoredPosition = new Vector2(47f, -13);
+                    LoginButtonHorizontalRect.sizeDelta = new Vector2(350f, 80f);
+                    LoginButtonHorizontalRect.localScale = new Vector3(1f, 1f, 1f);
+
+                    //RectTransform PlaceHolderRect = PlaceHolder.GetComponent<RectTransform>();
+                    ////PlaceHolderRect.anchoredPosition = new Vector2(136.1574f, -3.3712f);
+                    ////PlaceHolderRect.sizeDelta = new Vector2(1082.832f, 74.723f);
+                    //PlaceHolderRect.localScale = new Vector3(2f, 2f, 2f);
 
 
-                    RectTransform EnterNameLandscapeRect = EnterNameLandscape.GetComponent<RectTransform>();
-                    EnterNameLandscapeRect.anchoredPosition = new Vector2(-621.1574f, 2.2f);
-                    EnterNameLandscapeRect.sizeDelta = new Vector2(330.832f, 85.723f);
-                    EnterNameLandscapeRect.localScale = new Vector3(1f, 1f, 1f);
+                    //RectTransform EnterNameLandscapeRect = EnterNameLandscape.GetComponent<RectTransform>();
+                    //EnterNameLandscapeRect.anchoredPosition = new Vector2(-621.1574f, 2.2f);
+                    //EnterNameLandscapeRect.sizeDelta = new Vector2(330.832f, 85.723f);
+                    //EnterNameLandscapeRect.localScale = new Vector3(1f, 1f, 1f);
 
-                    TextMeshProUGUI textReference=FontSizeEnterName.GetComponent<TextMeshProUGUI>();
-                    textReference.fontSize = 41.96f;
+                   
 
                     RectTransform LoginButtonForLandScapeRect = LoginButtonForLandScape.GetComponent<RectTransform>();
                     LoginButtonForLandScapeRect.anchoredPosition = new Vector2(-68.1574f, -41.2f);
