@@ -512,13 +512,14 @@ public class PawnMover : MonoBehaviour
     }
 
     bool _hasPromoted = false;
-    
+
     private void PawnMoved(bool isCapturing)
     {
         _hasPromoted = false;
-        
+
         if (isCapturing)
         {
+            // Check promotion if allowed during capturing
             if (GameRuleManager.Instance.doKingPromotionBetweenFlow)
             {
                 _hasPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
@@ -526,37 +527,38 @@ public class PawnMover : MonoBehaviour
 
             if (GameRuleManager.Instance.breakFlowWhenPromoted)
             {
+                // End turn if promoted
                 if (_hasPromoted)
                 {
                     EndTurn();
+                    return;
                 }
-                else
+
+                // Check promotion again if not promoted earlier
+                var isPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
+                if (isPromoted)
                 {
-                    var isPromoted = promotionChecker.CheckPromotion(lastClickedPawn);
-                    if (isPromoted)
-                    {
-                        EndTurn();
-                    }
-                    else
-                    {
-                        MulticaptureOrEndTurn();
-                    }
+                    EndTurn();
+                    return;
                 }
-                
+
+                // Continue with multi-capture or end turn
+                MulticaptureOrEndTurn();
             }
             else
             {
+                // Handle multi-capture without breaking flow on promotion
                 MyCheckMultiCaptureOrEndTurn();
             }
-            
         }
         else
         {
+            // Handle non-capturing move
             promotionChecker.CheckPromotion(lastClickedPawn);
             EndTurn();
         }
     }
-    
+
     private void MulticaptureOrEndTurn()
     {
         if (moveChecker.PawnHasCapturingMove(lastClickedPawn))
